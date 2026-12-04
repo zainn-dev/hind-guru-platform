@@ -15,7 +15,6 @@ import {
   MessageSquareHeart,
   Play,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Users,
   Video,
@@ -624,33 +623,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* MOBILE APP + ANIMATED FAQ ACCORDION */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="lg:col-span-5 glass-card rounded-3xl p-6 space-y-3"
-        >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#363C7A]/10 px-3 py-1 text-[11px] font-extrabold text-[#363C7A]">
-            <Smartphone className="h-3.5 w-3.5" /> ANDROID & iOS APP • COMING SOON
-          </span>
-          <h2 className="text-2xl font-extrabold text-[#162230]">React Native Mobile App</h2>
-          <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
-            Built in <code className="text-[#363C7A] font-semibold">apps/mobile</code> with Expo React Native — featuring Continue Learning, Live Classes, Test Series, Guru AI & Insta Reels.
-          </p>
-          <div className="flex flex-wrap gap-2 text-[11px] font-bold text-[#363C7A]">
-            {["Continue Learning", "Live Classes", "Test Series", "Guru AI", "Study Materials"].map((f) => (
-              <span key={f} className="rounded-full bg-[#363C7A]/10 px-3 py-1">
-                ✓ {f}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        <div className="lg:col-span-7 space-y-2.5">
-          <h2 className="text-2xl font-extrabold text-[#162230] mb-2">Frequently Asked Questions</h2>
+      {/* ANIMATED FAQ ACCORDION */}
+      <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-6">
+        <div className="space-y-2.5">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162230] text-center mb-4">
+            Frequently Asked Questions
+          </h2>
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
