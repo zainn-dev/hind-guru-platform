@@ -19,9 +19,9 @@ export function Footer() {
 
   return (
     <footer className="w-full mt-10 bg-gradient-to-br from-[#363C7A] via-[#2c3168] to-[#202452] text-white border-t border-white/15">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Column 1: Brand, Vision, Socials & Alerts */}
-        <div className="lg:col-span-4 space-y-4">
+        <div className="col-span-2 lg:col-span-4 space-y-4">
           <Link href="/" className="inline-block">
             <BrandLogo white className="h-11 w-auto" />
           </Link>
@@ -80,7 +80,7 @@ export function Footer() {
         </div>
 
         {/* Column 2: Quick Links */}
-        <div className="lg:col-span-2">
+        <div className="col-span-1 lg:col-span-2">
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#FFD447] mb-3.5">
             Quick Links
           </h3>
@@ -97,7 +97,7 @@ export function Footer() {
         </div>
 
         {/* Column 3: Programs */}
-        <div className="lg:col-span-2">
+        <div className="col-span-1 lg:col-span-2">
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#FFD447] mb-3.5">
             Programs
           </h3>
@@ -114,7 +114,7 @@ export function Footer() {
         </div>
 
         {/* Column 4: Head Office, Verified Phones & Branches */}
-        <div className="lg:col-span-4 space-y-3">
+        <div className="col-span-2 lg:col-span-4 space-y-3">
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#FFD447]">
             Head Office & Campuses
           </h3>
@@ -132,7 +132,7 @@ export function Footer() {
 
             <div className="flex items-start gap-2.5">
               <Phone className="h-4 w-4 text-[#FFD447] shrink-0 mt-0.5" />
-              <div className="flex flex-wrap gap-x-3 gap-y-1 font-semibold text-white">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1 font-semibold text-white">
                 <a href="tel:+919206961786" className="hover:text-[#FFD447] transition">(+91) 9206 961 786</a>
                 <a href="tel:+919206962786" className="hover:text-[#FFD447] transition">(+91) 9206 962 786</a>
                 <a href="tel:+919206963786" className="hover:text-[#FFD447] transition">(+91) 9206 963 786</a>
@@ -164,8 +164,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Full-Width Bottom Legal Bar with right clearance for floating Guru AI */}
-      <div className="border-t border-white/15 bg-black/20 py-4 px-4 sm:px-6 lg:px-8 pr-6 lg:pr-56 text-xs text-white/80">
+      {/* Full-Width Bottom Legal Bar with clearance for floating Guru AI */}
+      <div className="border-t border-white/15 bg-black/20 py-4 pb-24 sm:pb-4 px-4 sm:px-6 lg:px-8 lg:pr-56 text-xs text-white/80">
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>© {new Date().getFullYear()} THE HIND GURU ACADEMY. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center gap-4">

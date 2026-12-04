@@ -192,7 +192,7 @@ export default function HomePage() {
 
       {/* QUICK-ACCESS LEARNING MODULES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             {
               title: "Insta Video Reels",
@@ -231,17 +231,17 @@ export default function HomePage() {
               viewport={{ once: true, amount: 0.2 }}
               custom={i * 0.07}
             >
-              <Link href={item.href} className="block h-full glass-card glass-card-hover shimmer-card rounded-3xl p-5">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="h-11 w-11 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center shadow-md">
-                    <item.icon className="h-5 w-5" />
+              <Link href={item.href} className="block h-full glass-card glass-card-hover shimmer-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2.5 sm:mb-3">
+                  <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-xl sm:rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center shadow-md shrink-0">
+                    <item.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
-                  <span className="rounded-full bg-[#363C7A]/10 px-3 py-1 text-[11px] font-bold text-[#363C7A]">
+                  <span className="rounded-full bg-[#363C7A]/10 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-[#363C7A]">
                     {item.badge}
                   </span>
                 </div>
-                <h3 className="text-base font-extrabold text-[#162230]">{item.title}</h3>
-                <p className="mt-1 text-xs text-[#667085] leading-relaxed">{item.desc}</p>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#162230] leading-snug">{item.title}</h3>
+                <p className="mt-1 text-[11px] sm:text-xs text-[#667085] leading-relaxed line-clamp-3">{item.desc}</p>
               </Link>
             </motion.div>
           ))}
@@ -446,7 +446,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {FALLBACK_FACULTY.slice(0, 4).map((f, i) => (
             <motion.div
               key={f.id}
@@ -458,24 +458,24 @@ export default function HomePage() {
             >
               <Link
                 href={`/faculty/${f.id}`}
-                className="glass-card glass-card-hover shimmer-card rounded-3xl p-4 flex items-center gap-3.5"
+                className="glass-card glass-card-hover shimmer-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2.5 sm:gap-3.5 h-full"
               >
                 <img
                   src={f.imageUrl}
                   alt={f.name}
                   className="h-14 w-14 rounded-2xl object-cover border-2 border-[#363C7A] shrink-0"
                 />
-                <div className="min-w-0">
-                  <div className="text-[11px] font-extrabold text-[#363C7A]">{f.subject}</div>
-                  <div className="font-extrabold text-sm text-[#162230] truncate">{f.name}</div>
-                  <div className="text-[11px] text-[#667085]">{f.experienceYears}+ Years Exp</div>
+                <div className="min-w-0 w-full">
+                  <div className="text-[10px] sm:text-[11px] font-extrabold text-[#363C7A]">{f.subject}</div>
+                  <div className="font-extrabold text-xs sm:text-sm text-[#162230] truncate">{f.name}</div>
+                  <div className="text-[10px] sm:text-[11px] text-[#667085]">{f.experienceYears}+ Years Exp</div>
                 </div>
               </Link>
             </motion.div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-5">
           {FALLBACK_SHORTS.map((s, i) => (
             <motion.div
               key={s.id}
@@ -488,7 +488,7 @@ export default function HomePage() {
             >
               <Link
                 href="/video-gallery"
-                className="block group relative rounded-3xl overflow-hidden h-64 bg-[#363C7A] shadow-lg"
+                className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden h-52 sm:h-64 bg-[#363C7A] shadow-lg"
               >
                 <img
                   src={s.thumbnailUrl}
@@ -516,7 +516,7 @@ export default function HomePage() {
 
       {/* WHY HIND GURU + FACILITIES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             { icon: BookOpen, ...HIND_GURU_SITE_DATA.highlights[0]! },
             { icon: Award, ...HIND_GURU_SITE_DATA.highlights[1]! },
@@ -541,7 +541,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="glass-card rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="glass-card rounded-3xl p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           {HIND_GURU_SITE_DATA.facilities.map((fac) => (
             <div key={fac} className="flex items-start gap-2 text-xs font-semibold text-slate-700">
               <CheckCircle2 className="h-4 w-4 text-[#159B72] shrink-0" />

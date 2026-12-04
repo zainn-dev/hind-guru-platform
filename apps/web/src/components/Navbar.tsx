@@ -391,43 +391,46 @@ export function Navbar() {
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                   className="xl:hidden overflow-hidden border-t border-[#363C7A]/10"
                 >
-                  <div className="max-h-[72vh] overflow-y-auto py-3 px-1 space-y-1 text-sm font-semibold">
-                    {[
-                      ["Home", "/"],
-                      ["About Us", "/about"],
-                      ["Philosophy", "/philosophy"],
-                      ["Courses (NEET, JEE, Foundation, CUET)", "/courses"],
-                      ["Faculty", "/faculty"],
-                      ["Photo Gallery", "/gallery"],
-                      ["Video Gallery (Reels)", "/video-gallery"],
-                      ["Old Paper & Test Series", "/test-series"],
-                      ["Live Classes", "/live-classes"],
-                      ["Study Materials", "/study-materials"],
-                      ["Guru Connect", "/guru-connect"],
-                      ["Quick Meet", "/guru-quick-meet"],
-                      ["Contact", "/contact"],
-                    ].map(([label, href], idx) => (
-                      <motion.div
-                        key={href}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -6 }}
-                        transition={{
-                          duration: 0.24,
-                          delay: Math.min(idx * 0.02, 0.22),
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      >
-                        <Link
-                          href={href!}
-                          onClick={() => setMobileOpen(false)}
-                          className="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-[#162230] hover:bg-[#363C7A]/10 hover:text-[#363C7A] active:scale-[0.99] transition"
+                  <div className="max-h-[75vh] overflow-y-auto py-3 px-1 space-y-3 text-xs sm:text-sm font-semibold">
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {[
+                        ["Home", "/"],
+                        ["About Us", "/about"],
+                        ["Philosophy", "/philosophy"],
+                        ["Courses", "/courses"],
+                        ["Faculty", "/faculty"],
+                        ["Photo Gallery", "/gallery"],
+                        ["Video Reels", "/video-gallery"],
+                        ["Tests & Papers", "/test-series"],
+                        ["Live Classes", "/live-classes"],
+                        ["Study Material", "/study-materials"],
+                        ["Guru Connect", "/guru-connect"],
+                        ["Quick Meet", "/guru-quick-meet"],
+                        ["Results", "/results"],
+                        ["Contact Us", "/contact"],
+                      ].map(([label, href], idx) => (
+                        <motion.div
+                          key={href}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 4 }}
+                          transition={{
+                            duration: 0.22,
+                            delay: Math.min(idx * 0.015, 0.16),
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
                         >
-                          <span>{label}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#363C7A]/50" />
-                        </Link>
-                      </motion.div>
-                    ))}
+                          <Link
+                            href={href!}
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between rounded-xl bg-white/65 border border-[#363C7A]/10 px-3 py-2 text-[#162230] hover:bg-[#363C7A]/10 hover:text-[#363C7A] active:scale-[0.98] transition"
+                          >
+                            <span className="truncate">{label}</span>
+                            <ArrowRight className="h-3 w-3 text-[#363C7A]/50 shrink-0 ml-1" />
+                          </Link>
+                        </motion.div>
+                      ))}
+                    </div>
                     <motion.div
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
