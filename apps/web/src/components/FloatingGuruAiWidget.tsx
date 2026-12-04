@@ -13,9 +13,12 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
   return (
     <motion.svg
       viewBox="0 0 120 120"
-      className="h-16 w-16 drop-shadow-[0_10px_22px_rgba(54,60,122,0.45)]"
-      animate={{ y: [0, -5, 0] }}
-      transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+      className="h-16 w-16 drop-shadow-[0_12px_24px_rgba(54,60,122,0.45)]"
+      animate={{ y: [0, -6, 0], rotate: open ? 0 : [0, -2, 2, 0] }}
+      transition={{
+        y: { duration: 2.6, repeat: Infinity, ease: "easeInOut" },
+        rotate: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+      }}
       aria-label="Waving 2D Guru AI Mascot"
     >
       <defs>
@@ -25,8 +28,22 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         </linearGradient>
       </defs>
 
-      {/* Outer Glass Glow Ring */}
-      <circle cx="62" cy="64" r="46" fill="rgba(54, 60, 122, 0.14)" />
+      {/* Pulsing Outer Halo Ring */}
+      <motion.circle
+        cx="62"
+        cy="64"
+        r="46"
+        fill="rgba(54, 60, 122, 0.14)"
+        stroke="#FFD447"
+        strokeWidth="1.5"
+        strokeDasharray="6 6"
+        animate={{ rotate: 360, scale: [1, 1.05, 1] }}
+        transition={{
+          rotate: { duration: 12, repeat: Infinity, ease: "linear" },
+          scale: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+        }}
+        style={{ transformOrigin: "62px 64px" }}
+      />
 
       {/* Pulsing Antenna */}
       <line x1="62" y1="14" x2="62" y2="26" stroke="#363C7A" strokeWidth="3.5" strokeLinecap="round" />
@@ -35,14 +52,14 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         cy="12"
         r="5.5"
         fill="#FFD447"
-        animate={{ scale: [1, 1.35, 1] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
+        animate={{ scale: [1, 1.45, 1], opacity: [0.85, 1, 0.85] }}
+        transition={{ duration: 1.4, repeat: Infinity }}
       />
 
       {/* Waving Right Hand ("Hii!") */}
       <motion.g
-        animate={open ? { rotate: 0 } : { rotate: [0, 22, -10, 24, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        animate={open ? { rotate: 0 } : { rotate: [0, 28, -12, 28, -8, 0] }}
+        transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
         style={{ transformOrigin: "30px 76px" }}
       >
         <path d="M32 76 C18 68, 12 52, 16 40" stroke="#363C7A" strokeWidth="10" strokeLinecap="round" fill="none" />
@@ -58,13 +75,12 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
 
       {/* Head */}
       <rect x="30" y="26" width="64" height="52" rx="20" fill="url(#floatAiGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
-      {/* Visor */}
       <rect x="38" y="36" width="48" height="28" rx="11" fill="#101828" />
 
       {/* Blinking Glowing Eyes */}
       <motion.g
-        animate={{ scaleY: [1, 1, 0.12, 1, 1] }}
-        transition={{ duration: 3.8, repeat: Infinity, times: [0, 0.45, 0.5, 0.55, 1] }}
+        animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+        transition={{ duration: 3.6, repeat: Infinity, times: [0, 0.45, 0.5, 0.55, 1] }}
         style={{ transformOrigin: "62px 48px" }}
       >
         <circle cx="51" cy="48" r="4.5" fill="#FFD447" />
@@ -120,20 +136,41 @@ export function FloatingGuruAiWidget() {
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+      {/* Animated Floating "Hii!" Speech Pill when Closed */}
+      <AnimatePresence>
+        {!open && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.9 }}
+            animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.9 }}
+            transition={{
+              y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+              opacity: { duration: 0.25 },
+            }}
+            onClick={() => setOpen(true)}
+            className="cursor-pointer rounded-full bg-[#363C7A] text-white px-3.5 py-1.5 text-[11px] font-bold shadow-[0_10px_24px_rgba(54,60,122,0.35)] border border-white/25"
+          >
+            <span className="text-[#FFD447]">Hii! 👋</span> Need help with NEET / JEE?
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Toggleable Glassmorphism Guru AI Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.92 }}
+            initial={{ opacity: 0, y: 24, scale: 0.9, transformOrigin: "bottom right" }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 280, damping: 24 }}
-            className="w-[calc(100vw-2rem)] sm:w-[370px] rounded-3xl glass-card bg-white/95 border border-[#363C7A]/25 shadow-[0_24px_60px_-12px_rgba(54,60,122,0.45)] overflow-hidden flex flex-col"
+            exit={{ opacity: 0, y: 20, scale: 0.9 }}
+            transition={{ type: "spring", stiffness: 320, damping: 25 }}
+            className="w-[calc(100vw-2rem)] sm:w-[375px] rounded-3xl glass-card bg-white/95 border border-[#363C7A]/25 shadow-[0_24px_60px_-12px_rgba(54,60,122,0.45)] overflow-hidden flex flex-col"
           >
             {/* Header */}
             <div className="bg-[#363C7A] text-white px-4 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#FFD447]" />
+                <motion.div animate={{ rotate: [0, 15, -15, 0] }} transition={{ duration: 2.5, repeat: Infinity }}>
+                  <Sparkles className="h-4 w-4 text-[#FFD447]" />
+                </motion.div>
                 <div>
                   <div className="text-xs font-extrabold tracking-wide">GURU AI • 24/7 TUTOR</div>
                   <div className="text-[10px] text-white/75">Demo Adapter Mode</div>
@@ -155,25 +192,33 @@ export function FloatingGuruAiWidget() {
                   href="/guru-ai"
                   onClick={() => setOpen(false)}
                   title="Open full Guru AI page"
-                  className="p-1.5 rounded-lg hover:bg-white/15"
+                  className="p-1.5 rounded-lg hover:bg-white/15 transition"
                 >
                   <Maximize2 className="h-3.5 w-3.5" />
                 </Link>
-                <button
+                <motion.button
+                  whileHover={{ rotate: 90 }}
+                  whileTap={{ scale: 0.9 }}
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close Guru AI"
-                  className="p-1.5 rounded-lg hover:bg-white/15"
+                  className="p-1.5 rounded-lg hover:bg-white/15 transition"
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </motion.button>
               </div>
             </div>
 
             {/* Messages */}
-            <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#F4F7FF]/70">
+            <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#F4F7FF]/75">
               {messages.map((m) => (
-                <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                <motion.div
+                  key={m.id}
+                  initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.24 }}
+                  className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+                >
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed ${
                       m.role === "user"
@@ -183,22 +228,35 @@ export function FloatingGuruAiWidget() {
                   >
                     {m.content}
                   </div>
-                </div>
+                </motion.div>
               ))}
-              {loading && <div className="text-[11px] font-bold text-[#363C7A] animate-pulse">Guru AI thinking...</div>}
+              {loading && (
+                <div className="flex items-center gap-1.5 px-2 py-1">
+                  {[0, 1, 2].map((dot) => (
+                    <motion.span
+                      key={dot}
+                      className="h-2 w-2 rounded-full bg-[#363C7A]"
+                      animate={{ y: [0, -5, 0] }}
+                      transition={{ duration: 0.6, repeat: Infinity, delay: dot * 0.15 }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Quick Prompt Chips */}
             <div className="px-3 py-2 flex gap-1.5 overflow-x-auto border-t border-slate-200 bg-white">
               {["Newton's Laws", "7-Day Revision", "NEET Practice"].map((chip) => (
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   key={chip}
                   type="button"
                   onClick={() => void handleSend(chip)}
                   className="shrink-0 rounded-full bg-[#363C7A]/10 px-2.5 py-1 text-[10px] font-bold text-[#363C7A] hover:bg-[#363C7A] hover:text-white transition"
                 >
                   {chip}
-                </button>
+                </motion.button>
               ))}
             </div>
 
@@ -216,37 +274,50 @@ export function FloatingGuruAiWidget() {
                 placeholder="Ask your doubt..."
                 className="flex-1 rounded-xl border border-[#363C7A]/25 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#363C7A]"
               />
-              <button
+              <motion.button
+                whileTap={{ scale: 0.92 }}
                 type="submit"
                 disabled={loading}
                 aria-label="Send message to Guru AI"
                 className="rounded-xl bg-[#363C7A] px-3.5 py-2 text-white hover:bg-[#242856] disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5 text-[#FFD447]" />
-              </button>
+              </motion.button>
             </form>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Bottom-Right Waving 2D Toggle Button */}
-      <button
+      <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}
+        whileHover={{ scale: 1.06, y: -3 }}
+        whileTap={{ scale: 0.94 }}
         aria-label="Toggle Guru AI Assistant"
-        className="group flex items-center gap-2 rounded-full pl-3 pr-1.5 py-1 glass-card border border-[#363C7A]/25 shadow-[0_14px_34px_rgba(54,60,122,0.32)] hover:scale-105 transition"
+        className="group flex items-center gap-2 rounded-full pl-4 pr-1.5 py-1 glass-card border border-[#363C7A]/25 shadow-[0_16px_38px_rgba(54,60,122,0.34)]"
       >
         <div className="text-left">
-          <div className="text-[11px] font-extrabold text-[#363C7A] flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            {open ? "Close Guru AI" : "Hii! Guru AI"}
+          <div className="text-[11px] font-extrabold text-[#363C7A] flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={open ? "close" : "open"}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+              >
+                {open ? "Close Guru AI" : "Guru AI"}
+              </motion.span>
+            </AnimatePresence>
           </div>
           <div className="text-[9px] font-bold text-slate-500">
-            {open ? "Tap to minimize" : "Tap to ask doubts"}
+            {open ? "Tap to minimize" : "24/7 Tutor"}
           </div>
         </div>
         <WavingGuruAiMascot open={open} />
-      </button>
+      </motion.button>
     </div>
   );
 }
