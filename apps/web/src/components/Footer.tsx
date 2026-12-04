@@ -164,11 +164,17 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Full-Width Bottom Legal Bar with clearance for floating Guru AI */}
-      <div className="border-t border-white/15 bg-black/20 py-4 pb-24 sm:pb-4 px-4 sm:px-6 lg:px-8 lg:pr-56 text-xs text-white/80">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© {new Date().getFullYear()} THE HIND GURU ACADEMY. All Rights Reserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
+      {/* Full-Width Bottom Legal Bar */}
+      <div className="border-t border-white/15 bg-black/20 py-4 px-4 sm:px-6 lg:px-8 lg:pr-56 text-xs text-white/80">
+        <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-2.5 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2.5">
+            <p>© {new Date().getFullYear()} THE HIND GURU ACADEMY. All Rights Reserved.</p>
+            <span className="hidden sm:inline text-white/30">•</span>
+            <p className="text-white/85">
+              Design by <span className="font-bold text-[#FFD447]">Gravitasss Pvt. Ltd.</span>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/privacy-policy" className="hover:text-[#FFD447] transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[#FFD447] transition">Terms & Conditions</Link>
             <Link href="/faq" className="hover:text-[#FFD447] transition">FAQs</Link>
