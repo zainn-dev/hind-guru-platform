@@ -2,6 +2,7 @@ node_modules
 .next
 dist
 .expo
+package-lock.json
 apps/api
 apps/mobile
 docs
