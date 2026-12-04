@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+.expo
+apps/api
+apps/mobile
+docs
+docker-compose.yml
+.env
+.env.*
+*.log
