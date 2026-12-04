@@ -143,7 +143,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full pointer-events-none">
         {/* Top Info Strip */}
         <div className="bg-[#363C7A] text-white text-xs py-1.5 px-4 pointer-events-auto">
           <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">

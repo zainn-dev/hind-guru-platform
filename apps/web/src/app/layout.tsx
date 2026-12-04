@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
       <body className="min-h-screen mesh-bg antialiased selection:bg-[#363C7A] selection:text-[#FFD447]">
         <Navbar />
-        <main>{children}</main>
+        <main className="pt-[108px]">{children}</main>
         <Footer />
         <FloatingGuruAiWidget />
       </body>

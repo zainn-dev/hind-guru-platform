@@ -82,18 +82,7 @@ export default function HomePage() {
   return (
     <div className="pb-6">
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-10">
-        {/* Subtle Animated Ambient Glass Blobs */}
-        <motion.div
-          animate={{ x: [0, 18, 0], y: [0, -14, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -top-20 -left-20 h-80 w-80 rounded-full bg-[#363C7A]/15 blur-3xl"
-        />
-        <motion.div
-          animate={{ x: [0, -16, 0], y: [0, 16, 0] }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute top-8 right-0 h-72 w-72 rounded-full bg-[#FFD447]/20 blur-3xl"
-        />
+      <section className="relative pt-4 pb-8 lg:pt-6 lg:pb-10">
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div
