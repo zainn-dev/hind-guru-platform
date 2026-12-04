@@ -52,7 +52,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-14">
+    <div className="mx-auto max-w-md px-4 py-8">
       <div className="glass-card rounded-3xl p-8 space-y-6">
         <div className="text-center space-y-1">
           <h1 className="text-2xl font-extrabold text-[#101828]">Student Registration</h1>

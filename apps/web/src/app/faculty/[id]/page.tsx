@@ -8,7 +8,7 @@ export default function FacultyProfilePage({ params }: { params: { id: string } 
   const faculty = FALLBACK_FACULTY.find((f) => f.id === id) || FALLBACK_FACULTY[0]!;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 space-y-5">
       <Link href="/faculty" className="text-xs font-bold text-[#363C7A] hover:underline">
         ← Back to Faculty Directory
       </Link>

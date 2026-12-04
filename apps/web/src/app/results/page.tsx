@@ -4,7 +4,7 @@ import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 
 export default function ResultsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="glass-indigo rounded-3xl p-8 sm:p-10 text-white space-y-3">
         <span className="rounded-full bg-[#FFD447] text-[#363C7A] px-3 py-1 text-xs font-extrabold">
           ACHIEVEMENTS & TESTIMONIALS

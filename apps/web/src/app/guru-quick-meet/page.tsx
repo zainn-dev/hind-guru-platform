@@ -75,7 +75,7 @@ export default function GuruQuickMeetPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-6 glass-card rounded-3xl p-7 space-y-5">
         <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#363C7A]">
           1-ON-1 DOUBT SESSION • DEMO VIDEO ADAPTER

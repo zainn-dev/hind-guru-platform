@@ -46,7 +46,7 @@ export default function GuruConnectPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div className="lg:col-span-4 glass-card rounded-3xl p-5 space-y-3">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-extrabold text-[#101828]">Guru Connect Inbox</h1>

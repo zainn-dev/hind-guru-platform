@@ -29,7 +29,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-5 space-y-5">
         <div className="glass-indigo rounded-3xl p-7 text-white space-y-4">
           <h1 className="text-3xl font-extrabold">Contact & Campuses</h1>
@@ -64,8 +64,9 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-9">
-        <h2 className="text-2xl font-extrabold text-[#101828] mb-5">Admission & Scholarship Enquiry</h2>
+      <div className="lg:col-span-7 space-y-5">
+        <div className="glass-card rounded-3xl p-6 sm:p-8 h-fit">
+          <h2 className="text-2xl font-extrabold text-[#101828] mb-5">Admission & Scholarship Enquiry</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
@@ -133,6 +134,22 @@ export default function ContactPage() {
             Submit Enquiry
           </button>
         </form>
+        </div>
+
+        <div className="glass-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div>
+            <div className="font-extrabold text-[#363C7A]">Counselling Hours</div>
+            <div className="text-slate-600 mt-1">Mon – Sat • 9:00 AM to 7:00 PM IST</div>
+          </div>
+          <div>
+            <div className="font-extrabold text-[#363C7A]">Scholarship Test</div>
+            <div className="text-slate-600 mt-1">Up to 90% Scholarship (Min. 15% on Qualifying)</div>
+          </div>
+          <div>
+            <div className="font-extrabold text-[#363C7A]">Direct Helpline</div>
+            <div className="text-slate-600 mt-1">+91-9206961786 • info@thehindguru.com</div>
+          </div>
+        </div>
       </div>
     </div>
   );

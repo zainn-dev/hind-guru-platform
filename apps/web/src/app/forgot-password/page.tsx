@@ -19,7 +19,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-14">
+    <div className="mx-auto max-w-md px-4 py-8">
       <div className="glass-card rounded-3xl p-8 space-y-5">
         <h1 className="text-2xl font-extrabold text-[#101828]">Reset Password</h1>
         <p className="text-xs text-slate-600">Enter your registered email address.</p>

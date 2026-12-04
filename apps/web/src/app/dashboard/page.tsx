@@ -21,7 +21,7 @@ export default function StudentDashboardPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Sidebar */}
       <aside className="lg:col-span-3 glass-card rounded-3xl p-5 space-y-4 h-fit">
         <div className="rounded-2xl bg-[#363C7A] text-white p-4 space-y-1">

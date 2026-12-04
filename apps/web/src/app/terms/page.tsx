@@ -2,7 +2,7 @@ import React from "react";
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
+    <div className="mx-auto max-w-4xl px-4 py-8">
       <div className="glass-card rounded-3xl p-8 space-y-4 text-sm text-slate-700 leading-relaxed">
         <h1 className="text-3xl font-extrabold text-[#101828]">Terms & Conditions</h1>
         <p>
