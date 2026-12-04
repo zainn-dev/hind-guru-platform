@@ -72,7 +72,7 @@ export default function HomePage() {
   return (
     <div className="pb-6">
       {/* HERO SECTION */}
-      <section className="relative pt-4 pb-8 lg:pt-6 lg:pb-10">
+      <section className="relative pt-4 pb-8 lg:pt-6 lg:pb-10 overflow-x-clip">
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div
@@ -153,7 +153,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12 }}
-            className="lg:col-span-5 flex justify-center overflow-x-clip py-2"
+            className="lg:col-span-5 flex justify-center py-2"
           >
             <HeroTopperDeck />
           </motion.div>

@@ -10,8 +10,6 @@ import {
   useTransform,
 } from "framer-motion";
 import {
-  ArrowLeft,
-  ArrowRight,
   Award,
   CheckCircle2,
   GraduationCap,
@@ -30,58 +28,48 @@ export interface HeroTopperCard {
   highlight: string;
   quote: string;
   imageUrl: string;
-  gradient: string;
-  accentColor: string;
   batch: string;
 }
 
 const HERO_TOPPERS: HeroTopperCard[] = [
   {
     id: "topper-fahad",
-    badge: "NEET-UG TOPPER",
+    badge: "NEET-UG",
     name: "Fahad",
-    program: "NEET-UG Medical Achiever",
-    highlight: "Medical Selection • Okhla Batch",
+    program: "NEET Medical Achiever",
+    highlight: "Okhla Batch • Top Medical Ranker",
     quote: HIND_GURU_SITE_DATA.testimonials[0].quote,
     imageUrl: "https://thehindguru.com/images/achievement-cover.jpg",
-    gradient: "from-[#1A204C] via-[#27306B] to-[#0B1226]",
-    accentColor: "#FFD447",
     batch: "One Year Medical Program",
   },
   {
     id: "topper-abdurehman",
-    badge: "STAR ACHIEVER",
+    badge: "STAR TOPPER",
     name: "Abdurehman",
-    program: "Dream College Selection",
-    highlight: "Top Entrance Performer • Delhi",
+    program: "Preferred College Admit",
+    highlight: "Target Entrance Achiever",
     quote: HIND_GURU_SITE_DATA.testimonials[1].quote,
-    imageUrl: "https://thehindguru.com/images/1.jpg",
-    gradient: "from-[#0E244D] via-[#1B3A6E] to-[#081326]",
-    accentColor: "#63E6BE",
-    batch: "Two Year Target Batch",
+    imageUrl: "https://thehindguru.com/images/about/about.jpg",
+    batch: "Two Year Classroom Batch",
   },
   {
     id: "topper-iffat",
-    badge: "IIT-JEE & BOARDS",
+    badge: "IIT-JEE",
     name: "Iffat",
-    program: "Engineering & Science Star",
-    highlight: "95%+ Boards & JEE Qualifier",
+    program: "JEE & Boards Topper",
+    highlight: "Engineering & Science Merit",
     quote: HIND_GURU_SITE_DATA.testimonials[2].quote,
-    imageUrl: "https://thehindguru.com/images/2.jpg",
-    gradient: "from-[#281E52] via-[#363C7A] to-[#111730]",
-    accentColor: "#FFD447",
+    imageUrl: "https://thehindguru.com/images/3.jpg",
     batch: "Integrated JEE Classroom",
   },
   {
     id: "topper-maaz",
-    badge: "FOUNDATION & CUET",
+    badge: "SCHOLAR",
     name: "Maaz",
-    program: "All-India Mock Series Leader",
-    highlight: "90% Merit Scholarship Awardee",
+    program: "Mock Series Topper",
+    highlight: "Up to 90% Merit Scholarship",
     quote: HIND_GURU_SITE_DATA.testimonials[5].quote,
-    imageUrl: "https://thehindguru.com/images/about/about.jpg",
-    gradient: "from-[#112A46] via-[#1E4470] to-[#091524]",
-    accentColor: "#8CE99A",
+    imageUrl: "https://thehindguru.com/images/5.jpg",
     batch: "Knowledge Train Program",
   },
 ];
@@ -92,27 +80,30 @@ export function HeroTopperDeck() {
   const [selectedTopper, setSelectedTopper] = useState<HeroTopperCard | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Smooth spring-driven pointer tracking so hover tilts & sways at 60fps without React re-renders
+  // Smooth spring-driven pointer tracking for playful 60fps hover sway ("idhar-udhar hilna")
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const smoothX = useSpring(rawX, { stiffness: 170, damping: 18 });
-  const smoothY = useSpring(rawY, { stiffness: 170, damping: 18 });
+  const smoothX = useSpring(rawX, { stiffness: 160, damping: 16 });
+  const smoothY = useSpring(rawY, { stiffness: 160, damping: 16 });
 
-  const centerRotateY = useTransform(smoothX, [-1, 1], [-9, 9]);
-  const centerRotateX = useTransform(smoothY, [-1, 1], [7, -7]);
-  const centerShiftX = useTransform(smoothX, [-1, 1], [-10, 10]);
-  const centerShiftY = useTransform(smoothY, [-1, 1], [-6, 6]);
+  const centerRotateY = useTransform(smoothX, [-1, 1], [-10, 10]);
+  const centerRotateX = useTransform(smoothY, [-1, 1], [8, -8]);
+  const centerShiftX = useTransform(smoothX, [-1, 1], [-12, 12]);
+  const centerShiftY = useTransform(smoothY, [-1, 1], [-7, 7]);
 
-  const leftWingX = useTransform(smoothX, [-1, 1], [-18, 12]);
-  const rightWingX = useTransform(smoothX, [-1, 1], [-12, 18]);
-  const badgeDriftX = useTransform(smoothX, [-1, 1], [12, -12]);
-  const badgeDriftY = useTransform(smoothY, [-1, 1], [8, -8]);
+  const leftWingShiftX = useTransform(smoothX, [-1, 1], [-22, 10]);
+  const leftWingShiftY = useTransform(smoothY, [-1, 1], [8, -8]);
+  const rightWingShiftX = useTransform(smoothX, [-1, 1], [-10, 22]);
+  const rightWingShiftY = useTransform(smoothY, [-1, 1], [-8, 8]);
+
+  const pillDriftX = useTransform(smoothX, [-1, 1], [10, -10]);
+  const pillDriftY = useTransform(smoothY, [-1, 1], [6, -6]);
 
   useEffect(() => {
     if (isHovered || selectedTopper) return;
     const timer = window.setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % HERO_TOPPERS.length);
-    }, 3600);
+    }, 3500);
     return () => window.clearInterval(timer);
   }, [isHovered, selectedTopper]);
 
@@ -132,14 +123,6 @@ export function HeroTopperDeck() {
     rawY.set(0);
   }
 
-  function goPrev() {
-    setActiveIdx((prev) => (prev - 1 + HERO_TOPPERS.length) % HERO_TOPPERS.length);
-  }
-
-  function goNext() {
-    setActiveIdx((prev) => (prev + 1) % HERO_TOPPERS.length);
-  }
-
   const total = HERO_TOPPERS.length;
 
   function getSlot(index: number): "center" | "left" | "right" | "back" {
@@ -150,76 +133,83 @@ export function HeroTopperDeck() {
     return "back";
   }
 
-  const activeTopper = HERO_TOPPERS[activeIdx] ?? HERO_TOPPERS[0];
-
   return (
-    <div className="relative w-full max-w-[490px] mx-auto select-none">
+    <div className="relative w-full max-w-[480px] mx-auto select-none">
       {/* Main interactive stage */}
       <div
         ref={containerRef}
         onPointerEnter={() => setIsHovered(true)}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative h-[410px] sm:h-[440px] flex items-center justify-center perspective-[1200px]"
+        className="relative h-[370px] sm:h-[410px] flex items-center justify-center perspective-[1200px]"
       >
-        {/* Concentric orbital radar rings & glowing dot behind cards */}
+        {/* Reference-matched luminous sky/indigo radial aura + concentric orbit rings */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
-          <div className="h-[340px] w-[340px] sm:h-[390px] sm:w-[390px] rounded-full border border-[#363C7A]/10 bg-[radial-gradient(circle_at_center,rgba(54,60,122,0.08),transparent_70%)]" />
-          <div className="absolute h-[260px] w-[260px] sm:h-[300px] sm:w-[300px] rounded-full border border-dashed border-[#363C7A]/12" />
+          <div className="h-[360px] w-[360px] sm:h-[420px] sm:w-[420px] rounded-full bg-[radial-gradient(circle_at_60%_40%,rgba(56,189,248,0.22),rgba(54,60,122,0.08)_48%,transparent_72%)]" />
+          <div className="absolute h-[320px] w-[320px] sm:h-[368px] sm:w-[368px] rounded-full border border-[#363C7A]/10" />
+          <div className="absolute h-[230px] w-[230px] sm:h-[268px] sm:w-[268px] rounded-full border border-[#363C7A]/10" />
           <motion.span
             animate={{ scale: [1, 1.25, 1], opacity: [0.85, 1, 0.85] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute bottom-7 right-14 sm:right-16 h-3 w-3 rounded-full bg-[#2463EB] shadow-[0_0_12px_rgba(36,99,235,0.6)]"
+            transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-6 right-16 sm:right-20 h-3 w-3 rounded-full bg-[#0EA5E9] shadow-[0_0_12px_rgba(14,165,233,0.7)]"
           />
         </div>
 
-        {/* Floating glass badges around deck (like ummahjob reference) */}
+        {/* Top-Left Floating Glass Pill */}
         <motion.div
-          style={{ x: badgeDriftX, y: badgeDriftY }}
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden sm:inline-flex items-center gap-2 absolute top-16 left-0 z-40 glass-card rounded-2xl px-3.5 py-2 shadow-[0_12px_28px_rgba(54,60,122,0.14)]"
+          style={{ x: pillDriftX, y: pillDriftY }}
+          animate={{ y: [0, -4, 0] }}
+          transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+          className="inline-flex items-center gap-2 absolute top-[28%] left-1 sm:left-0 z-40 rounded-2xl bg-white/90 backdrop-blur-md border border-white px-3.5 py-2 shadow-[0_12px_28px_rgba(15,23,42,0.12)]"
         >
-          <CheckCircle2 className="h-4 w-4 text-[#159B72]" />
-          <span className="text-xs font-extrabold text-[#162230]">Verified Toppers</span>
+          <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
+          <span className="text-[11px] sm:text-xs font-extrabold text-[#162230] whitespace-nowrap">
+            Verified toppers
+          </span>
         </motion.div>
 
+        {/* Middle-Right Floating Glass Pill */}
         <motion.div
-          style={{ x: badgeDriftX }}
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-          className="hidden sm:inline-flex items-center gap-2 absolute top-1/2 -translate-y-4 right-0 z-40 glass-card rounded-2xl px-3.5 py-2 shadow-[0_12px_28px_rgba(54,60,122,0.14)]"
+          style={{ x: pillDriftX }}
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+          className="inline-flex items-center gap-2 absolute top-[56%] right-1 sm:right-0 z-40 rounded-2xl bg-white/90 backdrop-blur-md border border-white px-3.5 py-2 shadow-[0_12px_28px_rgba(15,23,42,0.12)]"
         >
           <Trophy className="h-4 w-4 text-[#363C7A]" />
-          <span className="text-xs font-extrabold text-[#162230]">90% Scholarship</span>
+          <span className="text-[11px] sm:text-xs font-extrabold text-[#162230] whitespace-nowrap">
+            90% scholarship
+          </span>
         </motion.div>
 
+        {/* Bottom-Left Floating Glass Pill */}
         <motion.div
-          style={{ x: badgeDriftX, y: badgeDriftY }}
+          style={{ x: pillDriftX, y: pillDriftY }}
           animate={{ y: [0, -4, 0] }}
-          transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-          className="inline-flex items-center gap-2 absolute bottom-2 left-4 sm:left-10 z-40 glass-card rounded-2xl px-3.5 py-2 shadow-[0_12px_28px_rgba(54,60,122,0.16)]"
+          transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+          className="inline-flex items-center gap-2 absolute bottom-2 left-8 sm:left-14 z-40 rounded-2xl bg-white/92 backdrop-blur-md border border-white px-3.5 py-2 shadow-[0_12px_28px_rgba(15,23,42,0.14)]"
         >
           <GraduationCap className="h-4 w-4 text-[#363C7A]" />
-          <span className="text-xs font-extrabold text-[#162230]">2500+ Top Scholars</span>
+          <span className="text-[11px] sm:text-xs font-extrabold text-[#162230] whitespace-nowrap">
+            2500+ top scholars
+          </span>
         </motion.div>
 
-        {/* Stacked & Fanned Toppers Card Deck */}
+        {/* 3-Card Fanned Interactive Full-Bleed Toppers Stack */}
         {HERO_TOPPERS.map((topper, idx) => {
           const slot = getSlot(idx);
           const isCenter = slot === "center";
           const isLeft = slot === "left";
           const isRight = slot === "right";
 
-          const baseX = isLeft ? (isHovered ? -92 : -72) : isRight ? (isHovered ? 92 : 72) : 0;
-          const baseY = isCenter ? (isHovered ? -4 : 0) : isHovered ? 8 : 14;
+          const baseX = isLeft ? (isHovered ? -90 : -72) : isRight ? (isHovered ? 90 : 72) : 0;
+          const baseY = isCenter ? (isHovered ? -4 : 0) : isHovered ? 8 : 12;
           const baseRotate = isLeft ? (isHovered ? -11 : -7.5) : isRight ? (isHovered ? 11 : 7.5) : 0;
-          const baseScale = isCenter ? (isHovered ? 1.02 : 1) : slot === "back" ? 0.78 : 0.88;
+          const baseScale = isCenter ? (isHovered ? 1.03 : 1) : slot === "back" ? 0.78 : 0.87;
           const zIndex = isCenter ? 30 : isRight ? 20 : isLeft ? 15 : 5;
-          const opacity = slot === "back" ? 0 : isCenter ? 1 : 0.92;
+          const opacity = slot === "back" ? 0 : isCenter ? 1 : 0.94;
 
           return (
             <motion.div
@@ -239,85 +229,81 @@ export function HeroTopperDeck() {
                 scale: baseScale,
                 opacity,
               }}
-              whileHover={isCenter ? { scale: 1.035 } : { scale: 0.92, y: 4 }}
+              whileHover={isCenter ? { scale: 1.04 } : { scale: 0.91, y: 4 }}
               transition={{
                 type: "spring",
-                stiffness: 240,
-                damping: 22,
-                mass: 0.9,
+                stiffness: 230,
+                damping: 20,
+                mass: 0.85,
               }}
               style={{
                 zIndex,
                 rotateX: isCenter ? centerRotateX : 0,
                 rotateY: isCenter ? centerRotateY : 0,
-                translateX: isCenter ? centerShiftX : isLeft ? leftWingX : isRight ? rightWingX : 0,
-                translateY: isCenter ? centerShiftY : 0,
+                translateX: isCenter
+                  ? centerShiftX
+                  : isLeft
+                  ? leftWingShiftX
+                  : isRight
+                  ? rightWingShiftX
+                  : 0,
+                translateY: isCenter
+                  ? centerShiftY
+                  : isLeft
+                  ? leftWingShiftY
+                  : isRight
+                  ? rightWingShiftY
+                  : 0,
                 pointerEvents: slot === "back" ? "none" : "auto",
               }}
-              className={`absolute w-[235px] sm:w-[272px] h-[335px] sm:h-[372px] rounded-[26px] overflow-hidden cursor-pointer border ${
+              className={`group absolute w-[212px] sm:w-[244px] h-[296px] sm:h-[334px] rounded-[24px] overflow-hidden cursor-pointer border ${
                 isCenter
-                  ? "border-white/35 shadow-[0_28px_60px_-12px_rgba(22,34,48,0.45)]"
-                  : "border-white/20 shadow-[0_20px_40px_-14px_rgba(22,34,48,0.3)]"
+                  ? "border-white/30 shadow-[0_28px_56px_-12px_rgba(15,23,42,0.48)]"
+                  : "border-white/20 shadow-[0_18px_38px_-14px_rgba(15,23,42,0.34)]"
               }`}
             >
-              {/* Rich Layered Backdrop */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${topper.gradient}`} />
+              {/* Full-Bleed Vibrant Photo */}
               <img
                 src={topper.imageUrl}
                 alt={topper.name}
-                className="absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-luminosity scale-105 transition-transform duration-700"
+                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
-              {/* Clean Portrait Spotlight Frame */}
-              <div className="relative z-10 h-full flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-b from-black/35 via-transparent to-[#0B1226]/95">
-                {/* Top Badges Row */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-3 py-1 text-[10px] font-extrabold tracking-wider text-white">
-                    <Sparkles className="h-3 w-3 text-[#FFD447]" />
+
+              {/* Clean Cinematic Dark Scrim Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090E1A]/95 via-[#090E1A]/35 to-black/25" />
+
+              {/* Foreground Editorial Overlay */}
+              <div className="relative z-10 h-full flex flex-col justify-between p-4 sm:p-5">
+                {/* Single Clean Top-Left Tag */}
+                <div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 px-3 py-1 text-[10px] font-bold tracking-wider text-white uppercase">
+                    <Sparkles className="h-2.5 w-2.5 text-[#FFD447]" />
                     {topper.badge}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#363C7A] shadow">
-                    <Award className="h-3 w-3" /> TOPPER
-                  </span>
                 </div>
 
-                {/* Center Topper Image Showcase + Play/Spotlight Button */}
-                <div className="relative flex flex-col items-center justify-center my-auto">
-                  <div className="relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden border border-white/25 bg-[#101828]/60 shadow-inner flex items-center justify-center">
-                    <img
-                      src={topper.imageUrl}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 h-full w-full object-cover blur-lg opacity-45 scale-110"
-                    />
-                    <img
-                      src={topper.imageUrl}
-                      alt={topper.name}
-                      className="relative z-10 max-h-full max-w-full object-contain drop-shadow-md"
-                    />
-                    <motion.div
-                      animate={isCenter ? { scale: [1, 1.08, 1] } : { scale: 1 }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute z-20 h-11 w-11 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center text-white shadow-lg"
-                    >
-                      <Play className="h-4 w-4 fill-white ml-0.5" />
-                    </motion.div>
-                  </div>
-                </div>
-
-                {/* Bottom Editorial Typography */}
-                <div className="space-y-1.5 text-left">
-                  <div
-                    className="text-[11px] font-bold tracking-wide"
-                    style={{ color: topper.accentColor }}
+                {/* Centered Frosted Play Spotlight Trigger */}
+                <div className="flex items-center justify-center my-auto">
+                  <motion.div
+                    animate={isCenter ? { scale: [1, 1.07, 1] } : { scale: 1 }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                    className="h-12 w-12 rounded-full bg-white/20 backdrop-blur-md border border-white/45 flex items-center justify-center text-white shadow-[0_8px_24px_rgba(0,0,0,0.3)] group-hover:bg-white/30 transition"
                   >
+                    <Play className="h-4 w-4 fill-white ml-0.5" />
+                  </motion.div>
+                </div>
+
+                {/* Clean Bottom Headline Stack */}
+                <div className="space-y-0.5 text-left">
+                  <div className="text-[11px] font-medium text-white/75 line-clamp-1">
                     {topper.highlight}
                   </div>
-                  <div className="text-lg sm:text-xl font-extrabold text-white leading-tight">
+                  <div className="text-lg sm:text-[21px] font-extrabold text-white leading-tight tracking-tight">
                     {topper.name} — {topper.program}
                   </div>
-                  <p className="text-[11px] text-white/80 line-clamp-2 leading-relaxed">
-                    “{topper.quote}”
-                  </p>
+                  <div className="text-[11px] font-semibold text-[#FFD447] pt-0.5">
+                    {topper.batch}
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -325,47 +311,21 @@ export function HeroTopperDeck() {
         })}
       </div>
 
-      {/* Bottom Carousel Controls Bar */}
-      <div className="mt-2 flex items-center justify-between gap-3 px-2 sm:px-4">
-        <div className="flex items-center gap-2">
+      {/* Subtle Minimal Slide Dots Below (Clean & Uncluttered) */}
+      <div className="mt-1 flex items-center justify-center gap-1.5">
+        {HERO_TOPPERS.map((t, i) => (
           <button
+            key={t.id}
             type="button"
-            onClick={goPrev}
-            aria-label="Previous topper"
-            className="h-8 w-8 rounded-full glass-card flex items-center justify-center text-[#363C7A] hover:bg-white transition shadow-sm"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-          </button>
-          <div className="flex items-center gap-1.5 px-1">
-            {HERO_TOPPERS.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                aria-label={`Show ${t.name}`}
-                onClick={() => setActiveIdx(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === activeIdx ? "w-6 bg-[#363C7A]" : "w-2 bg-[#363C7A]/25 hover:bg-[#363C7A]/50"
-                }`}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Next topper"
-            className="h-8 w-8 rounded-full glass-card flex items-center justify-center text-[#363C7A] hover:bg-white transition shadow-sm"
-          >
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        <Link
-          href="/results"
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#363C7A] hover:underline"
-        >
-          <span>{activeTopper.name} & Results</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+            aria-label={`Show ${t.name}`}
+            onClick={() => setActiveIdx(i)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === activeIdx
+                ? "w-6 bg-[#363C7A]"
+                : "w-1.5 bg-[#363C7A]/25 hover:bg-[#363C7A]/50"
+            }`}
+          />
+        ))}
       </div>
 
       {/* Interactive Topper Spotlight Modal */}
@@ -404,8 +364,8 @@ export function HeroTopperDeck() {
                 >
                   <X className="h-4 w-4" />
                 </button>
-                <span className="absolute bottom-3 left-3 z-20 rounded-full bg-[#FFD447] px-3 py-1 text-[10px] font-extrabold text-[#363C7A]">
-                  {selectedTopper.badge}
+                <span className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1 rounded-full bg-[#FFD447] px-3 py-1 text-[10px] font-extrabold text-[#363C7A]">
+                  <Award className="h-3 w-3" /> {selectedTopper.badge}
                 </span>
               </div>
               <div className="p-6 space-y-3">
