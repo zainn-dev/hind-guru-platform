@@ -13,7 +13,6 @@ import {
   FileText,
   GraduationCap,
   Image as ImageIcon,
-  Menu,
   MessageSquare,
   Phone,
   Play,
@@ -71,6 +70,7 @@ export function Navbar() {
         setSearchOpen((v) => !v);
       } else if (e.key === "Escape") {
         setSearchOpen(false);
+        setMobileOpen(false);
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -355,64 +355,123 @@ export function Navbar() {
                   </div>
                 )}
 
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => setMobileOpen((v) => !v)}
                   aria-label="Toggle mobile menu"
-                  className="xl:hidden p-2.5 rounded-full border border-[#363C7A]/15 bg-white/80 text-[#363C7A]"
+                  aria-expanded={mobileOpen}
+                  className="xl:hidden relative h-10 w-10 rounded-full border border-[#363C7A]/20 bg-white/85 text-[#363C7A] flex flex-col items-center justify-center gap-[5px] shadow-sm hover:bg-white transition"
                 >
-                  {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                </button>
+                  <motion.span
+                    animate={mobileOpen ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="block h-[2px] w-[18px] rounded-full bg-[#363C7A] origin-center"
+                  />
+                  <motion.span
+                    animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="block h-[2px] w-[18px] rounded-full bg-[#363C7A]"
+                  />
+                  <motion.span
+                    animate={mobileOpen ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="block h-[2px] w-[18px] rounded-full bg-[#363C7A] origin-center"
+                  />
+                </motion.button>
               </div>
             </div>
 
-            {mobileOpen && (
-              <div className="xl:hidden border-t border-[#363C7A]/10 py-3 space-y-1 text-sm font-semibold">
-                {[
-                  ["Home", "/"],
-                  ["About Us", "/about"],
-                  ["Philosophy", "/philosophy"],
-                  ["Courses (NEET, JEE, Foundation, CUET)", "/courses"],
-                  ["Faculty", "/faculty"],
-                  ["Photo Gallery", "/gallery"],
-                  ["Video Gallery (Reels)", "/video-gallery"],
-                  ["Old Paper & Test Series", "/test-series"],
-                  ["Live Classes", "/live-classes"],
-                  ["Study Materials", "/study-materials"],
-                  ["Guru Connect", "/guru-connect"],
-                  ["Quick Meet", "/guru-quick-meet"],
-                  ["Contact", "/contact"],
-                ].map(([label, href]) => (
-                  <Link
-                    key={href}
-                    href={href!}
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-2xl px-3.5 py-2 text-[#162230] hover:bg-[#363C7A]/10 hover:text-[#363C7A]"
-                  >
-                    {label}
-                  </Link>
-                ))}
-                <div className="pt-2 flex gap-2">
-                  <Link
-                    href={session ? dashboardHref : "/login"}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex-1 text-center rounded-full border border-[#363C7A]/25 py-2 text-[#363C7A]"
-                  >
-                    {session ? "Dashboard" : "Login"}
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex-1 text-center rounded-full bg-[#363C7A] py-2 text-white"
-                  >
-                    Apply Now
-                  </Link>
-                </div>
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {mobileOpen && (
+                <motion.div
+                  key="mobile-drawer"
+                  initial={{ height: 0, opacity: 0, y: -6 }}
+                  animate={{ height: "auto", opacity: 1, y: 0 }}
+                  exit={{ height: 0, opacity: 0, y: -6 }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="xl:hidden overflow-hidden border-t border-[#363C7A]/10"
+                >
+                  <div className="max-h-[72vh] overflow-y-auto py-3 px-1 space-y-1 text-sm font-semibold">
+                    {[
+                      ["Home", "/"],
+                      ["About Us", "/about"],
+                      ["Philosophy", "/philosophy"],
+                      ["Courses (NEET, JEE, Foundation, CUET)", "/courses"],
+                      ["Faculty", "/faculty"],
+                      ["Photo Gallery", "/gallery"],
+                      ["Video Gallery (Reels)", "/video-gallery"],
+                      ["Old Paper & Test Series", "/test-series"],
+                      ["Live Classes", "/live-classes"],
+                      ["Study Materials", "/study-materials"],
+                      ["Guru Connect", "/guru-connect"],
+                      ["Quick Meet", "/guru-quick-meet"],
+                      ["Contact", "/contact"],
+                    ].map(([label, href], idx) => (
+                      <motion.div
+                        key={href}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -6 }}
+                        transition={{
+                          duration: 0.24,
+                          delay: Math.min(idx * 0.02, 0.22),
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      >
+                        <Link
+                          href={href!}
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-[#162230] hover:bg-[#363C7A]/10 hover:text-[#363C7A] active:scale-[0.99] transition"
+                        >
+                          <span>{label}</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-[#363C7A]/50" />
+                        </Link>
+                      </motion.div>
+                    ))}
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.28, delay: 0.16 }}
+                      className="pt-3 pb-1 flex gap-2.5"
+                    >
+                      <Link
+                        href={session ? dashboardHref : "/login"}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex-1 text-center rounded-full border border-[#363C7A]/25 bg-white/80 py-2.5 text-[#363C7A] font-bold hover:bg-white transition"
+                      >
+                        {session ? "Dashboard" : "Login"}
+                      </Link>
+                      <Link
+                        href="/register"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex-1 text-center rounded-full bg-[#363C7A] py-2.5 text-white font-bold shadow-md hover:bg-[#242856] transition"
+                      >
+                        Apply Now
+                      </Link>
+                    </motion.div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </nav>
         </div>
       </header>
+
+      {/* Subtle Blur Backdrop When Mobile Menu Is Open */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.26 }}
+            onClick={() => setMobileOpen(false)}
+            className="xl:hidden fixed inset-0 z-40 bg-[#162230]/35 backdrop-blur-[3px]"
+          />
+        )}
+      </AnimatePresence>
 
       {/* SPOTLIGHT GLASSMORPHISM SEARCH MODAL (Cmd+K / Click) */}
       <AnimatePresence>
