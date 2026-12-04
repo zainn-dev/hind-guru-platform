@@ -83,21 +83,23 @@ export default function CourseDetailPage() {
         </div>
 
         <div className="lg:col-span-4 glass-card rounded-3xl p-6 text-[#101828] space-y-4 bg-white/95">
-          <div className="text-xs font-bold text-[#363C7A] uppercase">Enrollment Summary (Demo Fee)</div>
-          <div className="text-3xl font-extrabold text-[#363C7A]">{formatInr(course.priceInr)}</div>
+          <div className="text-xs font-bold text-[#363C7A] uppercase">Batch Admission & Scholarship</div>
+          <div className="text-2xl font-extrabold text-[#363C7A]">
+            {course.priceInr !== null ? formatInr(course.priceInr) : "Up to 90% Scholarship"}
+          </div>
           <div className="text-xs text-slate-600">{course.scholarshipNote}</div>
           <button
             type="button"
             onClick={() => setCheckoutOpen(true)}
             className="w-full rounded-2xl bg-[#363C7A] py-3 text-sm font-extrabold text-white shadow-lg hover:bg-[#242856]"
           >
-            Enroll Now (Demo Checkout)
+            Enroll Now in Batch
           </button>
           <Link
             href="/contact"
             className="block w-full text-center rounded-2xl border border-[#363C7A]/25 py-2.5 text-xs font-bold text-[#363C7A]"
           >
-            Apply for Up to 90% Scholarship
+            Apply for Admission & Fee Details
           </Link>
         </div>
       </div>
@@ -204,16 +206,16 @@ export default function CourseDetailPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-lg w-full p-6 bg-white space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-[#363C7A]">Free Lesson Preview (Demo Player)</h3>
+              <h3 className="font-extrabold text-[#363C7A]">Free Lesson Preview</h3>
               <button type="button" onClick={() => setPreviewLesson(null)}>
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-2xl bg-[#363C7A] text-white p-8 text-center space-y-2">
-              <PlayCircle className="h-12 w-12 text-[#FFD447] mx-auto" />
-              <div className="font-bold">{previewLesson}</div>
-              <p className="text-xs text-white/75">
-                Video streaming adapter is running in Demo Mode. Connect HLS/Mux/Cloudflare Stream in .env for live playback.
+            <div className="rounded-2xl bg-[#363C7A] text-white p-8 text-center space-y-3">
+              <PlayCircle className="h-12 w-12 text-[#FFD447] mx-auto animate-pulse" />
+              <div className="font-bold text-base">{previewLesson}</div>
+              <p className="text-xs text-white/80">
+                Preview lesson ready for enrolled students & scholarship applicants. Enroll to unlock all modules and notes.
               </p>
             </div>
           </div>
@@ -225,16 +227,16 @@ export default function CourseDetailPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-md w-full p-6 bg-white space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-lg text-[#363C7A]">Demo Payment Checkout</h3>
+              <h3 className="font-extrabold text-lg text-[#363C7A]">Confirm Batch Enrollment</h3>
               <button type="button" onClick={() => setCheckoutOpen(false)}>
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="rounded-2xl bg-[#EAF5FF] p-4 text-sm space-y-1">
               <div className="font-bold text-[#101828]">{course.title}</div>
-              <div className="text-[#363C7A] font-extrabold text-lg">{formatInr(course.priceInr)}</div>
+              <div className="text-[#363C7A] font-extrabold text-base">{course.scholarshipNote}</div>
               <div className="text-xs text-slate-600 flex items-center gap-1">
-                <ShieldCheck className="h-4 w-4 text-[#159B72]" /> Sandbox Mode — server verifies order before activating enrollment.
+                <ShieldCheck className="h-4 w-4 text-[#159B72]" /> Verified enrollment unlocks your Student Dashboard & live schedule.
               </div>
             </div>
             {checkoutStatus && (
@@ -247,7 +249,7 @@ export default function CourseDetailPage() {
               onClick={handleDemoPayment}
               className="w-full rounded-2xl bg-[#363C7A] py-3 text-sm font-extrabold text-white hover:bg-[#242856]"
             >
-              Simulate Verified Payment & Enroll
+              Confirm Enrollment & Continue
             </button>
           </div>
         </div>

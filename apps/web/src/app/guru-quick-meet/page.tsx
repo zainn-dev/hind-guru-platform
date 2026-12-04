@@ -48,7 +48,7 @@ export default function GuruQuickMeetPage() {
         });
         setBookings((prev) => [res.data, ...prev]);
         setTopic("");
-        setMessage(`Confirmed! Room ${res.data.meetingRoomCode} (Demo Video Adapter).`);
+        setMessage(`Confirmed! Meeting Room ${res.data.meetingRoomCode} reserved with ${faculty.name}.`);
         return;
       } catch (err) {
         setMessage(err instanceof Error ? err.message : "Booking error");
@@ -71,14 +71,14 @@ export default function GuruQuickMeetPage() {
       ...prev,
     ]);
     setTopic("");
-    setMessage(`Booked Locally (Demo Mode)! Room ${code}.`);
+    setMessage(`Slot Confirmed! Meeting Room ${code} with ${faculty.name}.`);
   }
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-6 glass-card rounded-3xl p-7 space-y-5">
         <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#363C7A]">
-          1-ON-1 DOUBT SESSION • DEMO VIDEO ADAPTER
+          1-ON-1 FACULTY DOUBT SESSION
         </span>
         <h1 className="text-3xl font-extrabold text-[#101828]">Book Guru Quick Meet</h1>
 

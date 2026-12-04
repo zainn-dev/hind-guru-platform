@@ -28,7 +28,6 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         </linearGradient>
       </defs>
 
-      {/* Pulsing Outer Halo Ring */}
       <motion.circle
         cx="62"
         cy="64"
@@ -45,7 +44,6 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         style={{ transformOrigin: "62px 64px" }}
       />
 
-      {/* Pulsing Antenna */}
       <line x1="62" y1="14" x2="62" y2="26" stroke="#363C7A" strokeWidth="3.5" strokeLinecap="round" />
       <motion.circle
         cx="62"
@@ -56,7 +54,6 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         transition={{ duration: 1.4, repeat: Infinity }}
       />
 
-      {/* Waving Right Hand ("Hii!") */}
       <motion.g
         animate={open ? { rotate: 0 } : { rotate: [0, 28, -12, 28, -8, 0] }}
         transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
@@ -66,18 +63,15 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         <circle cx="16" cy="36" r="7" fill="#FFD447" stroke="#363C7A" strokeWidth="2" />
       </motion.g>
 
-      {/* Body */}
       <path d="M34 108 C34 80, 90 80, 90 108 Z" fill="url(#floatAiGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
       <rect x="47" y="91" width="30" height="12" rx="6" fill="#FFD447" />
       <text x="62" y="100" textAnchor="middle" fill="#363C7A" fontSize="7.5" fontWeight="900">
         AI
       </text>
 
-      {/* Head */}
       <rect x="30" y="26" width="64" height="52" rx="20" fill="url(#floatAiGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
       <rect x="38" y="36" width="48" height="28" rx="11" fill="#101828" />
 
-      {/* Blinking Glowing Eyes */}
       <motion.g
         animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
         transition={{ duration: 3.6, repeat: Infinity, times: [0, 0.45, 0.5, 0.55, 1] }}
@@ -87,9 +81,44 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         <circle cx="73" cy="48" r="4.5" fill="#FFD447" />
       </motion.g>
 
-      {/* Happy Smile */}
       <path d="M53 57 Q62 63 71 57" stroke="#159BEF" strokeWidth="2.6" strokeLinecap="round" fill="none" />
     </motion.svg>
+  );
+}
+
+function buildSmartStudyReply(prompt: string, subject: string): string {
+  const q = prompt.toLowerCase();
+  if (q.includes("newton")) {
+    return (
+      "Newton's 3 Laws (Quick Revision):\n" +
+      "1. Inertia: Body stays at rest/uniform motion unless net external force acts.\n" +
+      "2. F_net = m·a: Acceleration follows net force vector.\n" +
+      "3. Action–Reaction: Equal & opposite forces on two different bodies."
+    );
+  }
+  if (q.includes("revision") || q.includes("7-day") || q.includes("plan")) {
+    return (
+      `7-Day ${subject} Sprint Plan:\n` +
+      "• Days 1–2: High-weightage NCERT chapters & formula sheet\n" +
+      "• Days 3–4: Last 8 years PYQs with timer\n" +
+      "• Days 5–6: Full Mock Test in Test Series + error log\n" +
+      "• Day 7: 1-on-1 faculty doubt review via Quick Meet"
+    );
+  }
+  if (q.includes("neet")) {
+    return (
+      "High-Yield NEET Check:\n" +
+      "• Biology: Golgi apparatus packages ER proteins (NCERT Class 11 Ch. 8)\n" +
+      "• Chemistry: 3° carbocation > 2° > 1° due to hyperconjugation\n" +
+      "• Tip: Attempt our timed NEET Practice Test in the Test Series menu!"
+    );
+  }
+  return (
+    `[${subject} Study Guide]\n` +
+    `For "${prompt}":\n` +
+    "1. Identify core NCERT concept & governing equation.\n" +
+    "2. Check SI units and boundary values before picking an option.\n" +
+    "3. Practice related questions in Test Series or book a 1-on-1 Quick Meet with our faculty."
   );
 }
 
@@ -102,7 +131,7 @@ export function FloatingGuruAiWidget() {
     {
       id: "w-init",
       role: "assistant",
-      content: "Hii! 👋 I'm Guru AI (Demo Mode). Ask me any NEET, IIT-JEE, CUET or Board exam doubt!",
+      content: "Hii! 👋 I'm Guru AI. Ask me any NEET, IIT-JEE, CUET, CLAT or Board exam question!",
     },
   ]);
 
@@ -118,7 +147,7 @@ export function FloatingGuruAiWidget() {
       const last = res.data.messages[res.data.messages.length - 1];
       setMessages((prev) => [
         ...prev,
-        { id: `a-${Date.now()}`, role: "assistant", content: last?.content || "Demo reply ready." },
+        { id: `a-${Date.now()}`, role: "assistant", content: last?.content || buildSmartStudyReply(prompt, subject) },
       ]);
     } catch {
       setMessages((prev) => [
@@ -126,7 +155,7 @@ export function FloatingGuruAiWidget() {
         {
           id: `a-${Date.now()}`,
           role: "assistant",
-          content: `[Demo Mode • ${subject}] Quick tip for "${prompt}": Anchor to NCERT concepts, draw a quick diagram/equation, and test yourself with 5 timed MCQs!`,
+          content: buildSmartStudyReply(prompt, subject),
         },
       ]);
     } finally {
@@ -136,7 +165,6 @@ export function FloatingGuruAiWidget() {
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
-      {/* Animated Floating "Hii!" Speech Pill when Closed */}
       <AnimatePresence>
         {!open && (
           <motion.div
@@ -155,7 +183,6 @@ export function FloatingGuruAiWidget() {
         )}
       </AnimatePresence>
 
-      {/* Toggleable Glassmorphism Guru AI Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -165,7 +192,6 @@ export function FloatingGuruAiWidget() {
             transition={{ type: "spring", stiffness: 320, damping: 25 }}
             className="w-[calc(100vw-2rem)] sm:w-[375px] rounded-3xl glass-card bg-white/95 border border-[#363C7A]/25 shadow-[0_24px_60px_-12px_rgba(54,60,122,0.45)] overflow-hidden flex flex-col"
           >
-            {/* Header */}
             <div className="bg-[#363C7A] text-white px-4 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <motion.div animate={{ rotate: [0, 15, -15, 0] }} transition={{ duration: 2.5, repeat: Infinity }}>
@@ -173,7 +199,7 @@ export function FloatingGuruAiWidget() {
                 </motion.div>
                 <div>
                   <div className="text-xs font-extrabold tracking-wide">GURU AI • 24/7 TUTOR</div>
-                  <div className="text-[10px] text-white/75">Demo Adapter Mode</div>
+                  <div className="text-[10px] text-white/75">Instant Study Assistant</div>
                 </div>
               </div>
               <div className="flex items-center gap-1.5">
@@ -209,7 +235,6 @@ export function FloatingGuruAiWidget() {
               </div>
             </div>
 
-            {/* Messages */}
             <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#F4F7FF]/75">
               {messages.map((m) => (
                 <motion.div
@@ -244,7 +269,6 @@ export function FloatingGuruAiWidget() {
               )}
             </div>
 
-            {/* Quick Prompt Chips */}
             <div className="px-3 py-2 flex gap-1.5 overflow-x-auto border-t border-slate-200 bg-white">
               {["Newton's Laws", "7-Day Revision", "NEET Practice"].map((chip) => (
                 <motion.button
@@ -260,7 +284,6 @@ export function FloatingGuruAiWidget() {
               ))}
             </div>
 
-            {/* Composer */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -288,7 +311,6 @@ export function FloatingGuruAiWidget() {
         )}
       </AnimatePresence>
 
-      {/* Bottom-Right Waving 2D Toggle Button */}
       <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}

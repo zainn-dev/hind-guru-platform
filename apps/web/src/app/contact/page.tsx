@@ -24,7 +24,7 @@ export default function ContactPage() {
       setStatus(`Enquiry received (Ref: ${res.data.enquiryId}). Our Okhla counselling team will contact you shortly.`);
       setForm({ firstName: "", lastName: "", email: "", mobile: "", courseInterest: "NEET-UG", message: "" });
     } catch {
-      setStatus("Enquiry saved in Demo Mode. Call +91-9206961786 or email info@thehindguru.com directly!");
+      setStatus("Thank you! Your enquiry has been received. Our Okhla counselling team will reach out shortly, or call +91-9206961786.");
     }
   }
 

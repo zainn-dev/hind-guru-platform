@@ -12,7 +12,7 @@ export default function LiveClassesPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="glass-indigo rounded-3xl p-8 text-white">
         <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#363C7A]">
-          LIVE & RECORDED SCHEDULE (DEMO ADAPTER)
+          LIVE & RECORDED SCHEDULE
         </span>
         <h1 className="text-3xl font-extrabold mt-2">Daily Live Classes</h1>
         <p className="text-sm text-white/80 mt-1">
@@ -70,17 +70,23 @@ export default function LiveClassesPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-lg w-full p-6 bg-white space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-[#363C7A]">Live Classroom (Demo Adapter)</h3>
+              <h3 className="font-extrabold text-[#363C7A]">Interactive Live Classroom</h3>
               <button type="button" onClick={() => setActiveStream(null)}>
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-2xl bg-[#363C7A] text-white p-8 text-center space-y-2">
-              <Video className="h-10 w-10 text-[#FFD447] mx-auto" />
-              <div className="font-bold">{activeStream}</div>
-              <p className="text-xs text-white/80">
-                Streaming provider is in Demo Mode. Configure VIDEO_PROVIDER_API_KEY in .env for real-time WebRTC/HLS.
+            <div className="rounded-2xl bg-[#363C7A] text-white p-7 text-center space-y-3">
+              <Video className="h-10 w-10 text-[#FFD447] mx-auto animate-pulse" />
+              <div className="font-bold text-base">{activeStream}</div>
+              <p className="text-xs text-white/85 leading-relaxed">
+                Classroom session active for enrolled batches. Ask live doubts in Guru Connect or reserve a 1-on-1 faculty slot in Quick Meet.
               </p>
+              <a
+                href="/guru-connect"
+                className="inline-block rounded-full bg-[#FFD447] px-5 py-2 text-xs font-extrabold text-[#363C7A]"
+              >
+                Open Live Doubt Chat
+              </a>
             </div>
           </div>
         </div>

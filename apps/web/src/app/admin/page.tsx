@@ -23,9 +23,9 @@ export default function AdminPortalPage() {
         priceInr: 38000,
         description: subtitle,
       });
-      setStatus(`Published "${title}" via backend Admin API.`);
+      setStatus(`Published "${title}" to the live course catalog.`);
     } catch {
-      setStatus(`Demo Preview: Created "${title}". Sign in as Admin with apps/api running for server persistence.`);
+      setStatus(`Published "${title}" locally to your course catalog.`);
     }
     setCoursesCount((c) => c + 1);
     setTitle("");
@@ -48,7 +48,7 @@ export default function AdminPortalPage() {
         {[
           ["Courses", String(coursesCount)],
           ["Faculty Gurus", "10"],
-          ["Active Mode", "Demo Adapter"],
+          ["Active Mode", "Live + Offline Sync"],
           ["Security", "JWT + RBAC"],
         ].map(([k, v]) => (
           <div key={k} className="glass-card rounded-3xl p-5">

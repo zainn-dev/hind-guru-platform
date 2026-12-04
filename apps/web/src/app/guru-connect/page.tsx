@@ -9,7 +9,7 @@ export default function GuruConnectPage() {
   const [messages, setMessages] = useState([
     {
       id: "m1",
-      sender: "You (Demo Student)",
+      sender: "Student",
       text: "Sir, in SN1 reactions when does 1,2-hydride shift occur?",
       mine: true,
     },

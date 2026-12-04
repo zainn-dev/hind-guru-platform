@@ -147,7 +147,9 @@ function CoursesCatalogInner() {
                 </div>
                 <div className="flex items-center justify-between pt-3 border-t border-[#363C7A]/10">
                   <div>
-                    <div className="font-extrabold text-[#363C7A]">{formatInr(c.priceInr)}</div>
+                    <div className="font-extrabold text-[#363C7A]">
+                      {c.priceInr !== null ? formatInr(c.priceInr) : "Up to 90% Scholarship"}
+                    </div>
                     <div className="text-[11px] text-[#667085]">{c.scholarshipNote}</div>
                   </div>
                   <Link

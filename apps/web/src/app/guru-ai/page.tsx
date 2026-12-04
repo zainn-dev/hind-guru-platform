@@ -23,7 +23,7 @@ export default function GuruAiPage() {
           id: "m-1",
           role: "assistant",
           content:
-            "**[Demo Mode — Guru AI Tutor]**\nAsk me any NEET, IIT-JEE, CUET, or Class 11/12 concept! Configure `AI_PROVIDER_API_KEY` in `apps/api/.env` for live LLM responses.",
+            "Hello! I'm **Guru AI Tutor**.\nAsk me any NEET, IIT-JEE, CUET, CLAT, or Class 11/12 concept and I'll break it down step by step.",
         },
       ],
     },
@@ -46,7 +46,7 @@ export default function GuruAiPage() {
           {
             id: `init-${id}`,
             role: "assistant",
-            content: "Started a fresh Guru AI session (Demo Adapter). Pick a subject and ask your question!",
+            content: "Started a fresh Guru AI study session. Pick a subject and ask your question!",
           },
         ],
       },
@@ -74,7 +74,7 @@ export default function GuruAiPage() {
       )
     );
 
-    let reply = `[Demo Mode • ${activeChat.subject}] Step-by-step guide for "${prompt}":\n1. Recall the governing formula/NCERT principle.\n2. Substitute known quantities with SI units.\n3. Verify extreme cases before selecting your MCQ option.`;
+    let reply = `[${activeChat.subject} Study Guide] Step-by-step guide for "${prompt}":\n1. Recall the governing formula/NCERT principle.\n2. Substitute known quantities with SI units.\n3. Verify extreme cases before selecting your MCQ option.`;
 
     try {
       const res = await webApi.guruAi.ask({ subject: activeChat.subject, prompt });
@@ -101,7 +101,7 @@ export default function GuruAiPage() {
           <GuruAi2DCharacter thinking={loading} />
           <div>
             <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#363C7A]">
-              DEMO ADAPTER
+              24/7 AI TUTOR
             </span>
             <h1 className="text-xl font-extrabold text-[#101828] mt-1">Guru AI Tutor</h1>
           </div>

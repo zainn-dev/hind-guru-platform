@@ -26,7 +26,7 @@ export default function GuruShortsPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="glass-card rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-extrabold text-[#363C7A] uppercase">GURU SHORTS • DEMO FEED</span>
+          <span className="text-xs font-extrabold text-[#363C7A] uppercase">GURU SHORTS • CONCEPT BITES</span>
           <h1 className="text-3xl font-extrabold text-[#101828] mt-1">60-Second Concept Boosters</h1>
         </div>
         <div className="flex gap-2">
@@ -66,7 +66,7 @@ export default function GuruShortsPage() {
                 </button>
                 {playing && (
                   <div className="absolute top-12 left-3 right-3 rounded-xl bg-black/60 p-2.5 text-[11px]">
-                    ▶ Playing Demo Reel: {s.caption}
+                    ▶ Playing Concept Reel: {s.caption}
                   </div>
                 )}
                 <div className="absolute bottom-4 left-4 right-4 space-y-1">

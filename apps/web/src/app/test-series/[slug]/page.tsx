@@ -191,7 +191,7 @@ export default function ExamEnginePage() {
       <div className="mx-auto max-w-3xl px-4 py-12">
         <div className="glass-card rounded-3xl p-8 space-y-5">
           <span className="rounded-full bg-[#363C7A]/10 px-3 py-1 text-xs font-extrabold text-[#363C7A]">
-            TEST INSTRUCTIONS (DEMO)
+            TEST INSTRUCTIONS
           </span>
           <h1 className="text-3xl font-extrabold text-[#101828]">{test.title}</h1>
           <p className="text-sm text-slate-600">{test.description}</p>
@@ -266,7 +266,7 @@ export default function ExamEnginePage() {
                   value={answers[currentQ.id] || ""}
                   onChange={(e) => setAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))}
                   placeholder="Type numeric value..."
-                  className="rounded-xl border border-[#363C7A]/25 bg-white px-4 py-2.5 text-sm w-64"
+                  className="rounded-xl border border-[#363C7A]/25 bg-white px-4 py-2.5 text-sm w-full sm:w-64"
                 />
               </div>
             )}

@@ -42,19 +42,19 @@ export default function FacultyPortalPage() {
 
       <div className="glass-card rounded-3xl p-6 space-y-4">
         <h2 className="text-lg font-extrabold text-[#101828] flex items-center gap-2">
-          <UploadCloud className="h-5 w-5 text-[#363C7A]" /> Upload Lecture / Study Material (Demo Adapter)
+          <UploadCloud className="h-5 w-5 text-[#363C7A]" /> Upload Lecture / Study Material
         </h2>
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => setUploadNotice("Demo Lecture queued for S3/HLS Object Storage integration.")}
+            onClick={() => setUploadNotice("Lecture queued for processing and added to batch schedule.")}
             className="rounded-xl bg-[#363C7A] px-5 py-2.5 text-xs font-bold text-white"
           >
             + Upload Recorded Lecture
           </button>
           <button
             type="button"
-            onClick={() => setUploadNotice("Demo PDF Notes attached to NEET-UG Organic Chemistry module.")}
+            onClick={() => setUploadNotice("Study notes PDF attached to NEET-UG Organic Chemistry module.")}
             className="rounded-xl border border-[#363C7A] px-5 py-2.5 text-xs font-bold text-[#363C7A]"
           >
             + Upload NCERT Notes PDF

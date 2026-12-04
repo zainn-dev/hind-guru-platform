@@ -26,8 +26,8 @@ export default function StudentDashboardPage() {
       <aside className="lg:col-span-3 glass-card rounded-3xl p-5 space-y-4 h-fit">
         <div className="rounded-2xl bg-[#363C7A] text-white p-4 space-y-1">
           <div className="text-[11px] font-bold text-[#FFD447]">STUDENT DASHBOARD</div>
-          <div className="font-extrabold text-base truncate">{session?.user.name || "Demo Scholar"}</div>
-          <div className="text-xs text-white/75">{session?.user.email || "student@hindguru.demo"}</div>
+          <div className="font-extrabold text-base truncate">{session?.user.name || "Hind Guru Scholar"}</div>
+          <div className="text-xs text-white/75">{session?.user.email || "student@thehindguru.com"}</div>
         </div>
 
         <nav className="space-y-1">
@@ -69,7 +69,7 @@ export default function StudentDashboardPage() {
                 </div>
                 <div>
                   <div className="text-2xl font-extrabold text-[#363C7A]">12 Days</div>
-                  <div className="text-xs text-slate-500 font-semibold">Learning Streak (Demo)</div>
+                  <div className="text-xs text-slate-500 font-semibold">Learning Streak</div>
                 </div>
               </div>
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
@@ -87,7 +87,7 @@ export default function StudentDashboardPage() {
                 </div>
                 <div>
                   <div className="text-2xl font-extrabold text-[#363C7A]">88%</div>
-                  <div className="text-xs text-slate-500 font-semibold">Demo Mock Accuracy</div>
+                  <div className="text-xs text-slate-500 font-semibold">Practice Test Accuracy</div>
                 </div>
               </div>
             </div>
@@ -114,7 +114,7 @@ export default function StudentDashboardPage() {
 
         {(tab === "My Courses" || tab === "Live & Recorded") && (
           <div className="glass-card rounded-3xl p-6 space-y-5">
-            <h2 className="text-xl font-extrabold text-[#101828]">Enrolled Course & Lesson Player (Demo)</h2>
+            <h2 className="text-xl font-extrabold text-[#101828]">Enrolled Course & Lesson Player</h2>
             {FALLBACK_COURSES[0]!.modules.map((m) => (
               <div key={m.id} className="space-y-2.5">
                 <div className="font-bold text-sm text-[#363C7A]">{m.title}</div>
@@ -126,7 +126,7 @@ export default function StudentDashboardPage() {
                         <PlayCircle className="h-5 w-5 text-[#363C7A]" />
                         <div>
                           <div className="font-bold text-sm text-[#101828]">{l.title}</div>
-                          <div className="text-xs text-slate-500">{l.durationMinutes} mins • Demo Video Player</div>
+                          <div className="text-xs text-slate-500">{l.durationMinutes} mins • Recorded Lecture</div>
                         </div>
                       </div>
                       <button
@@ -172,7 +172,7 @@ export default function StudentDashboardPage() {
         {tab === "Notifications" && (
           <div className="glass-card rounded-3xl p-6 space-y-3">
             <h2 className="text-xl font-extrabold text-[#101828] flex items-center gap-2">
-              <Bell className="h-5 w-5 text-[#363C7A]" /> Notifications (Demo)
+              <Bell className="h-5 w-5 text-[#363C7A]" /> Notifications
             </h2>
             <div className="rounded-2xl bg-white p-4 text-sm">
               <strong>Live Class Starting Soon:</strong> Mr. Danish Kalim — Human Reproduction (Today 5:30 PM IST)
@@ -189,7 +189,7 @@ export default function StudentDashboardPage() {
             <div className="rounded-2xl bg-white p-4 flex items-center justify-between text-sm">
               <div>
                 <div className="font-bold">NEET-UG One Year Classroom & Digital Program</div>
-                <div className="text-xs text-slate-500">Receipt: HGA-RCPT-2026-0001 • Demo Sandbox</div>
+                <div className="text-xs text-slate-500">Receipt: HGA-RCPT-2026-0001 • Active Batch</div>
               </div>
               <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold">PAID</span>
             </div>

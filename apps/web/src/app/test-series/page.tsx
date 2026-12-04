@@ -10,9 +10,9 @@ export default function TestSeriesPage() {
         <span className="text-xs font-extrabold uppercase tracking-widest text-[#363C7A]">
           IIT-JEE • NEET • CUET • CLAT
         </span>
-        <h1 className="text-3xl font-extrabold text-[#101828] mt-1">Hind Guru Online Test Series</h1>
-        <p className="text-sm text-slate-600 mt-2 max-w-3xl">
-          Attempt timed NTA-pattern tests with question palettes, mark-for-review, negative marking, and authoritative backend scoring (labelled Demo Questions until official question banks are uploaded).
+        <h1 className="text-3xl font-extrabold text-[#162230] mt-1">Hind Guru Online Test Series</h1>
+        <p className="text-sm text-[#667085] mt-2 max-w-3xl">
+          Attempt timed NTA-pattern tests with question palettes, mark-for-review, negative marking, and instant score analytics.
         </p>
       </div>
 
@@ -24,7 +24,7 @@ export default function TestSeriesPage() {
                 <span className="rounded-full bg-[#363C7A] px-3 py-1 font-bold text-[#FFD447]">
                   {t.category.replace("_", " ")}
                 </span>
-                <span className="rounded-full bg-[#363C7A]/10 px-2.5 py-0.5 font-bold text-[#363C7A]">Demo Test</span>
+                <span className="rounded-full bg-[#363C7A]/10 px-2.5 py-0.5 font-bold text-[#363C7A]">NTA Pattern</span>
               </div>
               <h2 className="text-lg font-extrabold text-[#101828]">{t.title}</h2>
               <p className="text-sm text-slate-600">{t.description}</p>

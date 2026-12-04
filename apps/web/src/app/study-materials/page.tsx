@@ -1,14 +1,73 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, FileText } from "lucide-react";
+import { CheckCircle2, Download, FileText } from "lucide-react";
 
 const MATERIALS = [
-  { id: "mat-1", title: "IIT-JEE Old Papers & Solutions Archive", category: "IIT_JEE", pages: "48 Pages • Demo PDF" },
-  { id: "mat-2", title: "NEET-UG Old Papers & NCERT Line Notes", category: "NEET", pages: "62 Pages • Demo PDF" },
-  { id: "mat-3", title: "Organic Chemistry Named Reactions Mindmap", category: "NEET", pages: "18 Pages • Demo PDF" },
-  { id: "mat-4", title: "CUET Section III Quantitative Formula Book", category: "CUET_CLAT", pages: "24 Pages • Demo PDF" },
-  { id: "mat-5", title: "Class 9 & 10 Foundation Science Question Bank", category: "FOUNDATION", pages: "35 Pages • Demo PDF" },
+  {
+    id: "mat-1",
+    filename: "hind-guru-iit-jee-formula-archive.txt",
+    title: "IIT-JEE Old Papers & High-Yield Formula Archive",
+    category: "IIT_JEE",
+    pages: "Physics • Chemistry • Maths",
+    content:
+      "THE HIND GURU ACADEMY — IIT-JEE HIGH-YIELD FORMULA SHEET\n" +
+      "Head Office: D-6, Kalindi Kunj Road, Abul Fazal Enclave, Jamia Nagar, Okhla, New Delhi\n\n" +
+      "1. Kinematics: v = u + at, s = ut + 1/2 at^2, Range R = u^2 sin(2θ) / g\n" +
+      "2. Rotational Motion: τ = Iα, L = Iω, Parallel Axis I = I_cm + Md^2\n" +
+      "3. Calculus: King's Property ∫[a->b] f(x)dx = ∫[a->b] f(a+b-x)dx\n" +
+      "4. Chemistry: pH = -log10[H+], ΔG = ΔH - TΔS\n",
+  },
+  {
+    id: "mat-2",
+    filename: "hind-guru-neet-ncert-notes.txt",
+    title: "NEET-UG Old Papers & NCERT Line Notes",
+    category: "NEET",
+    pages: "Botany • Zoology • Physics • Chemistry",
+    content:
+      "THE HIND GURU ACADEMY — NEET-UG NCERT QUICK REVISION NOTES\n" +
+      "1. Cell Biology: Golgi apparatus packages & modifies ER proteins into vesicles.\n" +
+      "2. Human Physiology: Cardiac cycle duration = 0.8s (Atrial systole 0.1s, Ventricular 0.3s, Joint diastole 0.4s).\n" +
+      "3. Breathing: Inspiration occurs when diaphragm & external intercostal muscles contract.\n" +
+      "4. Organic Chemistry: Carbocation stability 3° > 2° > 1° > CH3+.\n",
+  },
+  {
+    id: "mat-3",
+    filename: "hind-guru-organic-chemistry-mindmap.txt",
+    title: "Organic Chemistry Named Reactions Mindmap",
+    category: "NEET",
+    pages: "GOC • Hydrocarbons • Carbonyls",
+    content:
+      "THE HIND GURU ACADEMY — NAMED REACTIONS REVISION\n" +
+      "• Aldol Condensation: α-H aldehydes/ketones in dil. NaOH -> β-hydroxy carbonyl -> α,β-unsaturated carbonyl.\n" +
+      "• Cannizzaro Reaction: Non-α-H aldehydes (HCHO, PhCHO) + conc. NaOH -> alcohol + carboxylate salt.\n" +
+      "• SN1 vs SN2: SN1 prefers 3° carbocation & polar protic solvent; SN2 prefers 1° substrate with inversion.\n",
+  },
+  {
+    id: "mat-4",
+    filename: "hind-guru-cuet-section3-formulas.txt",
+    title: "CUET Section III Quantitative & Reasoning Guide",
+    category: "CUET_CLAT",
+    pages: "Quantitative • Logical Reasoning • GK",
+    content:
+      "THE HIND GURU ACADEMY — CUET-UG SECTION III QUICK GUIDE\n" +
+      "• Exam Body: NTA (CBT Mode, +1 correct, -0.25 wrong).\n" +
+      "• Section IA/IB: Reading Comprehension & Vocabulary (40 of 50 Qs in 45 mins).\n" +
+      "• Section II: NCERT Class 12 Domain MCQs (40 of 50 Qs in 45 mins).\n" +
+      "• Section III: General Test (60 of 75 Qs in 60 mins).\n",
+  },
+  {
+    id: "mat-5",
+    filename: "hind-guru-foundation-9-10-bank.txt",
+    title: "Class 9 & 10 Foundation Science & Maths Bank",
+    category: "FOUNDATION",
+    pages: "Boards • NTSE • AMU/JMI Entrance",
+    content:
+      "THE HIND GURU ACADEMY — FOUNDATION CLASS 8–10 REVISION\n" +
+      "• Newton's Second Law: F = m × a.\n" +
+      "• Quadratic Formula: x = (-b ± √(b^2 - 4ac)) / 2a.\n" +
+      "• AMU & Jamia Class 11 Entrance Focus: NCERT Science & Maths speed drills.\n",
+  },
 ];
 
 export default function StudyMaterialsPage() {
@@ -17,12 +76,25 @@ export default function StudyMaterialsPage() {
 
   const list = filter === "ALL" ? MATERIALS : MATERIALS.filter((m) => m.category === filter);
 
+  function triggerDownload(item: (typeof MATERIALS)[number]) {
+    const blob = new Blob([item.content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = item.filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setDownloaded(item.title);
+  }
+
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="glass-card rounded-3xl p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div className="glass-card rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-extrabold text-[#363C7A] uppercase">1000+ LIBRARY • OLD PAPERS • NOTES</span>
-          <h1 className="text-3xl font-extrabold text-[#101828] mt-1">Study Materials & Past Papers</h1>
+          <h1 className="text-3xl font-extrabold text-[#162230] mt-1">Study Materials & Past Papers</h1>
         </div>
         <div className="flex flex-wrap gap-2">
           {["ALL", "NEET", "IIT_JEE", "FOUNDATION", "CUET_CLAT"].map((cat) => (
@@ -41,30 +113,31 @@ export default function StudyMaterialsPage() {
       </div>
 
       {downloaded && (
-        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs font-bold text-emerald-800">
-          Demo Download Triggered: {downloaded}. Connect Object Storage (S3/R2) in .env for signed PDF delivery.
+        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs font-bold text-emerald-800 flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          Downloaded study notes: {downloaded}
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {list.map((m) => (
-          <div key={m.id} className="glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div key={m.id} className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="h-11 w-11 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center shrink-0">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
                 <div className="text-[11px] font-bold text-[#363C7A]">{m.category.replace("_", " ")}</div>
-                <h2 className="font-extrabold text-base text-[#101828]">{m.title}</h2>
-                <div className="text-xs text-slate-500 mt-1">{m.pages}</div>
+                <h2 className="font-extrabold text-base text-[#162230]">{m.title}</h2>
+                <div className="text-xs text-[#667085] mt-1">{m.pages}</div>
               </div>
             </div>
             <button
               type="button"
-              onClick={() => setDownloaded(m.title)}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#363C7A] py-2.5 text-xs font-bold text-[#363C7A] hover:bg-[#363C7A] hover:text-white transition"
+              onClick={() => triggerDownload(m)}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#363C7A] py-2.5 text-xs font-bold text-[#363C7A] hover:bg-[#363C7A] hover:text-white transition"
             >
-              <Download className="h-4 w-4" /> Download Demo PDF
+              <Download className="h-4 w-4" /> Download Study Notes
             </button>
           </div>
         ))}

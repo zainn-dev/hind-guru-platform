@@ -169,7 +169,7 @@ export default function HomePage() {
               <div className="flex items-center justify-between mb-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-600">
                   <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
-                  LIVE CLASS PREVIEW (DEMO)
+                  LIVE CLASSROOM • OKHLA & ONLINE
                 </span>
                 <button
                   type="button"
@@ -197,7 +197,7 @@ export default function HomePage() {
                   href="/live-classes"
                   className="shrink-0 rounded-xl bg-[#FFD447] px-3.5 py-2 text-xs font-extrabold text-[#363C7A] hover:brightness-95"
                 >
-                  Join Demo
+                  Join Session
                 </Link>
               </div>
             </div>
@@ -384,10 +384,10 @@ export default function HomePage() {
 
                 <div className="flex items-center justify-between pt-3 border-t border-[#363C7A]/10">
                   <div>
-                    <div className="text-base font-extrabold text-[#363C7A]">
-                      {formatInr(course.priceInr)}
+                    <div className="text-sm font-extrabold text-[#363C7A]">
+                      {course.priceInr !== null ? formatInr(course.priceInr) : "Up to 90% Scholarship"}
                     </div>
-                    <div className="text-[11px] font-medium text-[#667085]">Up to 90% Scholarship • Demo</div>
+                    <div className="text-[11px] font-medium text-[#667085]">{course.batchLabel}</div>
                   </div>
                   <Link
                     href={`/courses/${course.slug}`}
@@ -416,7 +416,7 @@ export default function HomePage() {
               <Mentor2DCharacter />
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD447] px-3 py-1 text-[11px] font-extrabold text-[#363C7A]">
-                  LIVE & UPCOMING SCHEDULE (DEMO)
+                  LIVE & UPCOMING SCHEDULE
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold mt-1.5">Interactive Live Classes</h2>
                 <p className="text-xs sm:text-sm text-white/80 mt-0.5">

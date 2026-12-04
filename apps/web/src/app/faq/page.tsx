@@ -9,7 +9,7 @@ const FAQS = [
   ["How do I apply for admission or scholarship?", "Visit our Contact page, fill out the enquiry form, or call +91-9206961786. Qualifying students receive up to 90% scholarship (minimum 15%)."],
   ["Which boards and exams are covered?", "NEET-UG, IIT-JEE (Mains & Advanced), Foundation (8th, 9th & 10th), AMU/JMI 11th Entrance, CUET-UG, CLAT, UPSC & Class 11–12 Boards."],
   ["Is there a safe campus for girl students?", "Yes! The Hind Guru Academy explicitly provides a nurturing, disciplined, and safe environment for girls."],
-  ["Are Guru AI, Payments, and Quick Meet live?", "They run in clearly labelled Demo Adapter mode until external AI, Razorpay/Stripe, and Video WebRTC credentials are configured in .env."],
+  ["How do Guru AI, Guru Connect and Quick Meet work?", "Guru AI provides instant 24/7 academic help, Guru Connect enables private student-to-faculty messaging without sharing phone numbers, and Guru Quick Meet lets you reserve 1-on-1 faculty doubt slots."],
 ];
 
 export default function FaqPage() {
