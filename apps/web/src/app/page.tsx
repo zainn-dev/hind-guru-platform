@@ -22,23 +22,14 @@ import {
 } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { formatInr } from "@hind-guru/ui";
-import {
-  Mentor2DCharacter,
-  Scholar2DCharacter,
-} from "../components/characters/HindGuruCharacters";
+import { Mentor2DCharacter } from "../components/characters/HindGuruCharacters";
+import { HeroTopperDeck } from "../components/HeroTopperDeck";
 import {
   FALLBACK_COURSES,
   FALLBACK_FACULTY,
   FALLBACK_LIVE_CLASSES,
   FALLBACK_SHORTS,
 } from "../lib/webClient";
-
-const HERO_TIPS = [
-  "Learn. Practice. Achieve!",
-  "Up to 90% Scholarship Open!",
-  "The Knowledge Train Program!",
-  "NEET • IIT-JEE • CUET • CLAT",
-];
 
 const FAQ_ITEMS = [
   {
@@ -69,7 +60,6 @@ const fadeUp = {
 };
 
 export default function HomePage() {
-  const [heroTipIdx, setHeroTipIdx] = useState(0);
   const [introOpen, setIntroOpen] = useState(false);
   const [courseFilter, setCourseFilter] = useState<string>("ALL");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -158,49 +148,14 @@ export default function HomePage() {
             </div>
           </motion.div>
 
-          {/* Right Composition: 2D Animated Scholar Character */}
+          {/* Right Composition: 3-Card Interactive Toppers Stack & Slide Deck */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12 }}
-            className="lg:col-span-5 flex justify-center"
+            className="lg:col-span-5 flex justify-center overflow-x-clip py-2"
           >
-            <div className="glass-card rounded-[28px] p-5 w-full max-w-md">
-              <div className="flex items-center justify-between mb-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-600">
-                  <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
-                  LIVE CLASSROOM • OKHLA & ONLINE
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setHeroTipIdx((i) => (i + 1) % HERO_TIPS.length)}
-                  className="text-[11px] font-bold text-[#363C7A] underline"
-                >
-                  Tap Character Tip
-                </button>
-              </div>
-
-              <div
-                onClick={() => setHeroTipIdx((i) => (i + 1) % HERO_TIPS.length)}
-                className="cursor-pointer flex justify-center py-1"
-              >
-                <Scholar2DCharacter message={HERO_TIPS[heroTipIdx]} />
-              </div>
-
-              <div className="mt-2 rounded-2xl bg-[#363C7A] text-white p-3.5 flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-[11px] font-semibold text-[#FFD447]">TODAY • BIOLOGY</div>
-                  <div className="text-sm font-bold">NCERT Human Reproduction</div>
-                  <div className="text-xs text-white/75">Mr. Danish Kalim (10+ Yrs Exp)</div>
-                </div>
-                <Link
-                  href="/live-classes"
-                  className="shrink-0 rounded-xl bg-[#FFD447] px-3.5 py-2 text-xs font-extrabold text-[#363C7A] hover:brightness-95"
-                >
-                  Join Session
-                </Link>
-              </div>
-            </div>
+            <HeroTopperDeck />
           </motion.div>
         </div>
       </section>
