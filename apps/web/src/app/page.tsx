@@ -331,7 +331,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCourses.map((course, i) => (
             <motion.div
               layout
@@ -340,44 +340,58 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="glass-card glass-card-hover shimmer-card rounded-3xl overflow-hidden flex flex-col"
+              className="card-3d shimmer-card rounded-[28px] p-3.5 flex flex-col justify-between gap-4"
             >
-              <div className="h-40 bg-[#363C7A] relative overflow-hidden">
+              {/* Framed Uncropped 3D Thumbnail Stage */}
+              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#363C7A] via-[#2b3166] to-[#0879CE] shadow-[0_12px_24px_-8px_rgba(54,60,122,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] aspect-[16/10] flex items-center justify-center">
                 <img
                   src={course.thumbnailUrl}
                   alt={course.title}
-                  className="h-full w-full object-cover opacity-85"
+                  className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#363C7A]/90 via-transparent to-transparent" />
-                <div className="absolute top-3 left-3 flex gap-2">
-                  <span className="rounded-full bg-[#FFD447] px-3 py-1 text-[11px] font-extrabold text-[#363C7A]">
-                    {course.category.replace("_", " ")}
-                  </span>
-                  <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-[#363C7A]">
-                    Demo Fee
-                  </span>
-                </div>
-                <div className="absolute bottom-3 left-4 right-4 text-white text-xs font-semibold">
-                  {course.batchLabel} • {course.classEligibility}
-                </div>
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
-                <div>
-                  <h3 className="text-base font-extrabold text-[#162230] leading-snug">{course.title}</h3>
-                  <p className="text-xs text-[#667085] mt-1.5 line-clamp-2">{course.subtitle}</p>
+              <div className="px-2 pb-1.5 flex-1 flex flex-col justify-between space-y-3">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#FFD447] px-3 py-1 text-[11px] font-extrabold text-[#363C7A] shadow-sm">
+                      {course.category.replace("_", " ")}
+                    </span>
+                    <span className="rounded-full bg-[#363C7A]/10 px-2.5 py-1 text-[10px] font-bold text-[#363C7A]">
+                      {course.classEligibility}
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-[17px] font-extrabold text-[#162230] leading-snug">
+                    {course.title}
+                  </h3>
+                  <p className="text-xs text-[#667085] line-clamp-2 leading-relaxed">{course.subtitle}</p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 text-center text-[11px] rounded-2xl bg-[#363C7A]/[0.05] border border-[#363C7A]/10 py-2 px-2">
+                  <div>
+                    <div className="font-extrabold text-[#363C7A]">{course.durationLabel}</div>
+                    <div className="text-[10px] text-[#667085]">Duration</div>
+                  </div>
+                  <div>
+                    <div className="font-extrabold text-[#363C7A]">{course.lectureCount}+</div>
+                    <div className="text-[10px] text-[#667085]">Lectures</div>
+                  </div>
+                  <div>
+                    <div className="font-extrabold text-[#363C7A]">{course.testCount}</div>
+                    <div className="text-[10px] text-[#667085]">Tests</div>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between pt-3 border-t border-[#363C7A]/10">
                   <div>
-                    <div className="text-sm font-extrabold text-[#363C7A]">
+                    <div className="text-base font-extrabold text-[#363C7A]">
                       {formatInr(course.priceInr)}
                     </div>
-                    <div className="text-[11px] text-[#667085]">Up to 90% Scholarship</div>
+                    <div className="text-[11px] font-medium text-[#667085]">Up to 90% Scholarship • Demo</div>
                   </div>
                   <Link
                     href={`/courses/${course.slug}`}
-                    className="rounded-full bg-[#363C7A] px-4 py-2 text-xs font-bold text-white hover:bg-[#242856] transition"
+                    className="rounded-full bg-[#363C7A] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_18px_rgba(54,60,122,0.32)] hover:bg-[#242856] transition"
                   >
                     Course Details
                   </Link>

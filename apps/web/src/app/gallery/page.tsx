@@ -131,25 +131,24 @@ export default function PhotoGalleryPage() {
             key={item.id}
             type="button"
             onClick={() => setLightboxIdx(idx)}
-            className="group glass-card glass-card-hover rounded-3xl overflow-hidden text-left"
+            className="group card-3d shimmer-card rounded-[28px] p-3 text-left flex flex-col gap-3"
           >
-            <div className="relative h-56 bg-[#363C7A] overflow-hidden">
+            <div className="relative rounded-2xl aspect-[16/10] bg-gradient-to-br from-[#363C7A] to-[#0879CE] overflow-hidden flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(54,60,122,0.4)]">
               <img
                 src={item.src}
                 alt={item.title}
-                className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                className="h-full w-full object-contain group-hover:scale-105 transition duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#242856]/80 via-transparent to-transparent" />
-              <span className="absolute top-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[11px] font-extrabold text-[#363C7A]">
+              <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold text-[#363C7A] shadow">
                 {item.category}
               </span>
-              <span className="absolute top-3 right-3 h-8 w-8 rounded-full bg-[#363C7A]/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <span className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-[#363C7A]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                 <Maximize2 className="h-4 w-4" />
               </span>
             </div>
-            <div className="p-5 space-y-1">
-              <h2 className="font-extrabold text-base text-[#101828]">{item.title}</h2>
-              <p className="text-xs text-slate-600">{item.caption}</p>
+            <div className="px-2 pb-1.5 space-y-1">
+              <h2 className="font-extrabold text-base text-[#162230]">{item.title}</h2>
+              <p className="text-xs text-[#667085]">{item.caption}</p>
             </div>
           </button>
         ))}

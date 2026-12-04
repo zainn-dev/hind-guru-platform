@@ -128,30 +128,31 @@ function CoursesCatalogInner() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((c) => (
-            <div key={c.id} className="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col">
-              <div className="h-44 bg-[#363C7A] relative">
-                <img src={c.thumbnailUrl} alt={c.title} className="h-full w-full object-cover opacity-85" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#363C7A]/90 via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 rounded-full bg-[#FFD447] px-3 py-1 text-[11px] font-extrabold text-[#363C7A]">
-                  {c.category.replace("_", " ")}
-                </span>
-                <div className="absolute bottom-3 left-4 text-white text-xs font-semibold">
-                  {c.classEligibility} • {c.durationLabel}
-                </div>
+            <div key={c.id} className="card-3d shimmer-card rounded-[28px] p-3.5 flex flex-col justify-between gap-4">
+              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#363C7A] via-[#2b3166] to-[#0879CE] shadow-[0_12px_24px_-8px_rgba(54,60,122,0.45)] aspect-[16/10] flex items-center justify-center">
+                <img src={c.thumbnailUrl} alt={c.title} className="h-full w-full object-contain" />
               </div>
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <h2 className="text-lg font-extrabold text-[#101828]">{c.title}</h2>
-                  <p className="text-sm text-slate-600 mt-1.5">{c.subtitle}</p>
+              <div className="px-2 pb-1.5 flex-1 flex flex-col justify-between space-y-3">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#FFD447] px-3 py-1 text-[11px] font-extrabold text-[#363C7A]">
+                      {c.category.replace("_", " ")}
+                    </span>
+                    <span className="rounded-full bg-[#363C7A]/10 px-2.5 py-1 text-[10px] font-bold text-[#363C7A]">
+                      {c.classEligibility} • {c.durationLabel}
+                    </span>
+                  </div>
+                  <h2 className="text-lg font-extrabold text-[#162230] leading-snug">{c.title}</h2>
+                  <p className="text-xs sm:text-sm text-[#667085]">{c.subtitle}</p>
                 </div>
                 <div className="flex items-center justify-between pt-3 border-t border-[#363C7A]/10">
                   <div>
                     <div className="font-extrabold text-[#363C7A]">{formatInr(c.priceInr)}</div>
-                    <div className="text-[11px] text-slate-500">{c.scholarshipNote}</div>
+                    <div className="text-[11px] text-[#667085]">{c.scholarshipNote}</div>
                   </div>
                   <Link
                     href={`/courses/${c.slug}`}
-                    className="rounded-xl bg-[#363C7A] px-4 py-2 text-xs font-bold text-white hover:bg-[#242856]"
+                    className="rounded-full bg-[#363C7A] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_18px_rgba(54,60,122,0.32)] hover:bg-[#242856]"
                   >
                     Explore
                   </Link>
