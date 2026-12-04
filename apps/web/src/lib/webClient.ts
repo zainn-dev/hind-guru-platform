@@ -6,11 +6,46 @@ export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1";
 
 const TOKEN_STORAGE_KEY = "hind_guru_auth_session_v1";
+const LOCAL_USERS_KEY = "hind_guru_local_users_v1";
 
 export interface StoredSession {
   user: User;
   accessToken: string;
   refreshToken: string;
+}
+
+interface LocalRegisteredRecord {
+  user: User;
+  password: string;
+}
+
+export function saveLocalRegisteredUser(user: User, password: string) {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(LOCAL_USERS_KEY);
+    const list: LocalRegisteredRecord[] = raw ? (JSON.parse(raw) as LocalRegisteredRecord[]) : [];
+    const next = list.filter((item) => item.user.email.toLowerCase() !== user.email.toLowerCase());
+    next.push({ user, password });
+    window.localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function findLocalRegisteredUser(email: string, password: string): User | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(LOCAL_USERS_KEY);
+    const list: LocalRegisteredRecord[] = raw ? (JSON.parse(raw) as LocalRegisteredRecord[]) : [];
+    const found = list.find(
+      (item) =>
+        item.user.email.toLowerCase() === email.trim().toLowerCase() &&
+        item.password === password
+    );
+    return found ? found.user : null;
+  } catch {
+    return null;
+  }
 }
 
 export function getSavedSession(): StoredSession | null {

@@ -3,8 +3,19 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { ExamCategory } from "@hind-guru/types";
-import { saveSession, webApi } from "../../lib/webClient";
+import { motion } from "framer-motion";
+import { ArrowRight, Eye, EyeOff, GraduationCap, Lock, Mail, Phone, User as UserIcon } from "lucide-react";
+import type { ExamCategory, User } from "@hind-guru/types";
+import { AuthShowcasePanel } from "../../components/AuthShowcasePanel";
+import { saveLocalRegisteredUser, saveSession, webApi } from "../../lib/webClient";
+
+const EXAM_OPTIONS: Array<{ value: ExamCategory; label: string }> = [
+  { value: "NEET", label: "NEET-UG (Medical)" },
+  { value: "IIT_JEE", label: "IIT-JEE (Mains & Advanced)" },
+  { value: "FOUNDATION", label: "Foundation (Class 8–10)" },
+  { value: "CUET_CLAT", label: "CUET & CLAT" },
+  { value: "UPSC", label: "UPSC Civil Services" },
+];
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -12,14 +23,24 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [targetExam, setTargetExam] = useState<ExamCategory>("NEET");
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setLoading(true);
     try {
-      const res = await webApi.auth.register({ name, email, phone, password, targetExam });
+      const res = await webApi.auth.register({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        password,
+        targetExam,
+      });
+      saveLocalRegisteredUser(res.data.user, password);
       saveSession({
         user: res.data.user,
         accessToken: res.data.tokens.accessToken,
@@ -29,93 +50,200 @@ export default function RegisterPage() {
     } catch (err) {
       if (err instanceof Error && err.message.includes("already exists")) {
         setError(err.message);
+        setLoading(false);
         return;
       }
-      // Offline demo fallback
+      // Local registration fallback when backend API isn't running separately
+      const localUser: User = {
+        id: `usr-${Date.now()}`,
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim() || undefined,
+        role: "STUDENT",
+        verifiedEmail: false,
+        targetExam,
+        isDemo: false,
+        createdAt: new Date().toISOString(),
+      };
+      saveLocalRegisteredUser(localUser, password);
       saveSession({
-        user: {
-          id: `usr-${Date.now()}`,
-          name,
-          email,
-          phone,
-          role: "STUDENT",
-          verifiedEmail: false,
-          targetExam,
-          isDemo: true,
-          createdAt: new Date().toISOString(),
-        },
-        accessToken: "demo-offline-token",
-        refreshToken: "demo-offline-refresh",
+        user: localUser,
+        accessToken: "local-session-token",
+        refreshToken: "local-refresh-token",
       });
       router.push("/dashboard");
+    } finally {
+      setLoading(false);
     }
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-8">
-      <div className="glass-card rounded-3xl p-8 space-y-6">
-        <div className="text-center space-y-1">
-          <h1 className="text-2xl font-extrabold text-[#101828]">Student Registration</h1>
-          <p className="text-xs text-slate-600">Join The Hind Guru Academy learning ecosystem</p>
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Left: Animated 2D Campus & Scholar Showcase */}
+        <div className="lg:col-span-6 order-2 lg:order-1">
+          <AuthShowcasePanel mode="register" />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            required
-            placeholder="Full Name *"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
-          />
-          <input
-            required
-            type="email"
-            placeholder="Email Address *"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
-          />
-          <input
-            placeholder="Mobile Number (+91...)"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
-          />
-          <select
-            aria-label="Target Exam"
-            value={targetExam}
-            onChange={(e) => setTargetExam(e.target.value as ExamCategory)}
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#363C7A]"
+        {/* Right: Clean Right-Aligned Registration Card */}
+        <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end">
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="glass-card rounded-[28px] p-7 sm:p-8 w-full max-w-[440px] space-y-5 shadow-[0_24px_60px_-14px_rgba(54,60,122,0.18)]"
           >
-            <option value="NEET">NEET-UG (Medical)</option>
-            <option value="IIT_JEE">IIT-JEE (Mains & Advanced)</option>
-            <option value="FOUNDATION">Foundation (Class 8–10)</option>
-            <option value="CUET_CLAT">CUET & CLAT</option>
-            <option value="UPSC">UPSC Civil Services</option>
-          </select>
-          <input
-            required
-            minLength={8}
-            type="password"
-            placeholder="Create Password (min 8 chars) *"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
-          />
-          {error && <div className="text-xs font-semibold text-rose-600">{error}</div>}
-          <button
-            type="submit"
-            className="w-full rounded-2xl bg-[#363C7A] py-3 text-sm font-extrabold text-white hover:bg-[#242856]"
-          >
-            Create Account
-          </button>
-        </form>
+            {/* Mode Switcher */}
+            <div className="grid grid-cols-2 rounded-2xl bg-[#363C7A]/8 p-1 border border-[#363C7A]/10">
+              <Link
+                href="/login"
+                className="rounded-xl py-2 text-center text-xs font-extrabold text-[#363C7A] hover:bg-white/60 transition"
+              >
+                Sign In
+              </Link>
+              <div className="rounded-xl bg-[#363C7A] py-2 text-center text-xs font-extrabold text-white shadow-sm">
+                Create Account
+              </div>
+            </div>
 
-        <div className="text-center text-xs font-semibold">
-          Already registered?{" "}
-          <Link href="/login" className="text-[#363C7A] hover:underline">
-            Sign in here
-          </Link>
+            <div className="space-y-1">
+              <h1 className="text-2xl font-extrabold text-[#162230] tracking-tight">
+                Student Registration
+              </h1>
+              <p className="text-xs text-[#667085]">
+                Register for courses, mock test series & scholarship screening.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <div className="space-y-1">
+                <label htmlFor="reg-name" className="block text-xs font-bold text-[#363C7A]">
+                  Full Name *
+                </label>
+                <div className="relative">
+                  <UserIcon className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="reg-name"
+                    required
+                    placeholder="Enter your full name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#363C7A]/25"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="reg-email" className="block text-xs font-bold text-[#363C7A]">
+                  Email Address *
+                </label>
+                <div className="relative">
+                  <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="reg-email"
+                    required
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#363C7A]/25"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label htmlFor="reg-phone" className="block text-xs font-bold text-[#363C7A]">
+                    Mobile Number
+                  </label>
+                  <div className="relative">
+                    <Phone className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      id="reg-phone"
+                      type="tel"
+                      placeholder="+91 98..."
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-10 pr-3 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#363C7A]/25"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="reg-exam" className="block text-xs font-bold text-[#363C7A]">
+                    Target Exam
+                  </label>
+                  <div className="relative">
+                    <GraduationCap className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <select
+                      id="reg-exam"
+                      aria-label="Target Exam"
+                      value={targetExam}
+                      onChange={(e) => setTargetExam(e.target.value as ExamCategory)}
+                      className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-9 pr-3 py-2.5 text-sm font-semibold text-[#363C7A] focus:outline-none focus:ring-2 focus:ring-[#363C7A]/25"
+                    >
+                      {EXAM_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="reg-password" className="block text-xs font-bold text-[#363C7A]">
+                  Create Password *
+                </label>
+                <div className="relative">
+                  <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="reg-password"
+                    required
+                    minLength={8}
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    placeholder="Minimum 8 characters"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-10 pr-11 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#363C7A]/25"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#363C7A] p-1"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {error && (
+                <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-semibold text-rose-700">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#363C7A] py-3.5 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(54,60,122,0.28)] hover:bg-[#242856] transition disabled:opacity-70"
+              >
+                <span>{loading ? "Creating Account..." : "Create Account"}</span>
+                <ArrowRight className="h-4 w-4 text-[#FFD447]" />
+              </button>
+            </form>
+
+            <div className="pt-2 border-t border-[#363C7A]/10 text-center text-xs text-slate-600 font-medium">
+              Already registered?{" "}
+              <Link href="/login" className="font-extrabold text-[#363C7A] hover:underline">
+                Sign in here →
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>
