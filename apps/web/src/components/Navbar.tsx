@@ -55,6 +55,7 @@ export function Navbar() {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
@@ -391,67 +392,157 @@ export function Navbar() {
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                   className="xl:hidden overflow-hidden border-t border-[#363C7A]/10"
                 >
-                  <div className="max-h-[75vh] overflow-y-auto py-3 px-1 space-y-3 text-xs sm:text-sm font-semibold">
-                    <div className="grid grid-cols-2 gap-1.5">
+                  <div className="max-h-[75vh] overflow-y-auto py-3 px-1 space-y-2 text-xs sm:text-sm font-semibold">
+                    {/* Direct Top Links (3-pill row on mobile) */}
+                    <div className="grid grid-cols-3 gap-1.5">
                       {[
                         ["Home", "/"],
-                        ["About Us", "/about"],
-                        ["Philosophy", "/philosophy"],
-                        ["Courses", "/courses"],
                         ["Faculty", "/faculty"],
-                        ["Photo Gallery", "/gallery"],
-                        ["Video Reels", "/video-gallery"],
-                        ["Tests & Papers", "/test-series"],
-                        ["Live Classes", "/live-classes"],
-                        ["Study Material", "/study-materials"],
-                        ["Guru Connect", "/guru-connect"],
-                        ["Quick Meet", "/guru-quick-meet"],
-                        ["Results", "/results"],
-                        ["Contact Us", "/contact"],
-                      ].map(([label, href], idx) => (
-                        <motion.div
+                        ["Contact", "/contact"],
+                      ].map(([label, href]) => (
+                        <Link
                           key={href}
-                          initial={{ opacity: 0, y: 6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 4 }}
-                          transition={{
-                            duration: 0.22,
-                            delay: Math.min(idx * 0.015, 0.16),
-                            ease: [0.22, 1, 0.36, 1],
+                          href={href!}
+                          onClick={() => {
+                            setMobileOpen(false);
+                            setOpenMobileGroup(null);
                           }}
+                          className="text-center rounded-xl bg-white/75 border border-[#363C7A]/12 px-2.5 py-2 text-[#162230] hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition"
                         >
-                          <Link
-                            href={href!}
-                            onClick={() => setMobileOpen(false)}
-                            className="flex items-center justify-between rounded-xl bg-white/65 border border-[#363C7A]/10 px-3 py-2 text-[#162230] hover:bg-[#363C7A]/10 hover:text-[#363C7A] active:scale-[0.98] transition"
-                          >
-                            <span className="truncate">{label}</span>
-                            <ArrowRight className="h-3 w-3 text-[#363C7A]/50 shrink-0 ml-1" />
-                          </Link>
-                        </motion.div>
+                          {label}
+                        </Link>
                       ))}
                     </div>
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.28, delay: 0.16 }}
-                      className="pt-3 pb-1 flex gap-2.5"
-                    >
+
+                    {/* Interactive Expandable Mobile Submenus */}
+                    <div className="space-y-1.5">
+                      {[
+                        {
+                          key: "about",
+                          title: "About Us",
+                          items: [
+                            ["About Academy", "/about"],
+                            ["Philosophy", "/philosophy"],
+                            ["Results & Achievers", "/results"],
+                          ],
+                        },
+                        {
+                          key: "courses",
+                          title: "Courses",
+                          items: [
+                            ["NEET-UG Medical", "/courses?category=NEET"],
+                            ["IIT-JEE (Mains & Adv)", "/courses?category=IIT_JEE"],
+                            ["Foundation (8th–10th)", "/courses?category=FOUNDATION"],
+                            ["CUET & CLAT", "/courses?category=CUET_CLAT"],
+                            ["UPSC Civil Services", "/courses?category=UPSC"],
+                            ["All Courses", "/courses"],
+                          ],
+                        },
+                        {
+                          key: "gallery",
+                          title: "Gallery",
+                          items: [
+                            ["Photo Gallery", "/gallery"],
+                            ["Video Reels", "/video-gallery"],
+                            ["Guru Shorts", "/guru-shorts"],
+                          ],
+                        },
+                        {
+                          key: "tests",
+                          title: "Old Paper & Tests",
+                          items: [
+                            ["IIT Test Series", "/test-series/iit-jee-mains-sprint-demo-01"],
+                            ["NEET Test Series", "/test-series/neet-grand-mock-demo-01"],
+                            ["Study Material & PYQs", "/study-materials"],
+                            ["Live Classes", "/live-classes"],
+                            ["Guru Connect", "/guru-connect"],
+                            ["Quick Meet", "/guru-quick-meet"],
+                          ],
+                        },
+                      ].map((group) => {
+                        const isExpanded = openMobileGroup === group.key;
+                        return (
+                          <div
+                            key={group.key}
+                            className="rounded-2xl bg-white/70 border border-[#363C7A]/12 overflow-hidden"
+                          >
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setOpenMobileGroup((cur) => (cur === group.key ? null : group.key))
+                              }
+                              aria-expanded={isExpanded}
+                              className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left font-bold transition ${
+                                isExpanded
+                                  ? "bg-[#363C7A] text-white"
+                                  : "text-[#162230] hover:bg-[#363C7A]/8"
+                              }`}
+                            >
+                              <span>{group.title}</span>
+                              <motion.span
+                                animate={{ rotate: isExpanded ? 180 : 0 }}
+                                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                                className="shrink-0"
+                              >
+                                <ChevronDown className="h-4 w-4" />
+                              </motion.span>
+                            </button>
+
+                            <AnimatePresence initial={false}>
+                              {isExpanded && (
+                                <motion.div
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: "auto", opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                                  className="overflow-hidden"
+                                >
+                                  <div className="p-2 grid grid-cols-2 gap-1.5 bg-white/80">
+                                    {group.items.map(([label, href]) => (
+                                      <Link
+                                        key={href}
+                                        href={href!}
+                                        onClick={() => {
+                                          setMobileOpen(false);
+                                          setOpenMobileGroup(null);
+                                        }}
+                                        className="flex items-center justify-between rounded-xl bg-[#EAF5FF]/60 hover:bg-[#363C7A]/10 px-2.5 py-2 text-[11px] font-bold text-[#162230] hover:text-[#363C7A] transition"
+                                      >
+                                        <span className="truncate">{label}</span>
+                                        <ArrowRight className="h-3 w-3 text-[#363C7A]/60 shrink-0 ml-1" />
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="pt-2 pb-1 flex gap-2.5">
                       <Link
                         href={session ? dashboardHref : "/login"}
-                        onClick={() => setMobileOpen(false)}
-                        className="flex-1 text-center rounded-full border border-[#363C7A]/25 bg-white/80 py-2.5 text-[#363C7A] font-bold hover:bg-white transition"
+                        onClick={() => {
+                          setMobileOpen(false);
+                          setOpenMobileGroup(null);
+                        }}
+                        className="flex-1 text-center rounded-full border border-[#363C7A]/25 bg-white/85 py-2.5 text-[#363C7A] font-bold hover:bg-white transition"
                       >
                         {session ? "Dashboard" : "Login"}
                       </Link>
                       <Link
                         href="/register"
-                        onClick={() => setMobileOpen(false)}
+                        onClick={() => {
+                          setMobileOpen(false);
+                          setOpenMobileGroup(null);
+                        }}
                         className="flex-1 text-center rounded-full bg-[#363C7A] py-2.5 text-white font-bold shadow-md hover:bg-[#242856] transition"
                       >
                         Apply Now
                       </Link>
-                    </motion.div>
+                    </div>
                   </div>
                 </motion.div>
               )}
