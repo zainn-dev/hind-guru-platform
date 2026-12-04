@@ -1,0 +1,25 @@
+{
+  "name": "hind-guru-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Hind Guru Academy — Complete EdTech Ecosystem (Next.js Web, Expo React Native Mobile, Node/TypeScript API, Shared Packages)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@hind-guru/api",
+    "dev:web": "npm run dev --workspace=@hind-guru/web",
+    "dev:mobile": "npm run start --workspace=@hind-guru/mobile",
+    "build": "npm run build --workspace=@hind-guru/config --workspace=@hind-guru/types --workspace=@hind-guru/validation --workspace=@hind-guru/api-client --workspace=@hind-guru/api --workspace=@hind-guru/web",
+    "build:api": "npm run build --workspace=@hind-guru/api",
+    "build:web": "npm run build --workspace=@hind-guru/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --hg-indigo: #363C7A;
+  --hg-indigo-dark: #242856;
+  --hg-indigo-light: #4F57A6;
+  --hg-deep-blue: #064A91;
+  --hg-primary-blue: #0879CE;
+  --hg-sky: #159BEF;
+  --hg-yellow: #FFD447;
+  --hg-bg: #F4F7FF;
+  --hg-text: #101828;
+  --hg-muted: #64748B;
+}
+
+body {
+  background-color: var(--hg-bg);
+  color: var(--hg-text);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Latest Glassmorphism Surface Utilities */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 14px 40px -10px rgba(54, 60, 122, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px -12px rgba(54, 60, 122, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-color: rgba(54, 60, 122, 0.28);
+}
+
+.glass-indigo {
+  background: linear-gradient(135deg, rgba(54, 60, 122, 0.92), rgba(36, 40, 86, 0.90));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 50px -12px rgba(54, 60, 122, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(54, 60, 122, 0.12);
+}
+
+.mesh-bg {
+  background-image:
+    radial-gradient(at 10% 10%, rgba(54, 60, 122, 0.16) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(21, 155, 239, 0.18) 0px, transparent 44%),
+    radial-gradient(at 78% 72%, rgba(255, 212, 71, 0.16) 0px, transparent 46%),
+    radial-gradient(at 16% 85%, rgba(54, 60, 122, 0.12) 0px, transparent 50%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

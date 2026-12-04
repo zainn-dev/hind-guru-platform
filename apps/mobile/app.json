@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "The Hind Guru Academy",
+    "slug": "hind-guru-academy",
+    "version": "1.0.0",
+    "scheme": "hindguru",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#363C7A",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.thehindguru.academy"
+    },
+    "android": {
+      "package": "com.thehindguru.academy",
+      "adaptiveIcon": {
+        "backgroundColor": "#363C7A"
+      }
+    },
+    "plugins": ["expo-router"]
+  }
+}

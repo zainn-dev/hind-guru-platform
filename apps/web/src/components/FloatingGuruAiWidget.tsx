@@ -1,0 +1,252 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { Maximize2, Send, Sparkles, X } from "lucide-react";
+import { webApi } from "../lib/webClient";
+
+/**
+ * Animated 2D Waving Guru AI Character for Bottom-Right Floating Toggle
+ */
+function WavingGuruAiMascot({ open }: { open: boolean }) {
+  return (
+    <motion.svg
+      viewBox="0 0 120 120"
+      className="h-16 w-16 drop-shadow-[0_10px_22px_rgba(54,60,122,0.45)]"
+      animate={{ y: [0, -5, 0] }}
+      transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+      aria-label="Waving 2D Guru AI Mascot"
+    >
+      <defs>
+        <linearGradient id="floatAiGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#363C7A" />
+          <stop offset="100%" stopColor="#0879CE" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer Glass Glow Ring */}
+      <circle cx="62" cy="64" r="46" fill="rgba(54, 60, 122, 0.14)" />
+
+      {/* Pulsing Antenna */}
+      <line x1="62" y1="14" x2="62" y2="26" stroke="#363C7A" strokeWidth="3.5" strokeLinecap="round" />
+      <motion.circle
+        cx="62"
+        cy="12"
+        r="5.5"
+        fill="#FFD447"
+        animate={{ scale: [1, 1.35, 1] }}
+        transition={{ duration: 1.5, repeat: Infinity }}
+      />
+
+      {/* Waving Right Hand ("Hii!") */}
+      <motion.g
+        animate={open ? { rotate: 0 } : { rotate: [0, 22, -10, 24, 0] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "30px 76px" }}
+      >
+        <path d="M32 76 C18 68, 12 52, 16 40" stroke="#363C7A" strokeWidth="10" strokeLinecap="round" fill="none" />
+        <circle cx="16" cy="36" r="7" fill="#FFD447" stroke="#363C7A" strokeWidth="2" />
+      </motion.g>
+
+      {/* Body */}
+      <path d="M34 108 C34 80, 90 80, 90 108 Z" fill="url(#floatAiGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
+      <rect x="47" y="91" width="30" height="12" rx="6" fill="#FFD447" />
+      <text x="62" y="100" textAnchor="middle" fill="#363C7A" fontSize="7.5" fontWeight="900">
+        AI
+      </text>
+
+      {/* Head */}
+      <rect x="30" y="26" width="64" height="52" rx="20" fill="url(#floatAiGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
+      {/* Visor */}
+      <rect x="38" y="36" width="48" height="28" rx="11" fill="#101828" />
+
+      {/* Blinking Glowing Eyes */}
+      <motion.g
+        animate={{ scaleY: [1, 1, 0.12, 1, 1] }}
+        transition={{ duration: 3.8, repeat: Infinity, times: [0, 0.45, 0.5, 0.55, 1] }}
+        style={{ transformOrigin: "62px 48px" }}
+      >
+        <circle cx="51" cy="48" r="4.5" fill="#FFD447" />
+        <circle cx="73" cy="48" r="4.5" fill="#FFD447" />
+      </motion.g>
+
+      {/* Happy Smile */}
+      <path d="M53 57 Q62 63 71 57" stroke="#159BEF" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+    </motion.svg>
+  );
+}
+
+export function FloatingGuruAiWidget() {
+  const [open, setOpen] = useState(false);
+  const [subject, setSubject] = useState("Physics");
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [messages, setMessages] = useState<Array<{ id: string; role: "user" | "assistant"; content: string }>>([
+    {
+      id: "w-init",
+      role: "assistant",
+      content: "Hii! 👋 I'm Guru AI (Demo Mode). Ask me any NEET, IIT-JEE, CUET or Board exam doubt!",
+    },
+  ]);
+
+  async function handleSend(promptText?: string) {
+    const prompt = (promptText ?? input).trim();
+    if (!prompt || loading) return;
+    setInput("");
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: "user", content: prompt }]);
+    setLoading(true);
+
+    try {
+      const res = await webApi.guruAi.ask({ subject, prompt });
+      const last = res.data.messages[res.data.messages.length - 1];
+      setMessages((prev) => [
+        ...prev,
+        { id: `a-${Date.now()}`, role: "assistant", content: last?.content || "Demo reply ready." },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          content: `[Demo Mode • ${subject}] Quick tip for "${prompt}": Anchor to NCERT concepts, draw a quick diagram/equation, and test yourself with 5 timed MCQs!`,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+      {/* Toggleable Glassmorphism Guru AI Drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.92 }}
+            transition={{ type: "spring", stiffness: 280, damping: 24 }}
+            className="w-[calc(100vw-2rem)] sm:w-[370px] rounded-3xl glass-card bg-white/95 border border-[#363C7A]/25 shadow-[0_24px_60px_-12px_rgba(54,60,122,0.45)] overflow-hidden flex flex-col"
+          >
+            {/* Header */}
+            <div className="bg-[#363C7A] text-white px-4 py-3.5 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-[#FFD447]" />
+                <div>
+                  <div className="text-xs font-extrabold tracking-wide">GURU AI • 24/7 TUTOR</div>
+                  <div className="text-[10px] text-white/75">Demo Adapter Mode</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <select
+                  aria-label="Subject"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  className="rounded-lg bg-white/15 px-2 py-1 text-[11px] font-bold text-white border border-white/20"
+                >
+                  <option className="text-slate-900" value="Physics">Physics</option>
+                  <option className="text-slate-900" value="Chemistry">Chemistry</option>
+                  <option className="text-slate-900" value="Biology">Biology</option>
+                  <option className="text-slate-900" value="Mathematics">Maths</option>
+                </select>
+                <Link
+                  href="/guru-ai"
+                  onClick={() => setOpen(false)}
+                  title="Open full Guru AI page"
+                  className="p-1.5 rounded-lg hover:bg-white/15"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close Guru AI"
+                  className="p-1.5 rounded-lg hover:bg-white/15"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Messages */}
+            <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#F4F7FF]/70">
+              {messages.map((m) => (
+                <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed ${
+                      m.role === "user"
+                        ? "bg-[#363C7A] text-white"
+                        : "bg-white text-[#101828] border border-[#363C7A]/15 shadow-sm"
+                    }`}
+                  >
+                    {m.content}
+                  </div>
+                </div>
+              ))}
+              {loading && <div className="text-[11px] font-bold text-[#363C7A] animate-pulse">Guru AI thinking...</div>}
+            </div>
+
+            {/* Quick Prompt Chips */}
+            <div className="px-3 py-2 flex gap-1.5 overflow-x-auto border-t border-slate-200 bg-white">
+              {["Newton's Laws", "7-Day Revision", "NEET Practice"].map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => void handleSend(chip)}
+                  className="shrink-0 rounded-full bg-[#363C7A]/10 px-2.5 py-1 text-[10px] font-bold text-[#363C7A] hover:bg-[#363C7A] hover:text-white transition"
+                >
+                  {chip}
+                </button>
+              ))}
+            </div>
+
+            {/* Composer */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void handleSend();
+              }}
+              className="p-3 bg-white border-t border-slate-200 flex gap-2"
+            >
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask your doubt..."
+                className="flex-1 rounded-xl border border-[#363C7A]/25 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#363C7A]"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                aria-label="Send message to Guru AI"
+                className="rounded-xl bg-[#363C7A] px-3.5 py-2 text-white hover:bg-[#242856] disabled:opacity-50"
+              >
+                <Send className="h-3.5 w-3.5 text-[#FFD447]" />
+              </button>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Bottom-Right Waving 2D Toggle Button */}
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Toggle Guru AI Assistant"
+        className="group flex items-center gap-2 rounded-full pl-3 pr-1.5 py-1 glass-card border border-[#363C7A]/25 shadow-[0_14px_34px_rgba(54,60,122,0.32)] hover:scale-105 transition"
+      >
+        <div className="text-left">
+          <div className="text-[11px] font-extrabold text-[#363C7A] flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            {open ? "Close Guru AI" : "Hii! Guru AI"}
+          </div>
+          <div className="text-[9px] font-bold text-slate-500">
+            {open ? "Tap to minimize" : "Tap to ask doubts"}
+          </div>
+        </div>
+        <WavingGuruAiMascot open={open} />
+      </button>
+    </div>
+  );
+}
