@@ -14,7 +14,6 @@ import {
   Play,
   Send,
   Share2,
-  Sparkles,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -176,7 +175,7 @@ export default function InstaVideoReelsGalleryPage() {
         <div className="lg:col-span-5 space-y-5">
           <div className="glass-card rounded-3xl p-6 space-y-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#363C7A] px-3 py-1 text-[11px] font-extrabold text-[#FFD447]">
-              <Sparkles className="h-3.5 w-3.5" /> INSTA REELS VIDEO GALLERY
+              <Play className="h-3.5 w-3.5 fill-[#FFD447]" /> INSTA REELS VIDEO GALLERY
             </span>
             <h1 className="text-3xl font-extrabold text-[#101828]">Hind Guru Video Reels</h1>
             <p className="text-sm text-slate-600 leading-relaxed">

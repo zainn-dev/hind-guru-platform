@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Maximize2, Send, Sparkles, X } from "lucide-react";
+import { GraduationCap, Maximize2, Send, X } from "lucide-react";
 import { webApi } from "../lib/webClient";
 
 /**
@@ -194,8 +194,8 @@ export function FloatingGuruAiWidget() {
           >
             <div className="bg-[#363C7A] text-white px-4 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <motion.div animate={{ rotate: [0, 15, -15, 0] }} transition={{ duration: 2.5, repeat: Infinity }}>
-                  <Sparkles className="h-4 w-4 text-[#FFD447]" />
+                <motion.div animate={{ rotate: [0, 8, -8, 0] }} transition={{ duration: 2.5, repeat: Infinity }}>
+                  <GraduationCap className="h-4 w-4 text-[#FFD447]" />
                 </motion.div>
                 <div>
                   <div className="text-xs font-extrabold tracking-wide">GURU AI • 24/7 TUTOR</div>

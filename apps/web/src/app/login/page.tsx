@@ -58,20 +58,20 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left: Animated 2D Campus & Scholar Showcase */}
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-3 lg:py-4 min-h-[calc(100vh-125px)] flex items-center">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Left: Compact Animated 2D Campus & Scholar Showcase */}
         <div className="lg:col-span-6 order-2 lg:order-1">
           <AuthShowcasePanel mode="login" />
         </div>
 
-        {/* Right: Clean Right-Aligned Sign-In Card */}
-        <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end">
+        {/* Right: Compact Right-Aligned Sign-In Card */}
+        <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end items-center">
           <motion.div
-            initial={{ opacity: 0, x: 18 }}
+            initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card rounded-[28px] p-7 sm:p-8 w-full max-w-[440px] space-y-6 shadow-[0_24px_60px_-14px_rgba(54,60,122,0.18)]"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="glass-card rounded-[26px] p-5 sm:p-7 w-full max-w-[420px] space-y-4 shadow-[0_24px_60px_-14px_rgba(54,60,122,0.18)]"
           >
             {/* Mode Switcher */}
             <div className="grid grid-cols-2 rounded-2xl bg-[#363C7A]/8 p-1 border border-[#363C7A]/10">

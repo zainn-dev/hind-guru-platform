@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { BrandLogo } from "./BrandLogo";
 
@@ -51,7 +51,7 @@ export function Footer() {
 
           <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5 space-y-2">
             <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFD447]">
-              <Sparkles className="h-3.5 w-3.5" /> Admission & Scholarship Alerts
+              <Mail className="h-3.5 w-3.5" /> Admission & Scholarship Alerts
             </div>
             {subscribed ? (
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#FFD447]">

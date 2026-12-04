@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, BookOpen, Calendar, CheckCircle2, Flame, PlayCircle, Sparkles } from "lucide-react";
+import { Bell, BookOpen, Calendar, CheckCircle2, Flame, PlayCircle } from "lucide-react";
 import { FALLBACK_COURSES, FALLBACK_LIVE_CLASSES, getSavedSession, type StoredSession } from "../../lib/webClient";
 
 const TABS = ["Overview", "My Courses", "Live & Recorded", "Tests & Results", "Notifications", "Orders"] as const;
@@ -47,7 +47,7 @@ export default function StudentDashboardPage() {
 
         <div className="pt-3 border-t border-slate-200 space-y-2 text-xs font-bold">
           <Link href="/guru-ai" className="block rounded-xl bg-[#EAF5FF] px-3 py-2 text-[#363C7A]">
-            ✨ Open Guru AI
+            Open Guru AI Tutor
           </Link>
           <Link href="/guru-connect" className="block rounded-xl bg-[#EAF5FF] px-3 py-2 text-[#363C7A]">
             💬 Guru Connect Inbox
@@ -83,7 +83,7 @@ export default function StudentDashboardPage() {
               </div>
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
                 <div className="h-12 w-12 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center">
-                  <Sparkles className="h-6 w-6" />
+                  <CheckCircle2 className="h-6 w-6" />
                 </div>
                 <div>
                   <div className="text-2xl font-extrabold text-[#363C7A]">88%</div>

@@ -15,7 +15,6 @@ import {
   MessageSquareHeart,
   Play,
   ShieldCheck,
-  Sparkles,
   Users,
   Video,
   X,
@@ -87,7 +86,7 @@ export default function HomePage() {
               transition={{ delay: 0.1 }}
               className="inline-flex items-center gap-2 rounded-full glass-card px-4 py-1.5 text-xs font-bold text-[#363C7A]"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#FFD447]" />
+              <span className="h-2 w-2 rounded-full bg-[#FFD447]" />
               WELCOME TO {HIND_GURU_SITE_DATA.brand.name} • OKHLA, NEW DELHI
             </motion.div>
 

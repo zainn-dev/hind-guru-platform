@@ -17,7 +17,6 @@ import {
   Phone,
   Play,
   Search,
-  Sparkles,
   UserCircle2,
   Users,
   Video,
@@ -634,7 +633,7 @@ export function Navbar() {
                   liveMatches.tests.length === 0 &&
                   liveMatches.pages.length === 0 && (
                     <div className="py-8 text-center space-y-2">
-                      <Sparkles className="h-7 w-7 text-[#363C7A] mx-auto" />
+                      <Search className="h-7 w-7 text-[#363C7A] mx-auto" />
                       <div className="text-sm font-extrabold text-[#162230]">No direct match for “{searchQuery}”</div>
                       <button
                         type="button"
