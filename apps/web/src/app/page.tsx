@@ -79,7 +79,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-7 space-y-5"
+            className="lg:col-span-6 space-y-5"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
@@ -153,7 +153,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12 }}
-            className="lg:col-span-5 flex justify-center py-2"
+            className="lg:col-span-6 flex justify-center py-2"
           >
             <HeroTopperDeck />
           </motion.div>
