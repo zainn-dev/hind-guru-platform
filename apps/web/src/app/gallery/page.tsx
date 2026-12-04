@@ -133,16 +133,22 @@ export default function PhotoGalleryPage() {
             onClick={() => setLightboxIdx(idx)}
             className="group card-3d shimmer-card rounded-[28px] p-3 text-left flex flex-col gap-3"
           >
-            <div className="relative rounded-2xl aspect-[16/10] bg-gradient-to-br from-[#363C7A] to-[#0879CE] overflow-hidden flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(54,60,122,0.4)]">
+            <div className="relative rounded-2xl aspect-[16/10] bg-[#363C7A] overflow-hidden flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(54,60,122,0.4)]">
+              <img
+                src={item.src}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover blur-2xl opacity-55 scale-125"
+              />
               <img
                 src={item.src}
                 alt={item.title}
-                className="h-full w-full object-contain group-hover:scale-105 transition duration-500"
+                className="relative z-10 h-full w-full object-contain group-hover:scale-105 transition duration-500"
               />
-              <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold text-[#363C7A] shadow">
+              <span className="absolute z-20 top-2.5 left-2.5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold text-[#363C7A] shadow">
                 {item.category}
               </span>
-              <span className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-[#363C7A]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <span className="absolute z-20 top-2.5 right-2.5 h-8 w-8 rounded-full bg-[#363C7A]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                 <Maximize2 className="h-4 w-4" />
               </span>
             </div>
