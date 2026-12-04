@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/guru-quick-meet",
     "/results",
     "/about",
+    "/philosophy",
     "/contact",
     "/faq",
     "/login",
