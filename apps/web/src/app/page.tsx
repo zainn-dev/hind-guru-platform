@@ -298,7 +298,7 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.06 }}
             >
-              <Link href={item.href} className="block h-full glass-card glass-card-hover rounded-3xl p-6">
+              <Link href={item.href} className="block h-full glass-card glass-card-hover shimmer-card rounded-3xl p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="h-12 w-12 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center shadow-md">
                     <item.icon className="h-6 w-6" />
@@ -391,7 +391,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCourses.map((course) => (
-            <div key={course.id} className="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col">
+            <div key={course.id} className="glass-card glass-card-hover shimmer-card rounded-3xl overflow-hidden flex flex-col">
               <div className="h-44 bg-[#363C7A] relative overflow-hidden">
                 <img
                   src={course.thumbnailUrl}

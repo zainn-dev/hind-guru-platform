@@ -10,57 +10,113 @@
   --hg-primary-blue: #0879CE;
   --hg-sky: #159BEF;
   --hg-yellow: #FFD447;
-  --hg-bg: #F4F7FF;
-  --hg-text: #101828;
-  --hg-muted: #64748B;
+  --hg-bg: #F7F9FC;
+  --hg-heading: #162230;
+  --hg-paragraph: #667085;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--hg-bg);
-  color: var(--hg-text);
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--hg-heading);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
 }
 
-/* Latest Glassmorphism Surface Utilities */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* cause.shaagird.org-inspired Liquid Specular Glassmorphism */
+.mesh-bg {
+  background:
+    radial-gradient(circle at 10% 5%, rgba(54, 60, 122, 0.11), transparent 32%),
+    radial-gradient(circle at 92% 10%, rgba(255, 212, 71, 0.16), transparent 28%),
+    radial-gradient(circle at 82% 65%, rgba(21, 155, 239, 0.10), transparent 34%),
+    radial-gradient(circle at 16% 85%, rgba(54, 60, 122, 0.09), transparent 36%),
+    var(--hg-bg);
+}
+
+.glass-nav-pill {
+  position: relative;
+  background:
+    radial-gradient(circle at 14% -36%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.42) 34%, transparent 58%),
+    radial-gradient(circle at 84% 0%, rgba(54, 60, 122, 0.12), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.66));
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 24px 64px rgba(22, 34, 48, 0.12),
+    0 8px 22px rgba(22, 34, 48, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(54, 60, 122, 0.08);
+  backdrop-filter: blur(28px) saturate(1.45);
+  -webkit-backdrop-filter: blur(28px) saturate(1.45);
+}
+
 .glass-card {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 14px 40px -10px rgba(54, 60, 122, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  position: relative;
+  background:
+    radial-gradient(circle at 12% -20%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.42) 45%, transparent 72%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.62));
+  backdrop-filter: blur(26px) saturate(1.42);
+  -webkit-backdrop-filter: blur(26px) saturate(1.42);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 18px 45px rgba(54, 60, 122, 0.09),
+    0 6px 18px rgba(22, 34, 48, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(54, 60, 122, 0.05);
 }
 
 .glass-card-hover {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
 }
 .glass-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 22px 48px -12px rgba(54, 60, 122, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  border-color: rgba(54, 60, 122, 0.28);
+  transform: translate3d(0, -4px, 0) scale(1.01);
+  background:
+    radial-gradient(circle at 12% -20%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.56) 45%, transparent 75%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.74));
+  box-shadow:
+    0 24px 56px rgba(54, 60, 122, 0.16),
+    0 10px 24px rgba(22, 34, 48, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  border-color: rgba(54, 60, 122, 0.22);
 }
 
 .glass-indigo {
-  background: linear-gradient(135deg, rgba(54, 60, 122, 0.92), rgba(36, 40, 86, 0.90));
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 20px 50px -12px rgba(54, 60, 122, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  position: relative;
+  background:
+    radial-gradient(circle at 14% -20%, rgba(255, 255, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 88% 100%, rgba(21, 155, 239, 0.24), transparent 48%),
+    linear-gradient(135deg, rgba(54, 60, 122, 0.94), rgba(36, 40, 86, 0.92));
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 26px 68px rgba(54, 60, 122, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-.glass-nav {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(54, 60, 122, 0.12);
+/* Mega-menu specular sweep shimmer on hover */
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
 }
-
-.mesh-bg {
-  background-image:
-    radial-gradient(at 10% 10%, rgba(54, 60, 122, 0.16) 0px, transparent 48%),
-    radial-gradient(at 88% 12%, rgba(21, 155, 239, 0.18) 0px, transparent 44%),
-    radial-gradient(at 78% 72%, rgba(255, 212, 71, 0.16) 0px, transparent 46%),
-    radial-gradient(at 16% 85%, rgba(54, 60, 122, 0.12) 0px, transparent 50%);
+.shimmer-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0 35%, rgba(255, 255, 255, 0.52) 48%, transparent 62% 100%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.shimmer-card:hover::after {
+  transform: translateX(120%);
 }
 
 .no-scrollbar::-webkit-scrollbar {
