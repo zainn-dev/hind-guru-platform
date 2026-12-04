@@ -331,15 +331,14 @@ export default function HomePage() {
           </div>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCourses.map((course, i) => (
             <motion.div
-              layout
               key={course.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.32, delay: i * 0.04 }}
               className="card-3d shimmer-card rounded-[28px] p-6 flex flex-col justify-between gap-5"
             >
               {/* Top Header: Crisp 1:1 Uncropped Course Visual + Title & Badges */}
@@ -403,7 +402,7 @@ export default function HomePage() {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* LIVE CLASSES */}
