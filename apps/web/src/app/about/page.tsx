@@ -1,5 +1,5 @@
 import React from "react";
-import { Building2, CheckCircle2, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
+import { Building2, CheckCircle2, FileDown, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 
 export default function AboutPage() {
@@ -19,9 +19,18 @@ export default function AboutPage() {
           <p className="text-sm sm:text-base text-white/90 leading-relaxed">
             {HIND_GURU_SITE_DATA.about.summary}
           </p>
-          <p className="text-xs text-[#FFD447] font-bold">
-            Founder &amp; Managing Director: {founder.name} ({founder.degrees.join(" • ")})
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p className="text-xs text-[#FFD447] font-bold">
+              Founder &amp; Managing Director: {founder.name} ({founder.degrees.join(" • ")})
+            </p>
+            <a
+              href="/docs/hind-guru-prospectus-2026.pdf"
+              download="The-Hind-Guru-Academy-Prospectus-2026.pdf"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#1E7330] hover:bg-[#ECF8EE] transition shadow-sm"
+            >
+              <FileDown className="h-4 w-4" /> Download Prospectus 2026 (PDF)
+            </a>
+          </div>
         </div>
 
         {/* Vision & Mission */}

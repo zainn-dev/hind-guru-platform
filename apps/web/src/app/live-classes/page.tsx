@@ -67,7 +67,7 @@ export default function LiveClassesPage() {
       </div>
 
       {activeStream && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-lg w-full p-6 bg-white space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-[#1E7330]">Interactive Live Classroom</h3>

@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  FileDown,
   GraduationCap,
   HeartHandshake,
   MessageSquareHeart,
@@ -22,6 +23,7 @@ import {
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { formatInr } from "@hind-guru/ui";
 import { Mentor2DCharacter } from "../components/characters/HindGuruCharacters";
+import { FacultyIdCard } from "../components/FacultyIdCard";
 import { HeroTopperDeck } from "../components/HeroTopperDeck";
 import {
   FALLBACK_COURSES,
@@ -121,12 +123,13 @@ export default function HomePage() {
                 <Play className="h-4 w-4 fill-[#1E7330]" /> Watch Intro
               </motion.button>
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FFD447] px-5 py-3.5 text-sm font-extrabold text-[#1E7330] shadow-md hover:brightness-95 transition"
+                <a
+                  href="/docs/hind-guru-prospectus-2026.pdf"
+                  download="The-Hind-Guru-Academy-Prospectus-2026.pdf"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FFD447] px-5 py-3.5 text-sm font-extrabold text-[#14532D] shadow-md hover:brightness-95 transition"
                 >
-                  Student Portal
-                </Link>
+                  <FileDown className="h-4 w-4" /> Prospectus 2026 PDF
+                </a>
               </motion.div>
             </div>
 
@@ -208,9 +211,19 @@ export default function HomePage() {
               <span>
                 <strong className="text-[#1E7330]">Separate Boys &amp; Girls Campuses</strong> + CBSE Schooling + Shams Hostel
               </span>
-              <Link href="/about" className="font-extrabold text-[#2E9E44] hover:underline">
-                Campuses &amp; Hostel →
-              </Link>
+              <div className="flex items-center gap-3">
+                <a
+                  href="/docs/hind-guru-prospectus-2026.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#2E9E44] px-3 py-1 text-[11px] font-extrabold text-white hover:bg-[#1E7330] transition"
+                >
+                  <FileDown className="h-3.5 w-3.5" /> Open Brochure PDF
+                </a>
+                <Link href="/about" className="font-extrabold text-[#2E9E44] hover:underline">
+                  Campuses &amp; Hostel →
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -503,32 +516,9 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {FALLBACK_FACULTY.slice(0, 4).map((f, i) => (
-            <motion.div
-              key={f.id}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              custom={i * 0.06}
-            >
-              <Link
-                href={`/faculty/${f.id}`}
-                className="glass-card glass-card-hover shimmer-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2.5 sm:gap-3.5 h-full"
-              >
-                <img
-                  src={f.imageUrl}
-                  alt={f.name}
-                  className="h-16 w-16 rounded-full object-cover border-2 border-[#2E9E44] bg-[#F8FAF8] shrink-0"
-                />
-                <div className="min-w-0 w-full">
-                  <div className="text-[10px] sm:text-[11px] font-extrabold text-[#1E7330]">{f.subject}</div>
-                  <div className="font-extrabold text-xs sm:text-sm text-[#162230] truncate">{f.name}</div>
-                  <div className="text-[10px] sm:text-[11px] text-[#667085]">{f.experienceYears}+ Years Exp</div>
-                </div>
-              </Link>
-            </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {FALLBACK_FACULTY.slice(0, 4).map((f) => (
+            <FacultyIdCard key={f.id} faculty={f} compact />
           ))}
         </div>
 
@@ -725,7 +715,7 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.92, opacity: 0 }}

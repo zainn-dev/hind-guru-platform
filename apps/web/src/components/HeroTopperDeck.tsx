@@ -276,7 +276,7 @@ export function HeroTopperDeck() {
               <div className="relative z-10 h-full flex flex-col justify-between p-4 sm:p-5">
                 {/* Minimal Top-Left Tag */}
                 <div>
-                  <span className="inline-block rounded-full bg-black/55 backdrop-blur-sm px-3 py-1 text-[10px] font-bold tracking-wider text-white uppercase">
+                  <span className="inline-block rounded-full bg-black/55 px-3 py-1 text-[10px] font-bold tracking-wider text-white uppercase">
                     {topper.badge}
                   </span>
                 </div>
@@ -341,7 +341,7 @@ export function HeroTopperDeck() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedTopper(null)}
-            className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.92, y: 12, opacity: 0 }}

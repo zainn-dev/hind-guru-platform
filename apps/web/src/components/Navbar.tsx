@@ -196,9 +196,17 @@ export function Navbar() {
                       <Link href="/philosophy" className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-white/60 hover:bg-white text-xs font-bold text-[#162230]">
                         Philosophy
                       </Link>
-                      <Link href="/results" className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-white/60 hover:bg-white text-xs font-bold text-[#162230]">
-                        Results & Achievements
+                      <Link href="/results" className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-white hover:bg-[#ECF8EE] text-xs font-bold text-[#162230]">
+                        Results &amp; Achievements
                       </Link>
+                      <a
+                        href="/docs/hind-guru-prospectus-2026.pdf"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-[#ECF8EE] hover:bg-[#2E9E44] hover:text-white text-xs font-extrabold text-[#1E7330] transition"
+                      >
+                        Prospectus 2026 (PDF)
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -424,6 +432,7 @@ export function Navbar() {
                             ["About Academy", "/about"],
                             ["Philosophy", "/philosophy"],
                             ["Results & Achievers", "/results"],
+                            ["Prospectus 2026 (PDF)", "/docs/hind-guru-prospectus-2026.pdf"],
                           ],
                         },
                         {

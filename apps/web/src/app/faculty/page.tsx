@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { Award, Calendar, MessageSquare, Users } from "lucide-react";
+import { Award, Users } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
+import { FacultyIdCard } from "../../components/FacultyIdCard";
 import { FALLBACK_FACULTY } from "../../lib/webClient";
 
 export default function FacultyDirectoryPage() {
@@ -74,58 +75,9 @@ export default function FacultyDirectoryPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {FALLBACK_FACULTY.map((f) => (
-              <div
-                key={f.id}
-                className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between space-y-4 shadow-sm hover:border-[#2E9E44] hover:shadow-md transition"
-              >
-                <div className="flex items-start gap-4">
-                  <img
-                    src={f.imageUrl}
-                    alt={f.name}
-                    className="h-20 w-20 rounded-full object-cover border-2 border-[#2E9E44] bg-[#F8FAF8] shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-[#ECF8EE] px-2.5 py-0.5 text-[11px] font-bold text-[#1E7330]">
-                        {f.subject}
-                      </span>
-                      {f.employeeCode && (
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
-                          {f.employeeCode}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-lg font-extrabold text-[#0F172A] mt-1">{f.name}</h3>
-                    <div className="text-xs text-slate-500">{f.qualification}</div>
-                    <div className="text-xs font-bold text-[#1E7330] mt-0.5">
-                      {f.experienceYears}+ Years Experience
-                    </div>
-                  </div>
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed">{f.bio}</p>
-                <div className="flex gap-2 pt-3 border-t border-slate-100">
-                  <Link
-                    href={`/faculty/${f.id}`}
-                    className="flex-1 text-center rounded-xl bg-[#2E9E44] hover:bg-[#1E7330] py-2 text-xs font-bold text-white transition"
-                  >
-                    View Profile
-                  </Link>
-                  <Link
-                    href="/guru-connect"
-                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#0F172A] hover:border-[#2E9E44] hover:text-[#1E7330]"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5" /> Ask
-                  </Link>
-                  <Link
-                    href="/guru-quick-meet"
-                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-[#FFD447] px-3 py-2 text-xs font-extrabold text-[#14532D]"
-                  >
-                    <Calendar className="h-3.5 w-3.5" /> Meet
-                  </Link>
-                </div>
-              </div>
+              <FacultyIdCard key={f.id} faculty={f} />
             ))}
           </div>
         </div>
