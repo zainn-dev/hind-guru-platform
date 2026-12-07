@@ -26,7 +26,7 @@ export default function GuruShortsPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="glass-card rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-extrabold text-[#363C7A] uppercase">GURU SHORTS • CONCEPT BITES</span>
+          <span className="text-xs font-extrabold text-[#1E7330] uppercase">GURU SHORTS • CONCEPT BITES</span>
           <h1 className="text-3xl font-extrabold text-[#101828] mt-1">60-Second Concept Boosters</h1>
         </div>
         <div className="flex gap-2">
@@ -36,7 +36,7 @@ export default function GuruShortsPage() {
               type="button"
               onClick={() => setFilter(cat)}
               className={`px-4 py-2 rounded-full text-xs font-bold ${
-                filter === cat ? "bg-[#363C7A] text-white" : "bg-white text-[#363C7A]"
+                filter === cat ? "bg-[#2E9E44] text-white" : "bg-white text-[#1E7330]"
               }`}
             >
               {cat === "ALL" ? "All" : cat.replace("_", " ")}
@@ -51,18 +51,18 @@ export default function GuruShortsPage() {
           const saved = savedIds.includes(s.id);
           return (
             <div key={s.id} className="glass-card rounded-3xl overflow-hidden flex flex-col">
-              <div className="relative h-96 bg-[#363C7A] text-white">
+              <div className="relative h-96 bg-[#2E9E44] text-white">
                 <img src={s.thumbnailUrl} alt={s.title} className="h-full w-full object-cover opacity-80" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#242856] via-transparent to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1E7330] via-transparent to-black/20" />
                 <div className="absolute top-3 left-3 rounded-full bg-black/40 px-3 py-1 text-[11px] font-bold">
                   {s.subject} • {s.durationSeconds}s
                 </div>
                 <button
                   type="button"
                   onClick={() => setPlayingId(playing ? null : s.id)}
-                  className="absolute inset-0 m-auto h-14 w-14 rounded-full bg-[#FFD447] text-[#363C7A] flex items-center justify-center shadow-2xl"
+                  className="absolute inset-0 m-auto h-14 w-14 rounded-full bg-[#FFD447] text-[#1E7330] flex items-center justify-center shadow-2xl"
                 >
-                  {playing ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6 fill-[#363C7A]" />}
+                  {playing ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6 fill-[#1E7330]" />}
                 </button>
                 {playing && (
                   <div className="absolute top-12 left-3 right-3 rounded-xl bg-black/60 p-2.5 text-[11px]">
@@ -76,7 +76,7 @@ export default function GuruShortsPage() {
                   </Link>
                 </div>
               </div>
-              <div className="p-3.5 flex items-center justify-between text-xs font-bold text-[#363C7A]">
+              <div className="p-3.5 flex items-center justify-between text-xs font-bold text-[#1E7330]">
                 <button type="button" onClick={() => void handleLike(s.id)} className="inline-flex items-center gap-1">
                   <Heart className="h-4 w-4 text-rose-500" /> {s.likes}
                 </button>
@@ -87,7 +87,7 @@ export default function GuruShortsPage() {
                   }
                   className="inline-flex items-center gap-1"
                 >
-                  <Bookmark className={`h-4 w-4 ${saved ? "fill-[#363C7A]" : ""}`} /> {saved ? "Saved" : "Save"}
+                  <Bookmark className={`h-4 w-4 ${saved ? "fill-[#1E7330]" : ""}`} /> {saved ? "Saved" : "Save"}
                 </button>
                 <button
                   type="button"

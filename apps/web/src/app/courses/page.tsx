@@ -56,7 +56,7 @@ function CoursesCatalogInner() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#363C7A]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#1E7330]">
             THE HIND GURU ACADEMY • PROGRAMS
           </span>
           <h1 className="text-3xl font-extrabold text-[#101828] mt-1">All Courses & Batches</h1>
@@ -73,14 +73,14 @@ function CoursesCatalogInner() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search programs..."
-              className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#363C7A]"
+              className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E9E44]"
             />
           </div>
           <select
             aria-label="Sort courses"
             value={sort}
             onChange={(e) => setSort(e.target.value as "popular" | "lectures")}
-            className="rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2 text-sm font-semibold text-[#363C7A]"
+            className="rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2 text-sm font-semibold text-[#1E7330]"
           >
             <option value="popular">Sort: Recommended</option>
             <option value="lectures">Sort: Most Lectures</option>
@@ -102,7 +102,7 @@ function CoursesCatalogInner() {
             type="button"
             onClick={() => setCategory(val!)}
             className={`px-4 py-2 rounded-full text-xs font-bold transition ${
-              category === val ? "bg-[#363C7A] text-white shadow-md" : "glass-card text-[#363C7A] hover:bg-white"
+              category === val ? "bg-[#2E9E44] text-white shadow-md" : "glass-card text-[#1E7330] hover:bg-white"
             }`}
           >
             {label}
@@ -112,7 +112,7 @@ function CoursesCatalogInner() {
 
       {filtered.length === 0 ? (
         <div className="glass-card rounded-3xl p-12 text-center space-y-3">
-          <div className="text-lg font-extrabold text-[#363C7A]">No matching courses found</div>
+          <div className="text-lg font-extrabold text-[#1E7330]">No matching courses found</div>
           <p className="text-sm text-slate-600">Try clearing your search filter or selecting All Courses.</p>
           <button
             type="button"
@@ -120,7 +120,7 @@ function CoursesCatalogInner() {
               setCategory("ALL");
               setSearch("");
             }}
-            className="rounded-xl bg-[#363C7A] px-5 py-2 text-xs font-bold text-white"
+            className="rounded-xl bg-[#2E9E44] px-5 py-2 text-xs font-bold text-white"
           >
             Reset Filters
           </button>
@@ -130,15 +130,15 @@ function CoursesCatalogInner() {
           {filtered.map((c) => (
             <div key={c.id} className="card-3d shimmer-card rounded-[28px] p-6 flex flex-col justify-between gap-5">
               <div className="flex items-start gap-4">
-                <div className="h-20 w-20 rounded-2xl overflow-hidden shrink-0 shadow-[0_12px_24px_-6px_rgba(54,60,122,0.4)] border-2 border-white bg-[#363C7A]">
+                <div className="h-20 w-20 rounded-2xl overflow-hidden shrink-0 shadow-[0_12px_24px_-6px_rgba(46,158,68,0.4)] border-2 border-white bg-[#2E9E44]">
                   <img src={c.thumbnailUrl} alt={c.title} className="h-full w-full object-cover" />
                 </div>
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#363C7A]">
+                    <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E7330]">
                       {c.category.replace("_", " ")}
                     </span>
-                    <span className="rounded-full bg-[#363C7A]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#363C7A]">
+                    <span className="rounded-full bg-[#2E9E44]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#1E7330]">
                       {c.durationLabel}
                     </span>
                   </div>
@@ -148,30 +148,30 @@ function CoursesCatalogInner() {
 
               <div className="space-y-3">
                 <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">{c.subtitle}</p>
-                <div className="grid grid-cols-3 gap-2 text-center text-[11px] rounded-2xl bg-white/80 border border-[#363C7A]/12 py-2.5 px-2 shadow-inner">
+                <div className="grid grid-cols-3 gap-2 text-center text-[11px] rounded-2xl bg-white/80 border border-[#2E9E44]/12 py-2.5 px-2 shadow-inner">
                   <div>
-                    <div className="font-extrabold text-[#363C7A]">{c.classEligibility.split("/")[0]}</div>
+                    <div className="font-extrabold text-[#1E7330]">{c.classEligibility.split("/")[0]}</div>
                     <div className="text-[10px] text-[#667085]">Eligibility</div>
                   </div>
                   <div>
-                    <div className="font-extrabold text-[#363C7A]">{c.lectureCount}+</div>
+                    <div className="font-extrabold text-[#1E7330]">{c.lectureCount}+</div>
                     <div className="text-[10px] text-[#667085]">Lectures</div>
                   </div>
                   <div>
-                    <div className="font-extrabold text-[#363C7A]">{c.testCount}</div>
+                    <div className="font-extrabold text-[#1E7330]">{c.testCount}</div>
                     <div className="text-[10px] text-[#667085]">Tests</div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#363C7A]/12">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#2E9E44]/12">
                 <div className="min-w-0">
-                  <div className="font-extrabold text-xs text-[#159B72]">Up to 90% Scholarship</div>
+                  <div className="font-extrabold text-xs text-[#2E9E44]">Up to 90% Scholarship</div>
                   <div className="text-[11px] text-[#667085] truncate">{c.scholarshipNote}</div>
                 </div>
                 <Link
                   href={`/courses/${c.slug}`}
-                  className="shrink-0 rounded-full bg-[#363C7A] px-4 py-2.5 text-xs font-bold text-white shadow-[0_10px_22px_rgba(54,60,122,0.32)] hover:bg-[#242856]"
+                  className="shrink-0 rounded-full bg-[#2E9E44] px-4 py-2.5 text-xs font-bold text-white shadow-[0_10px_22px_rgba(46,158,68,0.32)] hover:bg-[#1E7330]"
                 >
                   Explore
                 </Link>
@@ -186,7 +186,7 @@ function CoursesCatalogInner() {
 
 export default function CoursesPage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl p-10 text-sm font-semibold text-[#363C7A]">Loading courses...</div>}>
+    <Suspense fallback={<div className="mx-auto max-w-7xl p-10 text-sm font-semibold text-[#1E7330]">Loading courses...</div>}>
       <CoursesCatalogInner />
     </Suspense>
   );

@@ -53,12 +53,12 @@ export default function ContactPage() {
         </div>
 
         <div className="glass-card rounded-3xl p-6 space-y-3">
-          <h2 className="font-extrabold text-[#363C7A]">Branch Offices</h2>
+          <h2 className="font-extrabold text-[#1E7330]">Branch Offices</h2>
           {HIND_GURU_SITE_DATA.contact.branches.map((b) => (
-            <div key={b.title} className="rounded-2xl bg-white/80 p-3.5 text-xs space-y-1 border border-[#363C7A]/10">
+            <div key={b.title} className="rounded-2xl bg-white/80 p-3.5 text-xs space-y-1 border border-[#2E9E44]/10">
               <div className="font-bold text-[#101828]">{b.title}</div>
               <div className="text-slate-600">{b.address}</div>
-              {"phone" in b && b.phone && <div className="font-semibold text-[#363C7A]">{b.phone}</div>}
+              {"phone" in b && b.phone && <div className="font-semibold text-[#1E7330]">{b.phone}</div>}
             </div>
           ))}
         </div>
@@ -74,14 +74,14 @@ export default function ContactPage() {
               placeholder="First Name *"
               value={form.firstName}
               onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-              className="rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+              className="rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
             />
             <input
               required
               placeholder="Last Name *"
               value={form.lastName}
               onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-              className="rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+              className="rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -91,21 +91,21 @@ export default function ContactPage() {
               placeholder="Email *"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+              className="rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
             />
             <input
               required
               placeholder="Mobile Number *"
               value={form.mobile}
               onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-              className="rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+              className="rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
             />
           </div>
           <select
             aria-label="Course Interest"
             value={form.courseInterest}
             onChange={(e) => setForm({ ...form, courseInterest: e.target.value })}
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#363C7A]"
+            className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#1E7330]"
           >
             <option>NEET-UG</option>
             <option>IIT-JEE (Mains & Advanced)</option>
@@ -120,16 +120,16 @@ export default function ContactPage() {
             placeholder="Your Message / Scholarship Query *"
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+            className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
           />
           {status && (
-            <div className="rounded-xl bg-[#EAF5FF] border border-[#363C7A]/20 p-3 text-xs font-semibold text-[#363C7A]">
+            <div className="rounded-xl bg-[#ECF8EE] border border-[#2E9E44]/20 p-3 text-xs font-semibold text-[#1E7330]">
               {status}
             </div>
           )}
           <button
             type="submit"
-            className="rounded-2xl bg-[#363C7A] px-7 py-3 text-sm font-extrabold text-white hover:bg-[#242856]"
+            className="rounded-2xl bg-[#2E9E44] px-7 py-3 text-sm font-extrabold text-white hover:bg-[#1E7330]"
           >
             Submit Enquiry
           </button>
@@ -138,15 +138,15 @@ export default function ContactPage() {
 
         <div className="glass-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div>
-            <div className="font-extrabold text-[#363C7A]">Counselling Hours</div>
+            <div className="font-extrabold text-[#1E7330]">Counselling Hours</div>
             <div className="text-slate-600 mt-1">Mon – Sat • 9:00 AM to 7:00 PM IST</div>
           </div>
           <div>
-            <div className="font-extrabold text-[#363C7A]">Scholarship Test</div>
+            <div className="font-extrabold text-[#1E7330]">Scholarship Test</div>
             <div className="text-slate-600 mt-1">Up to 90% Scholarship (Min. 15% on Qualifying)</div>
           </div>
           <div>
-            <div className="font-extrabold text-[#363C7A]">Direct Helpline</div>
+            <div className="font-extrabold text-[#1E7330]">Direct Helpline</div>
             <div className="text-slate-600 mt-1">+91-9206961786 • info@thehindguru.com</div>
           </div>
         </div>

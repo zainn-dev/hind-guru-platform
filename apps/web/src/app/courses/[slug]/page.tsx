@@ -39,8 +39,8 @@ export default function CourseDetailPage() {
   if (!course) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center space-y-4">
-        <h1 className="text-2xl font-extrabold text-[#363C7A]">Course Not Found</h1>
-        <Link href="/courses" className="inline-block rounded-xl bg-[#363C7A] px-5 py-2.5 text-sm font-bold text-white">
+        <h1 className="text-2xl font-extrabold text-[#1E7330]">Course Not Found</h1>
+        <Link href="/courses" className="inline-block rounded-xl bg-[#2E9E44] px-5 py-2.5 text-sm font-bold text-white">
           Browse All Courses
         </Link>
       </div>
@@ -72,7 +72,7 @@ export default function CourseDetailPage() {
       <div className="glass-indigo rounded-3xl p-7 sm:p-10 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-8 space-y-4">
           <div className="flex flex-wrap gap-2 text-xs font-bold">
-            <span className="rounded-full bg-[#FFD447] text-[#363C7A] px-3 py-1">
+            <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1">
               {course.category.replace("_", " ")}
             </span>
             <span className="rounded-full bg-white/15 px-3 py-1">{course.batchLabel}</span>
@@ -83,21 +83,21 @@ export default function CourseDetailPage() {
         </div>
 
         <div className="lg:col-span-4 glass-card rounded-3xl p-6 text-[#101828] space-y-4 bg-white/95">
-          <div className="text-xs font-bold text-[#363C7A] uppercase">Batch Admission & Scholarship</div>
-          <div className="text-2xl font-extrabold text-[#363C7A]">
+          <div className="text-xs font-bold text-[#1E7330] uppercase">Batch Admission & Scholarship</div>
+          <div className="text-2xl font-extrabold text-[#1E7330]">
             {course.priceInr !== null ? formatInr(course.priceInr) : "Up to 90% Scholarship"}
           </div>
           <div className="text-xs text-slate-600">{course.scholarshipNote}</div>
           <button
             type="button"
             onClick={() => setCheckoutOpen(true)}
-            className="w-full rounded-2xl bg-[#363C7A] py-3 text-sm font-extrabold text-white shadow-lg hover:bg-[#242856]"
+            className="w-full rounded-2xl bg-[#2E9E44] py-3 text-sm font-extrabold text-white shadow-lg hover:bg-[#1E7330]"
           >
             Enroll Now in Batch
           </button>
           <Link
             href="/contact"
-            className="block w-full text-center rounded-2xl border border-[#363C7A]/25 py-2.5 text-xs font-bold text-[#363C7A]"
+            className="block w-full text-center rounded-2xl border border-[#2E9E44]/25 py-2.5 text-xs font-bold text-[#1E7330]"
           >
             Apply for Admission & Fee Details
           </Link>
@@ -112,7 +112,7 @@ export default function CourseDetailPage() {
             <div className="space-y-2.5">
               {course.outcomes.map((o) => (
                 <div key={o} className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <CheckCircle2 className="h-4 w-4 text-[#159B72] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[#2E9E44] shrink-0 mt-0.5" />
                   <span>{o}</span>
                 </div>
               ))}
@@ -128,14 +128,14 @@ export default function CourseDetailPage() {
             ) : (
               <div className="space-y-3">
                 {course.modules.map((mod) => (
-                  <div key={mod.id} className="rounded-2xl border border-[#363C7A]/15 bg-white/80 overflow-hidden">
+                  <div key={mod.id} className="rounded-2xl border border-[#2E9E44]/15 bg-white/80 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setOpenModule(openModule === mod.id ? null : mod.id)}
                       className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-[#101828]"
                     >
                       <span>
-                        {mod.title} <span className="text-xs font-medium text-[#363C7A]">({mod.subject})</span>
+                        {mod.title} <span className="text-xs font-medium text-[#1E7330]">({mod.subject})</span>
                       </span>
                       <ChevronDown className={`h-4 w-4 transition ${openModule === mod.id ? "rotate-180" : ""}`} />
                     </button>
@@ -144,11 +144,11 @@ export default function CourseDetailPage() {
                         {mod.lessons.map((les) => (
                           <div
                             key={les.id}
-                            className="flex items-center justify-between rounded-xl bg-[#F4F7FF] px-4 py-2.5 text-sm"
+                            className="flex items-center justify-between rounded-xl bg-[#F8FAF8] px-4 py-2.5 text-sm"
                           >
                             <div className="flex items-center gap-2.5">
                               {les.isFreePreview ? (
-                                <PlayCircle className="h-4 w-4 text-[#159B72]" />
+                                <PlayCircle className="h-4 w-4 text-[#2E9E44]" />
                               ) : (
                                 <Lock className="h-4 w-4 text-slate-400" />
                               )}
@@ -158,7 +158,7 @@ export default function CourseDetailPage() {
                               <button
                                 type="button"
                                 onClick={() => setPreviewLesson(les.title)}
-                                className="rounded-lg bg-[#363C7A] px-3 py-1 text-xs font-bold text-white"
+                                className="rounded-lg bg-[#2E9E44] px-3 py-1 text-xs font-bold text-white"
                               >
                                 Preview ({les.durationMinutes}m)
                               </button>
@@ -185,12 +185,12 @@ export default function CourseDetailPage() {
                 <Link
                   key={f.id}
                   href={`/faculty/${f.id}`}
-                  className="flex items-center gap-3 rounded-2xl bg-white/80 p-3 border border-[#363C7A]/10 hover:border-[#363C7A]"
+                  className="flex items-center gap-3 rounded-2xl bg-white/80 p-3 border border-[#2E9E44]/10 hover:border-[#2E9E44]"
                 >
                   <img src={f.imageUrl} alt={f.name} className="h-11 w-11 rounded-full object-cover" />
                   <div>
                     <div className="font-bold text-sm text-[#101828]">{f.name}</div>
-                    <div className="text-xs text-[#363C7A] font-semibold">
+                    <div className="text-xs text-[#1E7330] font-semibold">
                       {f.subject} • {f.experienceYears}+ yrs
                     </div>
                   </div>
@@ -206,12 +206,12 @@ export default function CourseDetailPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-lg w-full p-6 bg-white space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-[#363C7A]">Free Lesson Preview</h3>
+              <h3 className="font-extrabold text-[#1E7330]">Free Lesson Preview</h3>
               <button type="button" onClick={() => setPreviewLesson(null)}>
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-2xl bg-[#363C7A] text-white p-8 text-center space-y-3">
+            <div className="rounded-2xl bg-[#2E9E44] text-white p-8 text-center space-y-3">
               <PlayCircle className="h-12 w-12 text-[#FFD447] mx-auto animate-pulse" />
               <div className="font-bold text-base">{previewLesson}</div>
               <p className="text-xs text-white/80">
@@ -227,16 +227,16 @@ export default function CourseDetailPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-md w-full p-6 bg-white space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-lg text-[#363C7A]">Confirm Batch Enrollment</h3>
+              <h3 className="font-extrabold text-lg text-[#1E7330]">Confirm Batch Enrollment</h3>
               <button type="button" onClick={() => setCheckoutOpen(false)}>
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-2xl bg-[#EAF5FF] p-4 text-sm space-y-1">
+            <div className="rounded-2xl bg-[#ECF8EE] p-4 text-sm space-y-1">
               <div className="font-bold text-[#101828]">{course.title}</div>
-              <div className="text-[#363C7A] font-extrabold text-base">{course.scholarshipNote}</div>
+              <div className="text-[#1E7330] font-extrabold text-base">{course.scholarshipNote}</div>
               <div className="text-xs text-slate-600 flex items-center gap-1">
-                <ShieldCheck className="h-4 w-4 text-[#159B72]" /> Verified enrollment unlocks your Student Dashboard & live schedule.
+                <ShieldCheck className="h-4 w-4 text-[#2E9E44]" /> Verified enrollment unlocks your Student Dashboard & live schedule.
               </div>
             </div>
             {checkoutStatus && (
@@ -247,7 +247,7 @@ export default function CourseDetailPage() {
             <button
               type="button"
               onClick={handleDemoPayment}
-              className="w-full rounded-2xl bg-[#363C7A] py-3 text-sm font-extrabold text-white hover:bg-[#242856]"
+              className="w-full rounded-2xl bg-[#2E9E44] py-3 text-sm font-extrabold text-white hover:bg-[#1E7330]"
             >
               Confirm Enrollment & Continue
             </button>

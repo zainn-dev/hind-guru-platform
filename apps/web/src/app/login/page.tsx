@@ -71,16 +71,16 @@ export default function LoginPage() {
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card rounded-[26px] p-5 sm:p-7 w-full max-w-[420px] space-y-4 shadow-[0_24px_60px_-14px_rgba(54,60,122,0.18)]"
+            className="glass-card rounded-[26px] p-5 sm:p-7 w-full max-w-[420px] space-y-4 shadow-[0_24px_60px_-14px_rgba(46,158,68,0.18)]"
           >
             {/* Mode Switcher */}
-            <div className="grid grid-cols-2 rounded-2xl bg-[#363C7A]/8 p-1 border border-[#363C7A]/10">
-              <div className="rounded-xl bg-[#363C7A] py-2 text-center text-xs font-extrabold text-white shadow-sm">
+            <div className="grid grid-cols-2 rounded-2xl bg-[#2E9E44]/8 p-1 border border-[#2E9E44]/10">
+              <div className="rounded-xl bg-[#2E9E44] py-2 text-center text-xs font-extrabold text-white shadow-sm">
                 Sign In
               </div>
               <Link
                 href="/register"
-                className="rounded-xl py-2 text-center text-xs font-extrabold text-[#363C7A] hover:bg-white/60 transition"
+                className="rounded-xl py-2 text-center text-xs font-extrabold text-[#1E7330] hover:bg-white/60 transition"
               >
                 Create Account
               </Link>
@@ -97,7 +97,7 @@ export default function LoginPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="login-email" className="block text-xs font-bold text-[#363C7A]">
+                <label htmlFor="login-email" className="block text-xs font-bold text-[#1E7330]">
                   Email Address
                 </label>
                 <div className="relative">
@@ -110,17 +110,17 @@ export default function LoginPage() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#363C7A]/25"
+                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="login-password" className="block text-xs font-bold text-[#363C7A]">
+                  <label htmlFor="login-password" className="block text-xs font-bold text-[#1E7330]">
                     Password
                   </label>
-                  <Link href="/forgot-password" className="text-[11px] font-bold text-[#363C7A] hover:underline">
+                  <Link href="/forgot-password" className="text-[11px] font-bold text-[#1E7330] hover:underline">
                     Forgot Password?
                   </Link>
                 </div>
@@ -134,13 +134,13 @@ export default function LoginPage() {
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#363C7A]/20 bg-white pl-10 pr-11 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#363C7A]/25"
+                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-11 py-2.5 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#363C7A] p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1E7330] p-1"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -156,16 +156,16 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#363C7A] py-3.5 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(54,60,122,0.28)] hover:bg-[#242856] transition disabled:opacity-70"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2E9E44] py-3.5 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(46,158,68,0.28)] hover:bg-[#1E7330] transition disabled:opacity-70"
               >
                 <span>{loading ? "Signing in..." : "Sign In"}</span>
                 <ArrowRight className="h-4 w-4 text-[#FFD447]" />
               </button>
             </form>
 
-            <div className="pt-3 border-t border-[#363C7A]/10 text-center text-xs text-slate-600 font-medium">
+            <div className="pt-3 border-t border-[#2E9E44]/10 text-center text-xs text-slate-600 font-medium">
               New to The Hind Guru Academy?{" "}
-              <Link href="/register" className="font-extrabold text-[#363C7A] hover:underline">
+              <Link href="/register" className="font-extrabold text-[#1E7330] hover:underline">
                 Create Student Account →
               </Link>
             </div>

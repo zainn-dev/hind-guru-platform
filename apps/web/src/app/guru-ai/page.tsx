@@ -100,7 +100,7 @@ export default function GuruAiPage() {
         <div className="flex items-center gap-3">
           <GuruAi2DCharacter thinking={loading} />
           <div>
-            <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#363C7A]">
+            <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E7330]">
               24/7 AI TUTOR
             </span>
             <h1 className="text-xl font-extrabold text-[#101828] mt-1">Guru AI Tutor</h1>
@@ -109,7 +109,7 @@ export default function GuruAiPage() {
         <button
           type="button"
           onClick={handleNewChat}
-          className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#363C7A] py-2.5 text-xs font-extrabold text-white"
+          className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#2E9E44] py-2.5 text-xs font-extrabold text-white"
         >
           <Plus className="h-4 w-4" /> New Study Chat
         </button>
@@ -120,7 +120,7 @@ export default function GuruAiPage() {
               type="button"
               onClick={() => setActiveId(c.id)}
               className={`w-full text-left rounded-2xl px-3.5 py-2.5 text-xs font-bold transition ${
-                c.id === activeChat.id ? "bg-[#363C7A] text-white" : "bg-white/80 text-slate-700 hover:bg-white"
+                c.id === activeChat.id ? "bg-[#2E9E44] text-white" : "bg-white/80 text-slate-700 hover:bg-white"
               }`}
             >
               <div className="truncate">{c.title}</div>
@@ -133,7 +133,7 @@ export default function GuruAiPage() {
       {/* Chat Pane */}
       <div className="lg:col-span-8 glass-card rounded-3xl p-6 flex flex-col h-[560px]">
         <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-          <div className="font-extrabold text-[#363C7A]">{activeChat.title}</div>
+          <div className="font-extrabold text-[#1E7330]">{activeChat.title}</div>
           <select
             aria-label="Subject"
             value={activeChat.subject}
@@ -142,7 +142,7 @@ export default function GuruAiPage() {
                 prev.map((c) => (c.id === activeChat.id ? { ...c, subject: e.target.value } : c))
               )
             }
-            className="rounded-xl border border-[#363C7A]/20 bg-white px-3 py-1.5 text-xs font-bold text-[#363C7A]"
+            className="rounded-xl border border-[#2E9E44]/20 bg-white px-3 py-1.5 text-xs font-bold text-[#1E7330]"
           >
             <option>Physics</option>
             <option>Chemistry</option>
@@ -157,12 +157,12 @@ export default function GuruAiPage() {
             <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-line ${
-                  m.role === "user" ? "bg-[#363C7A] text-white" : "bg-white border border-[#363C7A]/15 text-[#101828]"
+                  m.role === "user" ? "bg-[#2E9E44] text-white" : "bg-white border border-[#2E9E44]/15 text-[#101828]"
                 }`}
               >
                 {m.content}
                 {m.role === "assistant" && (
-                  <div className="mt-2 flex items-center justify-end gap-3 text-[11px] text-[#363C7A] font-bold">
+                  <div className="mt-2 flex items-center justify-end gap-3 text-[11px] text-[#1E7330] font-bold">
                     <button
                       type="button"
                       onClick={() => {
@@ -190,12 +190,12 @@ export default function GuruAiPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask Guru AI anything about NEET, IIT-JEE, CUET or Boards..."
-            className="flex-1 rounded-xl border border-[#363C7A]/25 bg-white px-4 py-3 text-sm"
+            className="flex-1 rounded-xl border border-[#2E9E44]/25 bg-white px-4 py-3 text-sm"
           />
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl bg-[#363C7A] px-5 py-3 text-white font-bold hover:bg-[#242856]"
+            className="rounded-xl bg-[#2E9E44] px-5 py-3 text-white font-bold hover:bg-[#1E7330]"
           >
             <Send className="h-4 w-4" />
           </button>

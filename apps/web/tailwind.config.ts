@@ -5,7 +5,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        hindIndigo: "#363C7A",
+        hindGreen: "#2E9E44",
+        hindGreenDark: "#1E7330",
+        hindIndigo: "#2E9E44",
         hindGold: "#FFD447",
       },
     },

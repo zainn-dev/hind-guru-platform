@@ -20,17 +20,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "The Hind Guru Academy | Learn. Practice. Achieve. | NEET, IIT-JEE, CUET, CLAT & Foundation",
+  title: "The Hind Guru Academy | Dream Big • Learn. Practice. Achieve. | NEET, IIT-JEE & Foundation",
   description:
-    "The Hind Guru Academy (Okhla, Jamia Nagar, New Delhi) — Complete preparation for NEET-UG, IIT-JEE (Mains & Advanced), Foundation 8th–10th, CUET, CLAT & UPSC with Guru AI, Guru Shorts & Quick Meet.",
+    "The Hind Guru Academy (Okhla, Jamia Nagar, New Delhi & Shamli) — Admissions Open 2026–27 for NEET-UG, IIT-JEE, Foundation 8th–12th & CBSE Schooling with up to 100% HGST Scholarship.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
-      <body className="min-h-screen mesh-bg antialiased selection:bg-[#363C7A] selection:text-[#FFD447]">
+      <body className="min-h-screen bg-white text-[#0F172A] antialiased selection:bg-[#2E9E44] selection:text-white">
         <Navbar />
-        <main className="pt-[108px]">{children}</main>
+        <main className="pt-[96px] sm:pt-[102px]">{children}</main>
         <Footer />
         <FloatingGuruAiWidget />
       </body>

@@ -3,16 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --hg-indigo: #363C7A;
-  --hg-indigo-dark: #242856;
-  --hg-indigo-light: #4F57A6;
-  --hg-deep-blue: #064A91;
-  --hg-primary-blue: #0879CE;
-  --hg-sky: #159BEF;
+  --hg-green: #2E9E44;
+  --hg-green-dark: #1E7330;
+  --hg-green-deep: #14532D;
+  --hg-green-light: #47B749;
+  --hg-green-soft: #ECF8EE;
+  --hg-navy: #0F2942;
+  --hg-amber: #F59E0B;
   --hg-yellow: #FFD447;
-  --hg-bg: #F7F9FC;
-  --hg-heading: #162230;
-  --hg-paragraph: #667085;
+  --hg-bg: #FFFFFF;
+  --hg-surface-muted: #F8FAF8;
+  --hg-border: #E2E8F0;
+  --hg-heading: #0F172A;
+  --hg-paragraph: #475569;
 }
 
 html {
@@ -20,7 +23,7 @@ html {
 }
 
 body {
-  background-color: var(--hg-bg);
+  background-color: #FFFFFF;
   color: var(--hg-heading);
   font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
@@ -31,113 +34,59 @@ h1, h2, h3, h4, .font-display {
   letter-spacing: -0.02em;
 }
 
-/* cause.shaagird.org-inspired Liquid Specular Glassmorphism */
+/* Crisp Academic White Canvas (Zero Glassmorphism) */
 .mesh-bg {
-  background:
-    radial-gradient(circle at 10% 5%, rgba(54, 60, 122, 0.11), transparent 32%),
-    radial-gradient(circle at 92% 10%, rgba(255, 212, 71, 0.16), transparent 28%),
-    radial-gradient(circle at 82% 65%, rgba(21, 155, 239, 0.10), transparent 34%),
-    radial-gradient(circle at 16% 85%, rgba(54, 60, 122, 0.09), transparent 36%),
-    var(--hg-bg);
+  background-color: #FFFFFF;
 }
 
 .glass-nav-pill {
   position: relative;
-  background:
-    radial-gradient(circle at 14% -36%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.42) 34%, transparent 58%),
-    radial-gradient(circle at 84% 0%, rgba(54, 60, 122, 0.12), transparent 34%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow:
-    0 20px 52px rgba(22, 34, 48, 0.11),
-    0 6px 18px rgba(22, 34, 48, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(54, 60, 122, 0.08);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  transform: translateZ(0);
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
 }
 
 .glass-card {
   position: relative;
-  background:
-    radial-gradient(circle at 12% -20%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.48) 45%, transparent 72%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
-  backdrop-filter: blur(12px) saturate(1.25);
-  -webkit-backdrop-filter: blur(12px) saturate(1.25);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow:
-    0 14px 36px rgba(54, 60, 122, 0.09),
-    0 5px 14px rgba(22, 34, 48, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(54, 60, 122, 0.05);
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .glass-card-hover {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
   will-change: transform;
 }
 .glass-card-hover:hover {
-  transform: translate3d(0, -4px, 0);
-  box-shadow:
-    0 22px 48px rgba(54, 60, 122, 0.16),
-    0 8px 20px rgba(22, 34, 48, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  border-color: rgba(54, 60, 122, 0.22);
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 12px 28px rgba(46, 158, 68, 0.12);
+  border-color: #2E9E44;
 }
 
 .glass-indigo {
   position: relative;
-  background:
-    radial-gradient(circle at 14% -20%, rgba(255, 255, 255, 0.16), transparent 45%),
-    radial-gradient(circle at 88% 100%, rgba(21, 155, 239, 0.22), transparent 48%),
-    linear-gradient(135deg, #363C7A, #242856);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 22px 54px rgba(54, 60, 122, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, #1E7330 0%, #2E9E44 100%);
+  border: 1px solid #166534;
+  box-shadow: 0 12px 28px rgba(30, 115, 48, 0.16);
 }
 
-/* Mega-menu specular sweep shimmer on hover */
 .shimmer-card {
   position: relative;
   overflow: hidden;
 }
-.shimmer-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 0 35%, rgba(255, 255, 255, 0.52) 48%, transparent 62% 100%);
-  transform: translateX(-120%);
-  transition: transform 0.55s ease;
-  pointer-events: none;
-}
-.shimmer-card:hover::after {
-  transform: translateX(120%);
-}
 
-/* 3D Elevated Glass Course Card (GPU-composited for 60fps scroll) */
+/* Crisp Academic Course Card */
 .card-3d {
-  background:
-    radial-gradient(circle at 12% -18%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.65) 48%, transparent 78%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 255, 0.88));
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 20px 42px -12px rgba(54, 60, 122, 0.20),
-    0 8px 18px -6px rgba(22, 34, 48, 0.10),
-    inset 0 2px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -3px 0 rgba(54, 60, 122, 0.08);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.07);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
   will-change: transform;
 }
 .card-3d:hover {
-  transform: translate3d(0, -6px, 0) scale(1.012);
-  border-color: rgba(54, 60, 122, 0.28);
-  box-shadow:
-    0 32px 64px -14px rgba(54, 60, 122, 0.30),
-    0 14px 28px -10px rgba(22, 34, 48, 0.14),
-    inset 0 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -3px 0 rgba(54, 60, 122, 0.14);
+  transform: translate3d(0, -4px, 0);
+  border-color: #2E9E44;
+  box-shadow: 0 16px 32px -8px rgba(46, 158, 68, 0.16);
 }
 
 .no-scrollbar::-webkit-scrollbar {

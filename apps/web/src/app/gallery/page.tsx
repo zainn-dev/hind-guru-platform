@@ -101,7 +101,7 @@ export default function PhotoGalleryPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="glass-indigo rounded-3xl p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#363C7A]">
+          <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#1E7330]">
             THEHINDGURU.COM • PHOTO GALLERY
           </span>
           <h1 className="text-3xl font-extrabold mt-2">Campus, Programs & Achievers Gallery</h1>
@@ -116,7 +116,7 @@ export default function PhotoGalleryPage() {
               type="button"
               onClick={() => setFilter(cat)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition ${
-                filter === cat ? "bg-[#FFD447] text-[#363C7A]" : "bg-white/15 text-white hover:bg-white/25"
+                filter === cat ? "bg-[#FFD447] text-[#1E7330]" : "bg-white/15 text-white hover:bg-white/25"
               }`}
             >
               {cat}
@@ -133,7 +133,7 @@ export default function PhotoGalleryPage() {
             onClick={() => setLightboxIdx(idx)}
             className="group card-3d shimmer-card rounded-[28px] p-3 text-left flex flex-col gap-3"
           >
-            <div className="relative rounded-2xl aspect-[16/10] bg-[#363C7A] overflow-hidden flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(54,60,122,0.4)]">
+            <div className="relative rounded-2xl aspect-[16/10] bg-[#2E9E44] overflow-hidden flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(46,158,68,0.4)]">
               <img
                 src={item.src}
                 alt=""
@@ -145,10 +145,10 @@ export default function PhotoGalleryPage() {
                 alt={item.title}
                 className="relative z-10 h-full w-full object-contain group-hover:scale-105 transition duration-500"
               />
-              <span className="absolute z-20 top-2.5 left-2.5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold text-[#363C7A] shadow">
+              <span className="absolute z-20 top-2.5 left-2.5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold text-[#1E7330] shadow">
                 {item.category}
               </span>
-              <span className="absolute z-20 top-2.5 right-2.5 h-8 w-8 rounded-full bg-[#363C7A]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <span className="absolute z-20 top-2.5 right-2.5 h-8 w-8 rounded-full bg-[#2E9E44]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                 <Maximize2 className="h-4 w-4" />
               </span>
             </div>
@@ -161,18 +161,18 @@ export default function PhotoGalleryPage() {
       </div>
 
       {lightboxIdx !== null && visible[lightboxIdx] && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-3xl w-full bg-white/95 overflow-hidden relative">
             <button
               type="button"
               onClick={() => setLightboxIdx(null)}
               aria-label="Close lightbox"
-              className="absolute top-4 right-4 z-10 h-9 w-9 rounded-full bg-[#363C7A] text-white flex items-center justify-center"
+              className="absolute top-4 right-4 z-10 h-9 w-9 rounded-full bg-[#2E9E44] text-white flex items-center justify-center"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative h-[60vh] bg-[#242856] flex items-center justify-center">
+            <div className="relative h-[60vh] bg-[#1E7330] flex items-center justify-center">
               <img
                 src={visible[lightboxIdx]!.src}
                 alt={visible[lightboxIdx]!.title}
@@ -182,7 +182,7 @@ export default function PhotoGalleryPage() {
                 type="button"
                 aria-label="Previous image"
                 onClick={() => setLightboxIdx((lightboxIdx - 1 + visible.length) % visible.length)}
-                className="absolute left-3 h-10 w-10 rounded-full bg-white/85 text-[#363C7A] flex items-center justify-center shadow-lg"
+                className="absolute left-3 h-10 w-10 rounded-full bg-white/85 text-[#1E7330] flex items-center justify-center shadow-lg"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -190,14 +190,14 @@ export default function PhotoGalleryPage() {
                 type="button"
                 aria-label="Next image"
                 onClick={() => setLightboxIdx((lightboxIdx + 1) % visible.length)}
-                className="absolute right-3 h-10 w-10 rounded-full bg-white/85 text-[#363C7A] flex items-center justify-center shadow-lg"
+                className="absolute right-3 h-10 w-10 rounded-full bg-white/85 text-[#1E7330] flex items-center justify-center shadow-lg"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             </div>
 
             <div className="p-5">
-              <div className="text-xs font-bold text-[#363C7A]">{visible[lightboxIdx]!.category}</div>
+              <div className="text-xs font-bold text-[#1E7330]">{visible[lightboxIdx]!.category}</div>
               <div className="font-extrabold text-lg text-[#101828]">{visible[lightboxIdx]!.title}</div>
               <p className="text-xs text-slate-600 mt-1">{visible[lightboxIdx]!.caption}</p>
             </div>

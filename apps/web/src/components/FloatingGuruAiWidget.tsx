@@ -13,7 +13,7 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
   return (
     <motion.svg
       viewBox="0 0 120 120"
-      className="h-16 w-16 drop-shadow-[0_12px_24px_rgba(54,60,122,0.45)]"
+      className="h-16 w-16 drop-shadow-[0_12px_24px_rgba(46,158,68,0.45)]"
       animate={{ y: [0, -6, 0], rotate: open ? 0 : [0, -2, 2, 0] }}
       transition={{
         y: { duration: 2.6, repeat: Infinity, ease: "easeInOut" },
@@ -23,8 +23,8 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
     >
       <defs>
         <linearGradient id="floatAiGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#363C7A" />
-          <stop offset="100%" stopColor="#0879CE" />
+          <stop offset="0%" stopColor="#2E9E44" />
+          <stop offset="100%" stopColor="#47B749" />
         </linearGradient>
       </defs>
 
@@ -32,7 +32,7 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         cx="62"
         cy="64"
         r="46"
-        fill="rgba(54, 60, 122, 0.14)"
+        fill="rgba(46,158,68, 0.14)"
         stroke="#FFD447"
         strokeWidth="1.5"
         strokeDasharray="6 6"
@@ -44,7 +44,7 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         style={{ transformOrigin: "62px 64px" }}
       />
 
-      <line x1="62" y1="14" x2="62" y2="26" stroke="#363C7A" strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="62" y1="14" x2="62" y2="26" stroke="#2E9E44" strokeWidth="3.5" strokeLinecap="round" />
       <motion.circle
         cx="62"
         cy="12"
@@ -59,13 +59,13 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
         style={{ transformOrigin: "30px 76px" }}
       >
-        <path d="M32 76 C18 68, 12 52, 16 40" stroke="#363C7A" strokeWidth="10" strokeLinecap="round" fill="none" />
-        <circle cx="16" cy="36" r="7" fill="#FFD447" stroke="#363C7A" strokeWidth="2" />
+        <path d="M32 76 C18 68, 12 52, 16 40" stroke="#2E9E44" strokeWidth="10" strokeLinecap="round" fill="none" />
+        <circle cx="16" cy="36" r="7" fill="#FFD447" stroke="#2E9E44" strokeWidth="2" />
       </motion.g>
 
       <path d="M34 108 C34 80, 90 80, 90 108 Z" fill="url(#floatAiGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
       <rect x="47" y="91" width="30" height="12" rx="6" fill="#FFD447" />
-      <text x="62" y="100" textAnchor="middle" fill="#363C7A" fontSize="7.5" fontWeight="900">
+      <text x="62" y="100" textAnchor="middle" fill="#2E9E44" fontSize="7.5" fontWeight="900">
         AI
       </text>
 
@@ -81,7 +81,7 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
         <circle cx="73" cy="48" r="4.5" fill="#FFD447" />
       </motion.g>
 
-      <path d="M53 57 Q62 63 71 57" stroke="#159BEF" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+      <path d="M53 57 Q62 63 71 57" stroke="#47B749" strokeWidth="2.6" strokeLinecap="round" fill="none" />
     </motion.svg>
   );
 }
@@ -176,7 +176,7 @@ export function FloatingGuruAiWidget() {
               opacity: { duration: 0.25 },
             }}
             onClick={() => setOpen(true)}
-            className="cursor-pointer rounded-full bg-[#363C7A] text-white px-3.5 py-1.5 text-[11px] font-bold shadow-[0_10px_24px_rgba(54,60,122,0.35)] border border-white/25"
+            className="cursor-pointer rounded-full bg-[#2E9E44] text-white px-3.5 py-1.5 text-[11px] font-bold shadow-[0_10px_24px_rgba(46,158,68,0.35)] border border-white/25"
           >
             <span className="text-[#FFD447]">Hii! 👋</span> Need help with NEET / JEE?
           </motion.div>
@@ -190,9 +190,9 @@ export function FloatingGuruAiWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 320, damping: 25 }}
-            className="w-[calc(100vw-2rem)] sm:w-[375px] rounded-3xl glass-card bg-white/95 border border-[#363C7A]/25 shadow-[0_24px_60px_-12px_rgba(54,60,122,0.45)] overflow-hidden flex flex-col"
+            className="w-[calc(100vw-2rem)] sm:w-[375px] rounded-3xl glass-card bg-white/95 border border-[#2E9E44]/25 shadow-[0_24px_60px_-12px_rgba(46,158,68,0.45)] overflow-hidden flex flex-col"
           >
-            <div className="bg-[#363C7A] text-white px-4 py-3.5 flex items-center justify-between">
+            <div className="bg-[#2E9E44] text-white px-4 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <motion.div animate={{ rotate: [0, 8, -8, 0] }} transition={{ duration: 2.5, repeat: Infinity }}>
                   <GraduationCap className="h-4 w-4 text-[#FFD447]" />
@@ -235,7 +235,7 @@ export function FloatingGuruAiWidget() {
               </div>
             </div>
 
-            <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#F4F7FF]/75">
+            <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#F8FAF8]/75">
               {messages.map((m) => (
                 <motion.div
                   key={m.id}
@@ -247,8 +247,8 @@ export function FloatingGuruAiWidget() {
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed ${
                       m.role === "user"
-                        ? "bg-[#363C7A] text-white"
-                        : "bg-white text-[#101828] border border-[#363C7A]/15 shadow-sm"
+                        ? "bg-[#2E9E44] text-white"
+                        : "bg-white text-[#101828] border border-[#2E9E44]/15 shadow-sm"
                     }`}
                   >
                     {m.content}
@@ -260,7 +260,7 @@ export function FloatingGuruAiWidget() {
                   {[0, 1, 2].map((dot) => (
                     <motion.span
                       key={dot}
-                      className="h-2 w-2 rounded-full bg-[#363C7A]"
+                      className="h-2 w-2 rounded-full bg-[#2E9E44]"
                       animate={{ y: [0, -5, 0] }}
                       transition={{ duration: 0.6, repeat: Infinity, delay: dot * 0.15 }}
                     />
@@ -277,7 +277,7 @@ export function FloatingGuruAiWidget() {
                   key={chip}
                   type="button"
                   onClick={() => void handleSend(chip)}
-                  className="shrink-0 rounded-full bg-[#363C7A]/10 px-2.5 py-1 text-[10px] font-bold text-[#363C7A] hover:bg-[#363C7A] hover:text-white transition"
+                  className="shrink-0 rounded-full bg-[#2E9E44]/10 px-2.5 py-1 text-[10px] font-bold text-[#1E7330] hover:bg-[#2E9E44] hover:text-white transition"
                 >
                   {chip}
                 </motion.button>
@@ -295,14 +295,14 @@ export function FloatingGuruAiWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask your doubt..."
-                className="flex-1 rounded-xl border border-[#363C7A]/25 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#363C7A]"
+                className="flex-1 rounded-xl border border-[#2E9E44]/25 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#2E9E44]"
               />
               <motion.button
                 whileTap={{ scale: 0.92 }}
                 type="submit"
                 disabled={loading}
                 aria-label="Send message to Guru AI"
-                className="rounded-xl bg-[#363C7A] px-3.5 py-2 text-white hover:bg-[#242856] disabled:opacity-50"
+                className="rounded-xl bg-[#2E9E44] px-3.5 py-2 text-white hover:bg-[#1E7330] disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5 text-[#FFD447]" />
               </motion.button>
@@ -317,10 +317,10 @@ export function FloatingGuruAiWidget() {
         whileHover={{ scale: 1.06, y: -3 }}
         whileTap={{ scale: 0.94 }}
         aria-label="Toggle Guru AI Assistant"
-        className="group flex items-center gap-2 rounded-full pl-4 pr-1.5 py-1 glass-card border border-[#363C7A]/25 shadow-[0_16px_38px_rgba(54,60,122,0.34)]"
+        className="group flex items-center gap-2 rounded-full pl-4 pr-1.5 py-1 glass-card border border-[#2E9E44]/25 shadow-[0_16px_38px_rgba(46,158,68,0.34)]"
       >
         <div className="text-left">
-          <div className="text-[11px] font-extrabold text-[#363C7A] flex items-center gap-1.5">
+          <div className="text-[11px] font-extrabold text-[#1E7330] flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
             <AnimatePresence mode="wait">
               <motion.span

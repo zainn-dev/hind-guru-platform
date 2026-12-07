@@ -84,7 +84,7 @@ export default function HomePage() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2 rounded-full glass-card px-4 py-1.5 text-xs font-bold text-[#363C7A]"
+              className="inline-flex items-center gap-2 rounded-full glass-card px-4 py-1.5 text-xs font-bold text-[#1E7330]"
             >
               <span className="h-2 w-2 rounded-full bg-[#FFD447]" />
               WELCOME TO {HIND_GURU_SITE_DATA.brand.name} • OKHLA, NEW DELHI
@@ -92,7 +92,7 @@ export default function HomePage() {
 
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#162230] leading-[1.12]">
               Learn.{" "}
-              <span className="text-[#363C7A] underline decoration-[#FFD447] decoration-4 underline-offset-4">
+              <span className="text-[#1E7330] underline decoration-[#FFD447] decoration-4 underline-offset-4">
                 Practice.
               </span>{" "}
               Achieve.
@@ -106,7 +106,7 @@ export default function HomePage() {
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
                 <Link
                   href="/courses"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#363C7A] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(54,60,122,0.34)] hover:bg-[#242856] transition"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2E9E44] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(46,158,68,0.34)] hover:bg-[#1E7330] transition"
                 >
                   Explore Courses <ArrowRight className="h-4 w-4 text-[#FFD447]" />
                 </Link>
@@ -116,14 +116,14 @@ export default function HomePage() {
                 whileTap={{ scale: 0.96 }}
                 type="button"
                 onClick={() => setIntroOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full glass-card px-6 py-3.5 text-sm font-bold text-[#363C7A] hover:bg-white transition"
+                className="inline-flex items-center gap-2 rounded-full glass-card px-6 py-3.5 text-sm font-bold text-[#1E7330] hover:bg-white transition"
               >
-                <Play className="h-4 w-4 fill-[#363C7A]" /> Watch Intro
+                <Play className="h-4 w-4 fill-[#1E7330]" /> Watch Intro
               </motion.button>
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FFD447] px-5 py-3.5 text-sm font-extrabold text-[#363C7A] shadow-md hover:brightness-95 transition"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FFD447] px-5 py-3.5 text-sm font-extrabold text-[#1E7330] shadow-md hover:brightness-95 transition"
                 >
                   Student Portal
                 </Link>
@@ -140,7 +140,7 @@ export default function HomePage() {
                   whileHover={{ y: -3 }}
                   className="glass-card rounded-2xl p-3.5 text-center"
                 >
-                  <div className="text-2xl font-extrabold text-[#363C7A]">{stat.value}</div>
+                  <div className="text-2xl font-extrabold text-[#1E7330]">{stat.value}</div>
                   <div className="text-xs font-semibold text-[#667085]">{stat.label}</div>
                 </motion.div>
               ))}
@@ -156,6 +156,63 @@ export default function HomePage() {
           >
             <HeroTopperDeck />
           </motion.div>
+        </div>
+      </section>
+
+      {/* PROSPECTUS 2026: FOUNDER'S MESSAGE & VERIFIED RESULTS STRIP */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+        <div className="rounded-3xl border border-slate-200 bg-[#F8FAF8] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-6 space-y-3">
+            <span className="inline-block rounded-full bg-[#ECF8EE] border border-[#BBF7D0] px-3 py-1 text-[11px] font-extrabold text-[#1E7330]">
+              PROSPECTUS 2026 • FOUNDER&apos;S MESSAGE
+            </span>
+            <h2 className="text-2xl font-extrabold text-[#0F172A]">
+              {HIND_GURU_SITE_DATA.prospectus2026.founder.name} — {HIND_GURU_SITE_DATA.prospectus2026.founder.title}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              “{HIND_GURU_SITE_DATA.prospectus2026.founder.message}”
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {HIND_GURU_SITE_DATA.prospectus2026.founder.degrees.map((d) => (
+                <span key={d} className="rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1E7330]">
+                  {d}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1E7330]">
+                Verified Toppers (NEET 2026 / 2024 • JEE Adv. 2025 • Jamia)
+              </span>
+              <Link href="/results" className="text-xs font-extrabold text-[#2E9E44] hover:underline">
+                Full Results →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {[
+                { name: "Fahad", score: "706/720", tag: "VMMC New Delhi" },
+                { name: "Mohd. Tahir", score: "AIR 334", tag: "IIT-BHU (CSE)" },
+                { name: "Haseen", score: "620", tag: "NEET 2026" },
+                { name: "Atiqua", score: "98.3%", tag: "3rd in Jamia X" },
+              ].map((t) => (
+                <div key={t.name} className="rounded-2xl bg-white border border-slate-200 p-3 text-center shadow-sm">
+                  <div className="text-lg font-extrabold text-[#2E9E44]">{t.score}</div>
+                  <div className="text-xs font-extrabold text-[#0F172A]">{t.name}</div>
+                  <div className="text-[10px] font-semibold text-slate-500">{t.tag}</div>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 px-4 py-3 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+              <span>
+                <strong className="text-[#1E7330]">Separate Boys &amp; Girls Campuses</strong> + CBSE Schooling + Shams Hostel
+              </span>
+              <Link href="/about" className="font-extrabold text-[#2E9E44] hover:underline">
+                Campuses &amp; Hostel →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -178,7 +235,7 @@ export default function HomePage() {
             >
               <span
                 className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${
-                  card.gold ? "bg-[#FFD447] text-[#363C7A]" : "bg-[#363C7A]/10 text-[#363C7A]"
+                  card.gold ? "bg-[#FFD447] text-[#1E7330]" : "bg-[#2E9E44]/10 text-[#1E7330]"
                 }`}
               >
                 {card.tag}
@@ -233,10 +290,10 @@ export default function HomePage() {
             >
               <Link href={item.href} className="block h-full glass-card glass-card-hover shimmer-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2.5 sm:mb-3">
-                  <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-xl sm:rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center shadow-md shrink-0">
+                  <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-xl sm:rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shadow-md shrink-0">
                     <item.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
-                  <span className="rounded-full bg-[#363C7A]/10 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-[#363C7A]">
+                  <span className="rounded-full bg-[#2E9E44]/10 px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-[#1E7330]">
                     {item.badge}
                   </span>
                 </div>
@@ -252,7 +309,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#363C7A]">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#1E7330]">
               AVAILABLE FOR BOTH IIT-JEE & NEET • THE KNOWLEDGE TRAIN PROGRAM
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162230] mt-1">
@@ -275,8 +332,8 @@ export default function HomePage() {
                 onClick={() => setCourseFilter(val!)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
                   courseFilter === val
-                    ? "bg-[#363C7A] text-white shadow-md"
-                    : "glass-card text-[#363C7A] hover:bg-white"
+                    ? "bg-[#2E9E44] text-white shadow-md"
+                    : "glass-card text-[#1E7330] hover:bg-white"
                 }`}
               >
                 {label}
@@ -297,7 +354,7 @@ export default function HomePage() {
             >
               {/* Top Header: Crisp 1:1 Uncropped Course Visual + Title & Badges */}
               <div className="flex items-start gap-4">
-                <div className="h-20 w-20 rounded-2xl overflow-hidden shrink-0 shadow-[0_12px_24px_-6px_rgba(54,60,122,0.4)] border-2 border-white bg-[#363C7A]">
+                <div className="h-20 w-20 rounded-2xl overflow-hidden shrink-0 shadow-[0_12px_24px_-6px_rgba(46,158,68,0.4)] border-2 border-white bg-[#2E9E44]">
                   <img
                     src={course.thumbnailUrl}
                     alt={course.title}
@@ -306,10 +363,10 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#363C7A] shadow-sm">
+                    <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E7330] shadow-sm">
                       {course.category.replace("_", " ")}
                     </span>
-                    <span className="rounded-full bg-[#363C7A]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#363C7A]">
+                    <span className="rounded-full bg-[#2E9E44]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#1E7330]">
                       {course.batchLabel}
                     </span>
                   </div>
@@ -322,34 +379,34 @@ export default function HomePage() {
               <div className="space-y-4">
                 <p className="text-xs text-[#667085] line-clamp-2 leading-relaxed">{course.subtitle}</p>
 
-                <div className="text-[11px] font-semibold text-[#363C7A] bg-[#363C7A]/[0.06] rounded-xl px-3 py-1.5 inline-block">
+                <div className="text-[11px] font-semibold text-[#1E7330] bg-[#2E9E44]/[0.06] rounded-xl px-3 py-1.5 inline-block">
                   Eligibility: {course.classEligibility}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center text-[11px] rounded-2xl bg-white/80 border border-[#363C7A]/12 py-2.5 px-2 shadow-inner">
+                <div className="grid grid-cols-3 gap-2 text-center text-[11px] rounded-2xl bg-white/80 border border-[#2E9E44]/12 py-2.5 px-2 shadow-inner">
                   <div>
-                    <div className="font-extrabold text-[#363C7A]">{course.durationLabel}</div>
+                    <div className="font-extrabold text-[#1E7330]">{course.durationLabel}</div>
                     <div className="text-[10px] text-[#667085]">Duration</div>
                   </div>
                   <div>
-                    <div className="font-extrabold text-[#363C7A]">{course.lectureCount}+</div>
+                    <div className="font-extrabold text-[#1E7330]">{course.lectureCount}+</div>
                     <div className="text-[10px] text-[#667085]">Lectures</div>
                   </div>
                   <div>
-                    <div className="font-extrabold text-[#363C7A]">{course.testCount}</div>
+                    <div className="font-extrabold text-[#1E7330]">{course.testCount}</div>
                     <div className="text-[10px] text-[#667085]">Tests</div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#363C7A]/12">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#2E9E44]/12">
                 <div className="min-w-0">
-                  <div className="text-xs font-extrabold text-[#159B72]">Up to 90% Scholarship</div>
+                  <div className="text-xs font-extrabold text-[#2E9E44]">Up to 100% Scholarship (HGST)</div>
                   <div className="text-[11px] text-[#667085] truncate">{course.scholarshipNote}</div>
                 </div>
                 <Link
                   href={`/courses/${course.slug}`}
-                  className="shrink-0 rounded-full bg-[#363C7A] px-4 py-2.5 text-xs font-bold text-white shadow-[0_10px_22px_rgba(54,60,122,0.34)] hover:bg-[#242856] transition"
+                  className="shrink-0 rounded-full bg-[#2E9E44] px-4 py-2.5 text-xs font-bold text-white shadow-[0_10px_22px_rgba(46,158,68,0.34)] hover:bg-[#1E7330] transition"
                 >
                   Course Details
                 </Link>
@@ -372,7 +429,7 @@ export default function HomePage() {
             <div className="flex items-center gap-4">
               <Mentor2DCharacter />
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD447] px-3 py-1 text-[11px] font-extrabold text-[#363C7A]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD447] px-3 py-1 text-[11px] font-extrabold text-[#1E7330]">
                   LIVE & UPCOMING SCHEDULE
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold mt-1.5">Interactive Live Classes</h2>
@@ -383,7 +440,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/live-classes"
-              className="shrink-0 rounded-full bg-white text-[#363C7A] px-5 py-2.5 text-xs font-extrabold hover:bg-[#FFD447] transition"
+              className="shrink-0 rounded-full bg-white text-[#1E7330] px-5 py-2.5 text-xs font-extrabold hover:bg-[#FFD447] transition"
             >
               Full Live Schedule
             </Link>
@@ -394,7 +451,7 @@ export default function HomePage() {
               <motion.div
                 whileHover={{ y: -4 }}
                 key={cls.id}
-                className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md p-4 flex flex-col justify-between gap-3"
+                className="rounded-2xl bg-white/10 border border-white/20 p-4 flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs mb-1.5">
@@ -421,7 +478,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     href="/live-classes"
-                    className="rounded-xl bg-[#FFD447] px-3.5 py-1.5 font-extrabold text-[#363C7A]"
+                    className="rounded-xl bg-[#FFD447] px-3.5 py-1.5 font-extrabold text-[#1E7330]"
                   >
                     Join
                   </Link>
@@ -436,13 +493,13 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162230]">Our Gurus & Video Reels</h2>
-            <p className="text-xs sm:text-sm text-[#667085] mt-0.5">
-              Learn from alumni of Jamia Millia Islamia, GB Pant, CCS & MD University.
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Our Academic Faculty &amp; Video Reels</h2>
+            <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
+              Subject specialists across Chemistry, Physics, Biology, Zoology, Mathematics, Science, English &amp; SST.
             </p>
           </div>
-          <Link href="/faculty" className="text-xs font-extrabold text-[#363C7A] hover:underline">
-            View All 10 Faculty →
+          <Link href="/faculty" className="text-xs font-extrabold text-[#1E7330] hover:underline">
+            View All {HIND_GURU_SITE_DATA.faculty.length} Faculty →
           </Link>
         </div>
 
@@ -463,10 +520,10 @@ export default function HomePage() {
                 <img
                   src={f.imageUrl}
                   alt={f.name}
-                  className="h-14 w-14 rounded-2xl object-cover border-2 border-[#363C7A] shrink-0"
+                  className="h-16 w-16 rounded-full object-cover border-2 border-[#2E9E44] bg-[#F8FAF8] shrink-0"
                 />
                 <div className="min-w-0 w-full">
-                  <div className="text-[10px] sm:text-[11px] font-extrabold text-[#363C7A]">{f.subject}</div>
+                  <div className="text-[10px] sm:text-[11px] font-extrabold text-[#1E7330]">{f.subject}</div>
                   <div className="font-extrabold text-xs sm:text-sm text-[#162230] truncate">{f.name}</div>
                   <div className="text-[10px] sm:text-[11px] text-[#667085]">{f.experienceYears}+ Years Exp</div>
                 </div>
@@ -488,20 +545,20 @@ export default function HomePage() {
             >
               <Link
                 href="/video-gallery"
-                className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden h-52 sm:h-64 bg-[#363C7A] shadow-lg"
+                className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden h-52 sm:h-64 bg-[#2E9E44] shadow-lg"
               >
                 <img
                   src={s.thumbnailUrl}
                   alt={s.title}
                   className="h-full w-full object-cover opacity-80 group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#242856] via-[#242856]/30 to-transparent" />
-                <div className="absolute top-3 left-3 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1E7330] via-[#1E7330]/30 to-transparent" />
+                <div className="absolute top-3 left-3 rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold text-white">
                   {s.subject} • Reels
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="h-11 w-11 rounded-full bg-[#FFD447] text-[#363C7A] flex items-center justify-center shadow-xl group-hover:scale-110 transition">
-                    <Play className="h-5 w-5 fill-[#363C7A]" />
+                  <div className="h-11 w-11 rounded-full bg-[#FFD447] text-[#1E7330] flex items-center justify-center shadow-xl group-hover:scale-110 transition">
+                    <Play className="h-5 w-5 fill-[#1E7330]" />
                   </div>
                 </div>
                 <div className="absolute bottom-3 left-4 right-4 text-white">
@@ -532,7 +589,7 @@ export default function HomePage() {
               custom={i * 0.06}
               className="glass-card glass-card-hover shimmer-card rounded-3xl p-5 space-y-2"
             >
-              <div className="h-10 w-10 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center">
+              <div className="h-10 w-10 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center">
                 <h.icon className="h-5 w-5" />
               </div>
               <h3 className="font-extrabold text-sm text-[#162230]">{h.title}</h3>
@@ -544,7 +601,7 @@ export default function HomePage() {
         <div className="glass-card rounded-3xl p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           {HIND_GURU_SITE_DATA.facilities.map((fac) => (
             <div key={fac} className="flex items-start gap-2 text-xs font-semibold text-slate-700">
-              <CheckCircle2 className="h-4 w-4 text-[#159B72] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#2E9E44] shrink-0" />
               <span>{fac}</span>
             </div>
           ))}
@@ -555,7 +612,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162230]">What People Say</h2>
-          <Link href="/results" className="text-xs font-extrabold text-[#363C7A] hover:underline">
+          <Link href="/results" className="text-xs font-extrabold text-[#1E7330] hover:underline">
             All Testimonials & Results →
           </Link>
         </div>
@@ -572,8 +629,8 @@ export default function HomePage() {
               className="glass-card glass-card-hover rounded-3xl p-5 flex flex-col justify-between gap-3"
             >
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">“{t.quote}”</p>
-              <div className="flex items-center gap-2.5 pt-2.5 border-t border-[#363C7A]/10">
-                <div className="h-8 w-8 rounded-full bg-[#363C7A] text-[#FFD447] flex items-center justify-center font-extrabold text-xs">
+              <div className="flex items-center gap-2.5 pt-2.5 border-t border-[#2E9E44]/10">
+                <div className="h-8 w-8 rounded-full bg-[#2E9E44] text-[#FFD447] flex items-center justify-center font-extrabold text-xs">
                   {t.studentName[0]}
                 </div>
                 <div className="font-extrabold text-xs text-[#162230]">{t.studentName}</div>
@@ -603,7 +660,7 @@ export default function HomePage() {
                   <motion.span
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ duration: 0.25 }}
-                    className="shrink-0 text-[#363C7A]"
+                    className="shrink-0 text-[#1E7330]"
                   >
                     <ChevronDown className="h-4 w-4" />
                   </motion.span>
@@ -618,7 +675,7 @@ export default function HomePage() {
                       transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 pb-4 text-xs sm:text-sm text-[#667085] leading-relaxed border-t border-[#363C7A]/10 pt-2.5">
+                      <div className="px-5 pb-4 text-xs sm:text-sm text-[#667085] leading-relaxed border-t border-[#2E9E44]/10 pt-2.5">
                         {item.a}
                       </div>
                     </motion.div>
@@ -648,7 +705,7 @@ export default function HomePage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/register"
-              className="rounded-full bg-[#FFD447] px-6 py-3 text-sm font-extrabold text-[#363C7A] shadow-lg hover:brightness-95"
+              className="rounded-full bg-[#FFD447] px-6 py-3 text-sm font-extrabold text-[#1E7330] shadow-lg hover:brightness-95"
             >
               Apply Now — Student Registration
             </Link>
@@ -677,19 +734,19 @@ export default function HomePage() {
               className="glass-card rounded-3xl max-w-xl w-full p-6 space-y-4 bg-white"
             >
               <div className="flex items-center justify-between">
-                <h3 className="font-extrabold text-lg text-[#363C7A]">The Hind Guru Academy — Intro</h3>
+                <h3 className="font-extrabold text-lg text-[#1E7330]">The Hind Guru Academy — Intro</h3>
                 <button type="button" onClick={() => setIntroOpen(false)} className="p-1.5 rounded-xl hover:bg-slate-100">
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <div className="rounded-2xl bg-[#363C7A] text-white p-6 text-center space-y-3">
+              <div className="rounded-2xl bg-[#2E9E44] text-white p-6 text-center space-y-3">
                 <Users className="h-10 w-10 text-[#FFD447] mx-auto" />
                 <div className="font-bold">Official YouTube Introduction</div>
                 <a
                   href={HIND_GURU_SITE_DATA.brand.youtubeIntroUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#FFD447] px-5 py-2.5 text-xs font-extrabold text-[#363C7A]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#FFD447] px-5 py-2.5 text-xs font-extrabold text-[#1E7330]"
                 >
                   <Play className="h-4 w-4" /> Open on YouTube
                 </a>

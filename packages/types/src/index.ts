@@ -31,6 +31,9 @@ export interface FacultyProfile {
   id: string;
   name: string;
   subject: string;
+  department?: string;
+  employeeCode?: string;
+  contactNumber?: string;
   qualification: string;
   experienceYears: number;
   bio: string;

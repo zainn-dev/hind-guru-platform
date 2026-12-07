@@ -24,7 +24,7 @@ export default function StudentDashboardPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Sidebar */}
       <aside className="lg:col-span-3 glass-card rounded-3xl p-5 space-y-4 h-fit">
-        <div className="rounded-2xl bg-[#363C7A] text-white p-4 space-y-1">
+        <div className="rounded-2xl bg-[#2E9E44] text-white p-4 space-y-1">
           <div className="text-[11px] font-bold text-[#FFD447]">STUDENT DASHBOARD</div>
           <div className="font-extrabold text-base truncate">{session?.user.name || "Hind Guru Scholar"}</div>
           <div className="text-xs text-white/75">{session?.user.email || "student@thehindguru.com"}</div>
@@ -37,7 +37,7 @@ export default function StudentDashboardPage() {
               type="button"
               onClick={() => setTab(t)}
               className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold transition ${
-                tab === t ? "bg-[#363C7A] text-white" : "text-slate-700 hover:bg-[#363C7A]/10"
+                tab === t ? "bg-[#2E9E44] text-white" : "text-slate-700 hover:bg-[#2E9E44]/10"
               }`}
             >
               {t}
@@ -46,13 +46,13 @@ export default function StudentDashboardPage() {
         </nav>
 
         <div className="pt-3 border-t border-slate-200 space-y-2 text-xs font-bold">
-          <Link href="/guru-ai" className="block rounded-xl bg-[#EAF5FF] px-3 py-2 text-[#363C7A]">
+          <Link href="/guru-ai" className="block rounded-xl bg-[#ECF8EE] px-3 py-2 text-[#1E7330]">
             Open Guru AI Tutor
           </Link>
-          <Link href="/guru-connect" className="block rounded-xl bg-[#EAF5FF] px-3 py-2 text-[#363C7A]">
+          <Link href="/guru-connect" className="block rounded-xl bg-[#ECF8EE] px-3 py-2 text-[#1E7330]">
             💬 Guru Connect Inbox
           </Link>
-          <Link href="/guru-quick-meet" className="block rounded-xl bg-[#FFD447]/35 px-3 py-2 text-[#363C7A]">
+          <Link href="/guru-quick-meet" className="block rounded-xl bg-[#FFD447]/35 px-3 py-2 text-[#1E7330]">
             📹 Book Quick Meet
           </Link>
         </div>
@@ -64,29 +64,29 @@ export default function StudentDashboardPage() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center">
                   <Flame className="h-6 w-6" />
                 </div>
                 <div>
-                  <div className="text-2xl font-extrabold text-[#363C7A]">12 Days</div>
+                  <div className="text-2xl font-extrabold text-[#1E7330]">12 Days</div>
                   <div className="text-xs text-slate-500 font-semibold">Learning Streak</div>
                 </div>
               </div>
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center">
                   <BookOpen className="h-6 w-6" />
                 </div>
                 <div>
-                  <div className="text-2xl font-extrabold text-[#363C7A]">{completedLessons.length}/4</div>
+                  <div className="text-2xl font-extrabold text-[#1E7330]">{completedLessons.length}/4</div>
                   <div className="text-xs text-slate-500 font-semibold">Module Lessons Done</div>
                 </div>
               </div>
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
                 <div>
-                  <div className="text-2xl font-extrabold text-[#363C7A]">88%</div>
+                  <div className="text-2xl font-extrabold text-[#1E7330]">88%</div>
                   <div className="text-xs text-slate-500 font-semibold">Practice Test Accuracy</div>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export default function StudentDashboardPage() {
 
             <div className="glass-card rounded-3xl p-6 space-y-4">
               <h2 className="text-lg font-extrabold text-[#101828]">Continue Learning</h2>
-              <div className="rounded-2xl bg-[#363C7A] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-2xl bg-[#2E9E44] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-bold text-[#FFD447]">NEET-UG ONE YEAR PROGRAM</div>
                   <div className="text-lg font-extrabold">Breathing, Exchange of Gases & Cardiac Cycle</div>
@@ -103,7 +103,7 @@ export default function StudentDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setTab("Live & Recorded")}
-                  className="shrink-0 rounded-xl bg-[#FFD447] px-5 py-2.5 text-xs font-extrabold text-[#363C7A]"
+                  className="shrink-0 rounded-xl bg-[#FFD447] px-5 py-2.5 text-xs font-extrabold text-[#1E7330]"
                 >
                   Resume Lesson
                 </button>
@@ -117,13 +117,13 @@ export default function StudentDashboardPage() {
             <h2 className="text-xl font-extrabold text-[#101828]">Enrolled Course & Lesson Player</h2>
             {FALLBACK_COURSES[0]!.modules.map((m) => (
               <div key={m.id} className="space-y-2.5">
-                <div className="font-bold text-sm text-[#363C7A]">{m.title}</div>
+                <div className="font-bold text-sm text-[#1E7330]">{m.title}</div>
                 {m.lessons.map((l) => {
                   const done = completedLessons.includes(l.id);
                   return (
                     <div key={l.id} className="flex items-center justify-between rounded-2xl bg-white p-4 border border-slate-100">
                       <div className="flex items-center gap-3">
-                        <PlayCircle className="h-5 w-5 text-[#363C7A]" />
+                        <PlayCircle className="h-5 w-5 text-[#1E7330]" />
                         <div>
                           <div className="font-bold text-sm text-[#101828]">{l.title}</div>
                           <div className="text-xs text-slate-500">{l.durationMinutes} mins • Recorded Lecture</div>
@@ -133,7 +133,7 @@ export default function StudentDashboardPage() {
                         type="button"
                         onClick={() => toggleLesson(l.id)}
                         className={`inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold ${
-                          done ? "bg-emerald-100 text-emerald-800" : "bg-[#363C7A] text-white"
+                          done ? "bg-emerald-100 text-emerald-800" : "bg-[#2E9E44] text-white"
                         }`}
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
@@ -146,11 +146,11 @@ export default function StudentDashboardPage() {
             ))}
 
             <div className="pt-4 border-t border-slate-200 space-y-2">
-              <h3 className="font-bold text-sm text-[#363C7A]">Today’s Live Schedule</h3>
+              <h3 className="font-bold text-sm text-[#1E7330]">Today’s Live Schedule</h3>
               {FALLBACK_LIVE_CLASSES.map((c) => (
-                <div key={c.id} className="flex items-center justify-between rounded-xl bg-[#EAF5FF] p-3 text-xs">
+                <div key={c.id} className="flex items-center justify-between rounded-xl bg-[#ECF8EE] p-3 text-xs">
                   <span className="font-bold">{c.title}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#363C7A]">
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#1E7330]">
                     <Calendar className="h-3.5 w-3.5" /> {c.startsAt}
                   </span>
                 </div>
@@ -163,7 +163,7 @@ export default function StudentDashboardPage() {
           <div className="glass-card rounded-3xl p-6 space-y-4">
             <h2 className="text-xl font-extrabold text-[#101828]">Pending Tests & Results</h2>
             <p className="text-sm text-slate-600">Launch a timed NTA-pattern exam in the Hind Guru Exam Engine.</p>
-            <Link href="/test-series" className="inline-block rounded-xl bg-[#363C7A] px-5 py-2.5 text-xs font-bold text-white">
+            <Link href="/test-series" className="inline-block rounded-xl bg-[#2E9E44] px-5 py-2.5 text-xs font-bold text-white">
               Go to Test Series Engine
             </Link>
           </div>
@@ -172,7 +172,7 @@ export default function StudentDashboardPage() {
         {tab === "Notifications" && (
           <div className="glass-card rounded-3xl p-6 space-y-3">
             <h2 className="text-xl font-extrabold text-[#101828] flex items-center gap-2">
-              <Bell className="h-5 w-5 text-[#363C7A]" /> Notifications
+              <Bell className="h-5 w-5 text-[#1E7330]" /> Notifications
             </h2>
             <div className="rounded-2xl bg-white p-4 text-sm">
               <strong>Live Class Starting Soon:</strong> Mr. Danish Kalim — Human Reproduction (Today 5:30 PM IST)

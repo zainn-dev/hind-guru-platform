@@ -157,7 +157,7 @@ describe("Hind Guru Academy API Integration Tests", () => {
 
   it("prevents Quick Meet double booking", async () => {
     const payload = {
-      facultyId: "fac-danish-kalim",
+      facultyId: "fac-dr-md-misbahuddin-azhar",
       slotDate: "2026-12-10",
       slotTime: "15:00",
       durationMinutes: 20,

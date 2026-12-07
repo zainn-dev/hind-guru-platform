@@ -77,18 +77,18 @@ export default function GuruQuickMeetPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-6 glass-card rounded-3xl p-7 space-y-5">
-        <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#363C7A]">
+        <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#1E7330]">
           1-ON-1 FACULTY DOUBT SESSION
         </span>
         <h1 className="text-3xl font-extrabold text-[#101828]">Book Guru Quick Meet</h1>
 
         <form onSubmit={handleBook} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#363C7A] mb-1">Select Faculty Mentor</label>
+            <label className="block text-xs font-bold text-[#1E7330] mb-1">Select Faculty Mentor</label>
             <select
               value={facultyId}
               onChange={(e) => setFacultyId(e.target.value)}
-              className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm font-semibold"
+              className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm font-semibold"
             >
               {FALLBACK_FACULTY.map((f) => (
                 <option key={f.id} value={f.id}>
@@ -100,16 +100,16 @@ export default function GuruQuickMeetPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#363C7A] mb-1">Date</label>
+              <label className="block text-xs font-bold text-[#1E7330] mb-1">Date</label>
               <input
                 type="date"
                 value={slotDate}
                 onChange={(e) => setSlotDate(e.target.value)}
-                className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#363C7A] mb-1">20-Min Time Slot</label>
+              <label className="block text-xs font-bold text-[#1E7330] mb-1">20-Min Time Slot</label>
               <div className="flex flex-wrap gap-1.5">
                 {TIME_SLOTS.map((t) => (
                   <button
@@ -117,7 +117,7 @@ export default function GuruQuickMeetPage() {
                     type="button"
                     onClick={() => setSlotTime(t)}
                     className={`px-3 py-2 rounded-xl text-xs font-bold ${
-                      slotTime === t ? "bg-[#363C7A] text-white" : "bg-white border border-[#363C7A]/20"
+                      slotTime === t ? "bg-[#2E9E44] text-white" : "bg-white border border-[#2E9E44]/20"
                     }`}
                   >
                     {t}
@@ -128,26 +128,26 @@ export default function GuruQuickMeetPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#363C7A] mb-1">Topic / Doubt Summary</label>
+            <label className="block text-xs font-bold text-[#1E7330] mb-1">Topic / Doubt Summary</label>
             <textarea
               required
               rows={3}
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g., Need help with Electrochemistry Nernst equation numericals..."
-              className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
             />
           </div>
 
           {message && (
-            <div className="rounded-xl bg-[#EAF5FF] border border-[#363C7A]/20 p-3 text-xs font-bold text-[#363C7A]">
+            <div className="rounded-xl bg-[#ECF8EE] border border-[#2E9E44]/20 p-3 text-xs font-bold text-[#1E7330]">
               {message}
             </div>
           )}
 
           <button
             type="submit"
-            className="w-full rounded-2xl bg-[#363C7A] py-3 text-sm font-extrabold text-white hover:bg-[#242856]"
+            className="w-full rounded-2xl bg-[#2E9E44] py-3 text-sm font-extrabold text-white hover:bg-[#1E7330]"
           >
             Confirm 1-on-1 Slot
           </button>
@@ -159,7 +159,7 @@ export default function GuruQuickMeetPage() {
         {bookings.map((b) => (
           <div key={b.id} className="glass-card rounded-3xl p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-extrabold text-[#363C7A]">{b.facultyName}</span>
+              <span className="font-extrabold text-[#1E7330]">{b.facultyName}</span>
               <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[11px] font-bold">
                 {b.status}
               </span>
@@ -174,7 +174,7 @@ export default function GuruQuickMeetPage() {
                   <Clock className="h-3.5 w-3.5" /> {b.slotTime}
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-xl bg-[#363C7A] text-[#FFD447] px-3 py-1.5 font-bold">
+              <span className="inline-flex items-center gap-1 rounded-xl bg-[#2E9E44] text-[#FFD447] px-3 py-1.5 font-bold">
                 <Video className="h-3.5 w-3.5" /> {b.meetingRoomCode}
               </span>
             </div>

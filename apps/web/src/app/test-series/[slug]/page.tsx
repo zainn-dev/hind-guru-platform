@@ -127,7 +127,7 @@ export default function ExamEnginePage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 space-y-6">
         <div className="glass-indigo rounded-3xl p-8 text-white text-center space-y-3">
-          <span className="rounded-full bg-[#FFD447] text-[#363C7A] px-3 py-1 text-xs font-extrabold">
+          <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1 text-xs font-extrabold">
             EXAM SUBMITTED • RESULTS SUMMARY
           </span>
           <h1 className="text-3xl font-extrabold">{test.title}</h1>
@@ -157,7 +157,7 @@ export default function ExamEnginePage() {
             return (
               <div key={q.id} className="glass-card rounded-2xl p-5 space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-[#363C7A]">Q{idx + 1} • {q.subject}</span>
+                  <span className="text-[#1E7330]">Q{idx + 1} • {q.subject}</span>
                   {b?.isCorrect ? (
                     <span className="inline-flex items-center gap-1 text-emerald-700">
                       <CheckCircle2 className="h-4 w-4" /> Correct
@@ -170,7 +170,7 @@ export default function ExamEnginePage() {
                 </div>
                 <p className="font-semibold text-sm text-[#101828]">{q.prompt}</p>
                 {b?.explanation && (
-                  <p className="text-xs text-slate-600 bg-[#EAF5FF] rounded-xl p-3">
+                  <p className="text-xs text-slate-600 bg-[#ECF8EE] rounded-xl p-3">
                     <strong>Explanation:</strong> {b.explanation}
                   </p>
                 )}
@@ -179,7 +179,7 @@ export default function ExamEnginePage() {
           })}
         </div>
 
-        <Link href="/test-series" className="inline-block rounded-xl bg-[#363C7A] px-5 py-2.5 text-sm font-bold text-white">
+        <Link href="/test-series" className="inline-block rounded-xl bg-[#2E9E44] px-5 py-2.5 text-sm font-bold text-white">
           ← Back to Test Series
         </Link>
       </div>
@@ -190,7 +190,7 @@ export default function ExamEnginePage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12">
         <div className="glass-card rounded-3xl p-8 space-y-5">
-          <span className="rounded-full bg-[#363C7A]/10 px-3 py-1 text-xs font-extrabold text-[#363C7A]">
+          <span className="rounded-full bg-[#2E9E44]/10 px-3 py-1 text-xs font-extrabold text-[#1E7330]">
             TEST INSTRUCTIONS
           </span>
           <h1 className="text-3xl font-extrabold text-[#101828]">{test.title}</h1>
@@ -203,7 +203,7 @@ export default function ExamEnginePage() {
           <button
             type="button"
             onClick={handleStart}
-            className="rounded-2xl bg-[#363C7A] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg hover:bg-[#242856]"
+            className="rounded-2xl bg-[#2E9E44] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg hover:bg-[#1E7330]"
           >
             Begin Timed Test Now ({test.durationMinutes} Minutes)
           </button>
@@ -217,12 +217,12 @@ export default function ExamEnginePage() {
       <div className="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4">
           <div>
-            <div className="text-xs font-bold text-[#363C7A]">{currentQ?.subject}</div>
+            <div className="text-xs font-bold text-[#1E7330]">{currentQ?.subject}</div>
             <h1 className="font-extrabold text-lg text-[#101828]">
               Question {currentIdx + 1} of {questions.length}
             </h1>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-2xl bg-[#363C7A] px-4 py-2 text-sm font-extrabold text-[#FFD447]">
+          <div className="inline-flex items-center gap-2 rounded-2xl bg-[#2E9E44] px-4 py-2 text-sm font-extrabold text-[#FFD447]">
             <Clock className="h-4 w-4" /> {mm}:{ss}
           </div>
         </div>
@@ -242,13 +242,13 @@ export default function ExamEnginePage() {
                       onClick={() => setAnswers((prev) => ({ ...prev, [currentQ.id]: opt.id }))}
                       className={`w-full text-left rounded-2xl px-4 py-3.5 text-sm font-medium border transition flex items-center gap-3 ${
                         selected
-                          ? "bg-[#363C7A] text-white border-[#363C7A]"
-                          : "bg-white/80 text-slate-800 border-[#363C7A]/15 hover:border-[#363C7A]"
+                          ? "bg-[#2E9E44] text-white border-[#2E9E44]"
+                          : "bg-white/80 text-slate-800 border-[#2E9E44]/15 hover:border-[#2E9E44]"
                       }`}
                     >
                       <span
                         className={`h-7 w-7 rounded-lg flex items-center justify-center font-bold text-xs ${
-                          selected ? "bg-[#FFD447] text-[#363C7A]" : "bg-[#363C7A]/10 text-[#363C7A]"
+                          selected ? "bg-[#FFD447] text-[#1E7330]" : "bg-[#2E9E44]/10 text-[#1E7330]"
                         }`}
                       >
                         {opt.label}
@@ -260,13 +260,13 @@ export default function ExamEnginePage() {
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-bold text-[#363C7A] mb-2">Enter Numerical Answer:</label>
+                <label className="block text-xs font-bold text-[#1E7330] mb-2">Enter Numerical Answer:</label>
                 <input
                   type="number"
                   value={answers[currentQ.id] || ""}
                   onChange={(e) => setAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))}
                   placeholder="Type numeric value..."
-                  className="rounded-xl border border-[#363C7A]/25 bg-white px-4 py-2.5 text-sm w-full sm:w-64"
+                  className="rounded-xl border border-[#2E9E44]/25 bg-white px-4 py-2.5 text-sm w-full sm:w-64"
                 />
               </div>
             )}
@@ -304,7 +304,7 @@ export default function ExamEnginePage() {
                   type="button"
                   disabled={currentIdx === 0}
                   onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                  className="rounded-xl border border-[#363C7A]/25 px-4 py-2 text-xs font-bold text-[#363C7A] disabled:opacity-40"
+                  className="rounded-xl border border-[#2E9E44]/25 px-4 py-2 text-xs font-bold text-[#1E7330] disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -312,7 +312,7 @@ export default function ExamEnginePage() {
                   type="button"
                   disabled={currentIdx === questions.length - 1}
                   onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-                  className="rounded-xl bg-[#363C7A] px-4 py-2 text-xs font-bold text-white disabled:opacity-40"
+                  className="rounded-xl bg-[#2E9E44] px-4 py-2 text-xs font-bold text-white disabled:opacity-40"
                 >
                   Save & Next
                 </button>
@@ -335,7 +335,7 @@ export default function ExamEnginePage() {
                 type="button"
                 onClick={() => setCurrentIdx(idx)}
                 className={`h-10 rounded-xl text-xs font-extrabold border transition ${
-                  currentIdx === idx ? "ring-2 ring-[#363C7A]" : ""
+                  currentIdx === idx ? "ring-2 ring-[#2E9E44]" : ""
                 } ${
                   flagged
                     ? "bg-amber-400 text-[#101828] border-amber-500"
@@ -353,7 +353,7 @@ export default function ExamEnginePage() {
         <button
           type="button"
           onClick={() => void handleSubmit()}
-          className="w-full rounded-2xl bg-[#FFD447] py-3 text-sm font-extrabold text-[#363C7A] shadow-md hover:brightness-95"
+          className="w-full rounded-2xl bg-[#FFD447] py-3 text-sm font-extrabold text-[#1E7330] shadow-md hover:brightness-95"
         >
           Submit Test & View Results
         </button>

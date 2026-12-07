@@ -93,7 +93,7 @@ export default function StudyMaterialsPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="glass-card rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-extrabold text-[#363C7A] uppercase">1000+ LIBRARY • OLD PAPERS • NOTES</span>
+          <span className="text-xs font-extrabold text-[#1E7330] uppercase">1000+ LIBRARY • OLD PAPERS • NOTES</span>
           <h1 className="text-3xl font-extrabold text-[#162230] mt-1">Study Materials & Past Papers</h1>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -103,7 +103,7 @@ export default function StudyMaterialsPage() {
               type="button"
               onClick={() => setFilter(cat)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold ${
-                filter === cat ? "bg-[#363C7A] text-white" : "bg-white text-[#363C7A]"
+                filter === cat ? "bg-[#2E9E44] text-white" : "bg-white text-[#1E7330]"
               }`}
             >
               {cat === "ALL" ? "All" : cat.replace("_", " ")}
@@ -123,11 +123,11 @@ export default function StudyMaterialsPage() {
         {list.map((m) => (
           <div key={m.id} className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="h-11 w-11 rounded-2xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center shrink-0">
+              <div className="h-11 w-11 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-[11px] font-bold text-[#363C7A]">{m.category.replace("_", " ")}</div>
+                <div className="text-[11px] font-bold text-[#1E7330]">{m.category.replace("_", " ")}</div>
                 <h2 className="font-extrabold text-base text-[#162230]">{m.title}</h2>
                 <div className="text-xs text-[#667085] mt-1">{m.pages}</div>
               </div>
@@ -135,7 +135,7 @@ export default function StudyMaterialsPage() {
             <button
               type="button"
               onClick={() => triggerDownload(m)}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#363C7A] py-2.5 text-xs font-bold text-[#363C7A] hover:bg-[#363C7A] hover:text-white transition"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#2E9E44] py-2.5 text-xs font-bold text-[#1E7330] hover:bg-[#2E9E44] hover:text-white transition"
             >
               <Download className="h-4 w-4" /> Download Study Notes
             </button>

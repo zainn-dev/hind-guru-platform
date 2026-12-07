@@ -30,7 +30,7 @@ export default function FaqPage() {
                 type="button"
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
                 aria-expanded={isOpen}
-                className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-[#363C7A]"
+                className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-[#1E7330]"
               >
                 <span>{q}</span>
                 <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.25 }}>
@@ -46,7 +46,7 @@ export default function FaqPage() {
                     transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="px-6 pb-5 pt-1 text-sm text-[#667085] leading-relaxed border-t border-[#363C7A]/10">
+                    <p className="px-6 pb-5 pt-1 text-sm text-[#667085] leading-relaxed border-t border-[#2E9E44]/10">
                       {a}
                     </p>
                   </motion.div>
@@ -56,7 +56,7 @@ export default function FaqPage() {
           );
         })}
       </div>
-      <Link href="/contact" className="inline-block rounded-full bg-[#363C7A] px-6 py-3 text-sm font-bold text-white">
+      <Link href="/contact" className="inline-block rounded-full bg-[#2E9E44] px-6 py-3 text-sm font-bold text-white">
         Have Another Question? Contact Us
       </Link>
     </div>

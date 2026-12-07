@@ -16,7 +16,7 @@ export function BrandLogo({
     if (failed) {
       return (
         <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl font-extrabold shadow-md bg-white text-[#363C7A]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl font-extrabold shadow-md bg-white text-[#1E7330]">
             HG
           </div>
           <div className="leading-tight">
@@ -46,7 +46,7 @@ export function BrandLogo({
   return (
     <div className="inline-flex items-center gap-2 sm:gap-2.5 select-none">
       {failed ? (
-        <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl font-extrabold shadow-md bg-[#363C7A] text-[#FFD447] text-sm">
+        <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl font-extrabold shadow-md bg-[#2E9E44] text-[#FFD447] text-sm">
           HG
         </div>
       ) : (
@@ -61,7 +61,7 @@ export function BrandLogo({
         </div>
       )}
       <div className="flex flex-col leading-none">
-        <span className="text-[14px] sm:text-[18px] font-extrabold tracking-tight text-[#363C7A] whitespace-nowrap">
+        <span className="text-[14px] sm:text-[18px] font-extrabold tracking-tight text-[#1E7330] whitespace-nowrap">
           THE HIND GURU
         </span>
         <span className="text-[8.5px] sm:text-[10px] font-extrabold tracking-[0.26em] text-[#45A834] uppercase mt-0.5 whitespace-nowrap">

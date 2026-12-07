@@ -7,7 +7,7 @@ export default function PhilosophyPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="glass-indigo rounded-3xl p-8 text-white space-y-3">
-        <span className="rounded-full bg-[#FFD447] text-[#363C7A] px-3 py-1 text-xs font-extrabold">
+        <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1 text-xs font-extrabold">
           OUR PHILOSOPHY • THEHINDGURU.COM
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold">Our Educational Philosophy</h1>
@@ -18,19 +18,19 @@ export default function PhilosophyPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="glass-card rounded-3xl p-6 space-y-2">
-          <h2 className="text-lg font-extrabold text-[#363C7A]">Faculty Mentorship</h2>
+          <h2 className="text-lg font-extrabold text-[#1E7330]">Faculty Mentorship</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             Our teaching staff is reliable, disciplined, skilled, and supportive — organized cohesively so every student feels motivated and confident.
           </p>
         </div>
         <div className="glass-card rounded-3xl p-6 space-y-2">
-          <h2 className="text-lg font-extrabold text-[#363C7A]">Hard Work & Discipline</h2>
+          <h2 className="text-lg font-extrabold text-[#1E7330]">Hard Work & Discipline</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             We believe hard work is intrinsically virtuous and deserves recognition — expecting the best from every single student in non-crowded classrooms.
           </p>
         </div>
         <div className="glass-card rounded-3xl p-6 space-y-2">
-          <h2 className="text-lg font-extrabold text-[#363C7A]">Faculty + Admin + Parents</h2>
+          <h2 className="text-lg font-extrabold text-[#1E7330]">Faculty + Admin + Parents</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             We monitor classroom progress and maintain continuous discussions with parents so faculty, administration, and families secure top results together.
           </p>
@@ -42,13 +42,13 @@ export default function PhilosophyPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {HIND_GURU_SITE_DATA.about.coreValues.map((v) => (
             <div key={v} className="flex items-start gap-2.5 text-sm text-slate-700">
-              <CheckCircle2 className="h-4 w-4 text-[#159B72] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 text-[#2E9E44] shrink-0 mt-0.5" />
               <span>{v}</span>
             </div>
           ))}
         </div>
         <div className="pt-3">
-          <Link href="/about" className="text-xs font-extrabold text-[#363C7A] hover:underline">
+          <Link href="/about" className="text-xs font-extrabold text-[#1E7330] hover:underline">
             ← Read About Us & Leadership
           </Link>
         </div>

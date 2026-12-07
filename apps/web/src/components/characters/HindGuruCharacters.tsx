@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 /**
  * Animated 2D Scholar Character ("Guru Buddy") — Custom interactive vector illustration
- * using #363C7A Hind Guru brand palette + gold (#FFD447) accents.
+ * using #2E9E44 Hind Guru brand palette + gold (#FFD447) accents.
  */
 export function Scholar2DCharacter({
   message = "Learn. Practice. Achieve!",
@@ -24,7 +24,7 @@ export function Scholar2DCharacter({
           y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
           opacity: { duration: 0.4 },
         }}
-        className="mb-2 rounded-2xl px-4 py-2 text-xs font-semibold text-[#363C7A] glass-card border border-[#363C7A]/20 shadow-lg"
+        className="mb-2 rounded-2xl px-4 py-2 text-xs font-semibold text-[#1E7330] glass-card border border-[#2E9E44]/20 shadow-lg"
       >
         <span className="inline-block w-2 h-2 rounded-full bg-[#FFD447] mr-2 animate-pulse" />
         {message}
@@ -33,19 +33,19 @@ export function Scholar2DCharacter({
       {/* Main 2D SVG Character */}
       <motion.svg
         viewBox="0 0 260 280"
-        className="w-56 h-60 md:w-64 md:h-72 drop-shadow-[0_18px_32px_rgba(54,60,122,0.28)]"
+        className="w-56 h-60 md:w-64 md:h-72 drop-shadow-[0_18px_32px_rgba(46,158,68,0.28)]"
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         aria-label="Hind Guru Academy 2D Scholar Character"
       >
         <defs>
           <linearGradient id="hgCape" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#363C7A" />
-            <stop offset="100%" stopColor="#0879CE" />
+            <stop offset="0%" stopColor="#2E9E44" />
+            <stop offset="100%" stopColor="#47B749" />
           </linearGradient>
           <linearGradient id="hgGlow" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#FFD447" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#159BEF" stopOpacity="0.05" />
+            <stop offset="100%" stopColor="#47B749" stopOpacity="0.05" />
           </linearGradient>
         </defs>
 
@@ -59,8 +59,8 @@ export function Scholar2DCharacter({
           style={{ transformOrigin: "130px 145px" }}
         >
           <circle cx="34" cy="115" r="6" fill="#FFD447" />
-          <circle cx="226" cy="160" r="5" fill="#159BEF" />
-          <circle cx="155" cy="36" r="4" fill="#363C7A" />
+          <circle cx="226" cy="160" r="5" fill="#47B749" />
+          <circle cx="155" cy="36" r="4" fill="#2E9E44" />
         </motion.g>
 
         {/* Ground Shadow */}
@@ -69,7 +69,7 @@ export function Scholar2DCharacter({
           cy="262"
           rx="62"
           ry="10"
-          fill="#363C7A"
+          fill="#2E9E44"
           opacity="0.18"
           animate={{ rx: [62, 50, 62], opacity: [0.18, 0.11, 0.18] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -92,29 +92,29 @@ export function Scholar2DCharacter({
           transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
           style={{ transformOrigin: "78px 202px" }}
         >
-          <path d="M78 202 C54 190, 44 166, 48 148" stroke="#363C7A" strokeWidth="16" strokeLinecap="round" fill="none" />
+          <path d="M78 202 C54 190, 44 166, 48 148" stroke="#2E9E44" strokeWidth="16" strokeLinecap="round" fill="none" />
           <circle cx="48" cy="144" r="10" fill="#F9C9A5" />
         </motion.g>
 
         {/* Right Arm Holding Book */}
-        <path d="M182 204 C202 210, 206 226, 194 234" stroke="#363C7A" strokeWidth="16" strokeLinecap="round" fill="none" />
-        <rect x="164" y="212" width="46" height="32" rx="6" fill="#FFD447" stroke="#363C7A" strokeWidth="2.5" />
-        <line x1="172" y1="222" x2="202" y2="222" stroke="#363C7A" strokeWidth="2" />
-        <line x1="172" y1="230" x2="195" y2="230" stroke="#363C7A" strokeWidth="2" />
+        <path d="M182 204 C202 210, 206 226, 194 234" stroke="#2E9E44" strokeWidth="16" strokeLinecap="round" fill="none" />
+        <rect x="164" y="212" width="46" height="32" rx="6" fill="#FFD447" stroke="#2E9E44" strokeWidth="2.5" />
+        <line x1="172" y1="222" x2="202" y2="222" stroke="#2E9E44" strokeWidth="2" />
+        <line x1="172" y1="230" x2="195" y2="230" stroke="#2E9E44" strokeWidth="2" />
 
         {/* Neck & Head */}
         <rect x="118" y="156" width="24" height="24" rx="8" fill="#F2B990" />
-        <circle cx="130" cy="122" r="46" fill="#F9C9A5" stroke="#363C7A" strokeWidth="2.5" />
+        <circle cx="130" cy="122" r="46" fill="#F9C9A5" stroke="#2E9E44" strokeWidth="2.5" />
 
         {/* Hair */}
         <path
           d="M84 114 C86 72, 174 72, 176 114 C162 94, 102 94, 84 114 Z"
-          fill="#242856"
+          fill="#1E7330"
         />
 
         {/* Graduation Cap */}
-        <polygon points="130,52 184,72 130,90 76,72" fill="#363C7A" stroke="#FFFFFF" strokeWidth="2" />
-        <rect x="104" y="79" width="52" height="12" rx="4" fill="#242856" />
+        <polygon points="130,52 184,72 130,90 76,72" fill="#2E9E44" stroke="#FFFFFF" strokeWidth="2" />
+        <rect x="104" y="79" width="52" height="12" rx="4" fill="#1E7330" />
         <motion.g
           animate={{ rotate: [-5, 7, -5] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
@@ -125,9 +125,9 @@ export function Scholar2DCharacter({
         </motion.g>
 
         {/* Smart Glasses */}
-        <rect x="97" y="114" width="26" height="18" rx="6" fill="rgba(255,255,255,0.45)" stroke="#363C7A" strokeWidth="3" />
-        <rect x="137" y="114" width="26" height="18" rx="6" fill="rgba(255,255,255,0.45)" stroke="#363C7A" strokeWidth="3" />
-        <line x1="123" y1="122" x2="137" y2="122" stroke="#363C7A" strokeWidth="3" />
+        <rect x="97" y="114" width="26" height="18" rx="6" fill="rgba(255,255,255,0.45)" stroke="#2E9E44" strokeWidth="3" />
+        <rect x="137" y="114" width="26" height="18" rx="6" fill="rgba(255,255,255,0.45)" stroke="#2E9E44" strokeWidth="3" />
+        <line x1="123" y1="122" x2="137" y2="122" stroke="#2E9E44" strokeWidth="3" />
 
         {/* Blinking Eyes */}
         <motion.g
@@ -144,7 +144,7 @@ export function Scholar2DCharacter({
         {/* Smile & Rosy Cheeks */}
         <circle cx="96" cy="134" r="5" fill="#F48B8B" opacity="0.45" />
         <circle cx="164" cy="134" r="5" fill="#F48B8B" opacity="0.45" />
-        <path d="M116 141 Q130 153 144 141" stroke="#363C7A" strokeWidth="3" strokeLinecap="round" fill="none" />
+        <path d="M116 141 Q130 153 144 141" stroke="#2E9E44" strokeWidth="3" strokeLinecap="round" fill="none" />
       </motion.svg>
     </div>
   );
@@ -157,20 +157,20 @@ export function GuruAi2DCharacter({ thinking = false }: { thinking?: boolean }) 
   return (
     <motion.svg
       viewBox="0 0 180 180"
-      className="w-28 h-28 md:w-36 md:h-36 drop-shadow-[0_12px_24px_rgba(54,60,122,0.3)]"
+      className="w-28 h-28 md:w-36 md:h-36 drop-shadow-[0_12px_24px_rgba(46,158,68,0.3)]"
       animate={{ y: thinking ? [0, -8, 0] : [0, -5, 0] }}
       transition={{ duration: thinking ? 0.9 : 3, repeat: Infinity, ease: "easeInOut" }}
       aria-label="Guru AI 2D Bot Character"
     >
       <defs>
         <linearGradient id="aiBody" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#363C7A" />
-          <stop offset="100%" stopColor="#159BEF" />
+          <stop offset="0%" stopColor="#2E9E44" />
+          <stop offset="100%" stopColor="#47B749" />
         </linearGradient>
       </defs>
 
       {/* Antenna Pulse */}
-      <line x1="90" y1="22" x2="90" y2="42" stroke="#363C7A" strokeWidth="4" strokeLinecap="round" />
+      <line x1="90" y1="22" x2="90" y2="42" stroke="#2E9E44" strokeWidth="4" strokeLinecap="round" />
       <motion.circle
         cx="90"
         cy="18"
@@ -198,7 +198,7 @@ export function GuruAi2DCharacter({ thinking = false }: { thinking?: boolean }) 
       {/* Voice Wave Smile */}
       <motion.path
         d="M72 93 Q90 101 108 93"
-        stroke="#159BEF"
+        stroke="#47B749"
         strokeWidth="3.5"
         strokeLinecap="round"
         fill="none"
@@ -207,11 +207,11 @@ export function GuruAi2DCharacter({ thinking = false }: { thinking?: boolean }) 
       />
 
       {/* Floating Side Ears / Headphones */}
-      <rect x="22" y="66" width="12" height="34" rx="6" fill="#FFD447" stroke="#363C7A" strokeWidth="2" />
-      <rect x="146" y="66" width="12" height="34" rx="6" fill="#FFD447" stroke="#363C7A" strokeWidth="2" />
+      <rect x="22" y="66" width="12" height="34" rx="6" fill="#FFD447" stroke="#2E9E44" strokeWidth="2" />
+      <rect x="146" y="66" width="12" height="34" rx="6" fill="#FFD447" stroke="#2E9E44" strokeWidth="2" />
 
       {/* Lower Torso Badge */}
-      <rect x="58" y="132" width="64" height="32" rx="14" fill="#363C7A" stroke="#FFFFFF" strokeWidth="2.5" />
+      <rect x="58" y="132" width="64" height="32" rx="14" fill="#2E9E44" stroke="#FFFFFF" strokeWidth="2.5" />
       <text x="90" y="153" textAnchor="middle" fill="#FFD447" fontSize="12" fontWeight="bold">
         GURU AI
       </text>
@@ -226,27 +226,27 @@ export function Mentor2DCharacter() {
   return (
     <motion.svg
       viewBox="0 0 180 180"
-      className="w-32 h-32 drop-shadow-[0_12px_24px_rgba(54,60,122,0.22)]"
+      className="w-32 h-32 drop-shadow-[0_12px_24px_rgba(46,158,68,0.22)]"
       animate={{ y: [0, -6, 0] }}
       transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
       aria-label="Hind Guru 2D Faculty Mentor Character"
     >
       {/* Glass Chalkboard */}
-      <rect x="16" y="20" width="105" height="72" rx="12" fill="#363C7A" stroke="#FFFFFF" strokeWidth="3" />
+      <rect x="16" y="20" width="105" height="72" rx="12" fill="#2E9E44" stroke="#FFFFFF" strokeWidth="3" />
       <text x="30" y="46" fill="#FFD447" fontSize="11" fontWeight="bold">
         F = m·a
       </text>
-      <text x="30" y="66" fill="#EAF5FF" fontSize="10">
+      <text x="30" y="66" fill="#ECF8EE" fontSize="10">
         E = mc² • NEET / JEE
       </text>
 
       {/* Mentor Body */}
-      <path d="M90 165 C90 120, 162 120, 162 165 Z" fill="#0879CE" stroke="#FFFFFF" strokeWidth="2.5" />
-      <circle cx="126" cy="96" r="24" fill="#F9C9A5" stroke="#363C7A" strokeWidth="2" />
-      <path d="M102 90 C105 68, 148 68, 150 90 Z" fill="#242856" />
+      <path d="M90 165 C90 120, 162 120, 162 165 Z" fill="#47B749" stroke="#FFFFFF" strokeWidth="2.5" />
+      <circle cx="126" cy="96" r="24" fill="#F9C9A5" stroke="#2E9E44" strokeWidth="2" />
+      <path d="M102 90 C105 68, 148 68, 150 90 Z" fill="#1E7330" />
       <circle cx="118" cy="96" r="2.8" fill="#101828" />
       <circle cx="134" cy="96" r="2.8" fill="#101828" />
-      <path d="M119 107 Q126 113 133 107" stroke="#363C7A" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <path d="M119 107 Q126 113 133 107" stroke="#2E9E44" strokeWidth="2.2" fill="none" strokeLinecap="round" />
 
       {/* Animated Pointer Stick */}
       <motion.line

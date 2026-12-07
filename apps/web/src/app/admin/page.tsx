@@ -35,7 +35,7 @@ export default function AdminPortalPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="glass-indigo rounded-3xl p-8 text-white">
-        <span className="rounded-full bg-[#FFD447] text-[#363C7A] px-3 py-1 text-xs font-extrabold">
+        <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1 text-xs font-extrabold">
           ADMIN & SUPER ADMIN CONTROL CENTER
         </span>
         <h1 className="text-3xl font-extrabold mt-2">Platform Governance & Catalog</h1>
@@ -53,7 +53,7 @@ export default function AdminPortalPage() {
         ].map(([k, v]) => (
           <div key={k} className="glass-card rounded-3xl p-5">
             <div className="text-xs font-bold text-slate-500">{k}</div>
-            <div className="text-2xl font-extrabold text-[#363C7A] mt-1">{v}</div>
+            <div className="text-2xl font-extrabold text-[#1E7330] mt-1">{v}</div>
           </div>
         ))}
       </div>
@@ -67,7 +67,7 @@ export default function AdminPortalPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Course Title (e.g. NEET Crash Course 2027)"
-              className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
             />
             <textarea
               required
@@ -75,10 +75,10 @@ export default function AdminPortalPage() {
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="Course overview & target audience..."
-              className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
             />
-            {status && <div className="text-xs font-bold text-[#159B72]">{status}</div>}
-            <button type="submit" className="rounded-xl bg-[#363C7A] px-5 py-2.5 text-xs font-extrabold text-white">
+            {status && <div className="text-xs font-bold text-[#2E9E44]">{status}</div>}
+            <button type="submit" className="rounded-xl bg-[#2E9E44] px-5 py-2.5 text-xs font-extrabold text-white">
               Create & Publish Course
             </button>
           </form>
@@ -86,7 +86,7 @@ export default function AdminPortalPage() {
 
         <div className="glass-card rounded-3xl p-6 space-y-4">
           <h2 className="text-lg font-extrabold text-[#101828] flex items-center gap-2">
-            <ShieldAlert className="h-5 w-5 text-[#363C7A]" /> Super Admin Audit & Role Matrix
+            <ShieldAlert className="h-5 w-5 text-[#1E7330]" /> Super Admin Audit & Role Matrix
           </h2>
           <div className="space-y-2 text-xs">
             {[
@@ -96,7 +96,7 @@ export default function AdminPortalPage() {
               ["SUPER_ADMIN", "Admin accounts, RBAC matrix, system health & audit logs"],
             ].map(([role, perm]) => (
               <div key={role} className="flex items-center justify-between rounded-xl bg-white p-3">
-                <span className="font-extrabold text-[#363C7A] inline-flex items-center gap-1.5">
+                <span className="font-extrabold text-[#1E7330] inline-flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5" /> {role}
                 </span>
                 <span className="text-slate-600 text-right">{perm}</span>

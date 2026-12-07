@@ -30,16 +30,16 @@ export default function ForgotPasswordPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="student@hindguru.demo"
-            className="w-full rounded-xl border border-[#363C7A]/20 bg-white px-4 py-2.5 text-sm"
+            className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
           />
           {message && (
-            <div className="rounded-xl bg-[#EAF5FF] p-3 text-xs font-semibold text-[#363C7A]">{message}</div>
+            <div className="rounded-xl bg-[#ECF8EE] p-3 text-xs font-semibold text-[#1E7330]">{message}</div>
           )}
-          <button type="submit" className="w-full rounded-2xl bg-[#363C7A] py-3 text-sm font-extrabold text-white">
+          <button type="submit" className="w-full rounded-2xl bg-[#2E9E44] py-3 text-sm font-extrabold text-white">
             Request Reset Link
           </button>
         </form>
-        <Link href="/login" className="block text-center text-xs font-bold text-[#363C7A]">
+        <Link href="/login" className="block text-center text-xs font-bold text-[#1E7330]">
           ← Back to Login
         </Link>
       </div>

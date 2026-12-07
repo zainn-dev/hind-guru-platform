@@ -143,19 +143,19 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 w-full pointer-events-none">
-        {/* Top Info Strip */}
-        <div className="bg-[#363C7A] text-white text-xs py-1.5 px-4 pointer-events-auto">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full">
+        {/* Top Academic Notice Strip */}
+        <div className="bg-[#1E7330] text-white text-xs py-1.5 px-4">
           <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3 font-medium">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[11px] font-extrabold text-[#363C7A]">
-                ADMISSION OPEN
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[11px] font-extrabold text-[#14532D]">
+                ADMISSIONS 2026–27
               </span>
-              <span className="hidden sm:inline text-white/90">
+              <span className="hidden sm:inline text-white/95">
                 {HIND_GURU_SITE_DATA.brand.scholarshipBanner}
               </span>
             </div>
-            <div className="flex items-center gap-4 text-white/90">
+            <div className="flex items-center gap-4 text-white/95">
               <a href="tel:+919206961786" className="inline-flex items-center gap-1 hover:text-[#FFD447] transition">
                 <Phone className="h-3.5 w-3.5" /> +91-9206961786
               </a>
@@ -166,17 +166,17 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Floating Rounded Liquid Glass Navbar */}
-        <div className={`px-3 sm:px-6 transition-all duration-300 ${scrolled ? "pt-1.5" : "pt-2.5"}`}>
-          <nav className="glass-nav-pill pointer-events-auto mx-auto max-w-[1440px] rounded-[28px] px-4 sm:px-6">
-            <div className="h-[68px] flex items-center justify-between gap-3">
+        {/* Crisp Full-Width Academic White Navbar */}
+        <div className={`w-full bg-white border-b border-slate-200 transition-shadow duration-200 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
+          <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="h-[64px] flex items-center justify-between gap-3">
               <Link href="/" className="shrink-0">
                 <BrandLogo className="h-10 w-auto" />
               </Link>
 
               {/* Exact Menu from thehindguru.com */}
               <div className="hidden xl:flex items-center gap-0.5 text-[13.5px] font-semibold text-[#162230]">
-                <Link href="/" className="px-3 py-2 rounded-full hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition">
+                <Link href="/" className="px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition">
                   Home
                 </Link>
 
@@ -184,7 +184,7 @@ export function Navbar() {
                 <div className="relative group">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
                   >
                     About Us <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
                   </Link>
@@ -207,7 +207,7 @@ export function Navbar() {
                 <div className="relative group">
                   <Link
                     href="/courses"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
                   >
                     Courses <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
                   </Link>
@@ -227,7 +227,7 @@ export function Navbar() {
                             href={item.href}
                             className="shimmer-card flex items-start gap-2.5 rounded-2xl p-2.5 bg-white/65 hover:bg-white transition"
                           >
-                            <div className="h-9 w-9 rounded-full bg-[#363C7A]/10 text-[#363C7A] flex items-center justify-center shrink-0">
+                            <div className="h-9 w-9 rounded-full bg-[#2E9E44]/10 text-[#1E7330] flex items-center justify-center shrink-0">
                               <item.icon className="h-4 w-4" />
                             </div>
                             <div>
@@ -241,7 +241,7 @@ export function Navbar() {
                   </div>
                 </div>
 
-                <Link href="/faculty" className="px-3 py-2 rounded-full hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition">
+                <Link href="/faculty" className="px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition">
                   Faculty
                 </Link>
 
@@ -249,20 +249,20 @@ export function Navbar() {
                 <div className="relative group">
                   <Link
                     href="/gallery"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
                   >
                     Gallery <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
                   </Link>
                   <div className="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2.5 w-60">
                     <div className="glass-card rounded-2xl p-2.5 space-y-1.5">
                       <Link href="/gallery" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <ImageIcon className="h-4 w-4 text-[#363C7A]" /> Photo Gallery
+                        <ImageIcon className="h-4 w-4 text-[#1E7330]" /> Photo Gallery
                       </Link>
                       <Link href="/video-gallery" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Play className="h-4 w-4 text-[#363C7A]" /> Video Gallery (Reels)
+                        <Play className="h-4 w-4 text-[#1E7330]" /> Video Gallery (Reels)
                       </Link>
                       <Link href="/guru-shorts" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Video className="h-4 w-4 text-[#363C7A]" /> Guru Shorts
+                        <Video className="h-4 w-4 text-[#1E7330]" /> Guru Shorts
                       </Link>
                     </div>
                   </div>
@@ -272,35 +272,35 @@ export function Navbar() {
                 <div className="relative group">
                   <Link
                     href="/test-series"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
                   >
                     Old Paper & Tests <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
                   </Link>
                   <div className="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute right-0 top-full pt-2.5 w-64">
                     <div className="glass-card rounded-2xl p-2.5 space-y-1.5">
                       <Link href="/test-series/iit-jee-mains-sprint-demo-01" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <FileText className="h-4 w-4 text-[#363C7A]" /> IIT Test Series
+                        <FileText className="h-4 w-4 text-[#1E7330]" /> IIT Test Series
                       </Link>
                       <Link href="/test-series/neet-grand-mock-demo-01" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <FileText className="h-4 w-4 text-[#363C7A]" /> NEET Test Series
+                        <FileText className="h-4 w-4 text-[#1E7330]" /> NEET Test Series
                       </Link>
                       <Link href="/study-materials" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <BookOpen className="h-4 w-4 text-[#363C7A]" /> Study Materials & Old Papers
+                        <BookOpen className="h-4 w-4 text-[#1E7330]" /> Study Materials & Old Papers
                       </Link>
                       <Link href="/live-classes" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Video className="h-4 w-4 text-[#363C7A]" /> Live Classes
+                        <Video className="h-4 w-4 text-[#1E7330]" /> Live Classes
                       </Link>
                       <Link href="/guru-connect" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <MessageSquare className="h-4 w-4 text-[#363C7A]" /> Guru Connect
+                        <MessageSquare className="h-4 w-4 text-[#1E7330]" /> Guru Connect
                       </Link>
                       <Link href="/guru-quick-meet" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Calendar className="h-4 w-4 text-[#363C7A]" /> Quick Meet
+                        <Calendar className="h-4 w-4 text-[#1E7330]" /> Quick Meet
                       </Link>
                     </div>
                   </div>
                 </div>
 
-                <Link href="/contact" className="px-3 py-2 rounded-full hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition">
+                <Link href="/contact" className="px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition">
                   Contact
                 </Link>
               </div>
@@ -312,11 +312,11 @@ export function Navbar() {
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   aria-label="Open Spotlight Search"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#363C7A]/15 bg-white/80 px-3 sm:px-3.5 py-2 text-xs font-semibold text-[#363C7A] hover:bg-white hover:border-[#363C7A]/35 shadow-sm transition"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#2E9E44]/15 bg-white/80 px-3 sm:px-3.5 py-2 text-xs font-semibold text-[#1E7330] hover:bg-white hover:border-[#2E9E44]/35 shadow-sm transition"
                 >
                   <Search className="h-3.5 w-3.5" />
                   <span className="hidden md:inline text-slate-500">Search...</span>
-                  <kbd className="hidden lg:inline-block rounded-md bg-[#363C7A]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#363C7A]">
+                  <kbd className="hidden lg:inline-block rounded-md bg-[#2E9E44]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#1E7330]">
                     ⌘K
                   </kbd>
                 </button>
@@ -325,7 +325,7 @@ export function Navbar() {
                   <div className="hidden sm:flex items-center gap-2">
                     <Link
                       href={dashboardHref}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#363C7A] text-white text-xs font-bold shadow-md hover:bg-[#242856] transition"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E9E44] text-white text-xs font-bold shadow-md hover:bg-[#1E7330] transition"
                     >
                       <UserCircle2 className="h-4 w-4 text-[#FFD447]" />
                       Dashboard
@@ -342,13 +342,13 @@ export function Navbar() {
                   <div className="hidden sm:flex items-center gap-2">
                     <Link
                       href="/login"
-                      className="px-4 py-2 rounded-full border border-[#363C7A]/20 bg-white/75 text-xs font-bold text-[#363C7A] hover:bg-white transition"
+                      className="px-4 py-2 rounded-full border border-[#2E9E44]/20 bg-white/75 text-xs font-bold text-[#1E7330] hover:bg-white transition"
                     >
                       Login
                     </Link>
                     <Link
                       href="/register"
-                      className="px-4 py-2 rounded-full bg-[#363C7A] text-white text-xs font-bold shadow-[0_10px_24px_rgba(54,60,122,0.34)] hover:bg-[#242856] transition"
+                      className="px-4 py-2 rounded-full bg-[#2E9E44] text-white text-xs font-bold shadow-[0_10px_24px_rgba(46,158,68,0.34)] hover:bg-[#1E7330] transition"
                     >
                       Apply Now
                     </Link>
@@ -361,22 +361,22 @@ export function Navbar() {
                   onClick={() => setMobileOpen((v) => !v)}
                   aria-label="Toggle mobile menu"
                   aria-expanded={mobileOpen}
-                  className="xl:hidden relative h-10 w-10 rounded-full border border-[#363C7A]/20 bg-white/85 text-[#363C7A] flex flex-col items-center justify-center gap-[5px] shadow-sm hover:bg-white transition"
+                  className="xl:hidden relative h-10 w-10 rounded-full border border-[#2E9E44]/20 bg-white/85 text-[#1E7330] flex flex-col items-center justify-center gap-[5px] shadow-sm hover:bg-white transition"
                 >
                   <motion.span
                     animate={mobileOpen ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="block h-[2px] w-[18px] rounded-full bg-[#363C7A] origin-center"
+                    className="block h-[2px] w-[18px] rounded-full bg-[#2E9E44] origin-center"
                   />
                   <motion.span
                     animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="block h-[2px] w-[18px] rounded-full bg-[#363C7A]"
+                    className="block h-[2px] w-[18px] rounded-full bg-[#2E9E44]"
                   />
                   <motion.span
                     animate={mobileOpen ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="block h-[2px] w-[18px] rounded-full bg-[#363C7A] origin-center"
+                    className="block h-[2px] w-[18px] rounded-full bg-[#2E9E44] origin-center"
                   />
                 </motion.button>
               </div>
@@ -390,7 +390,7 @@ export function Navbar() {
                   animate={{ height: "auto", opacity: 1, y: 0 }}
                   exit={{ height: 0, opacity: 0, y: -6 }}
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  className="xl:hidden overflow-hidden border-t border-[#363C7A]/10"
+                  className="xl:hidden overflow-hidden border-t border-[#2E9E44]/10"
                 >
                   <div className="max-h-[75vh] overflow-y-auto py-3 px-1 space-y-2 text-xs sm:text-sm font-semibold">
                     {/* Direct Top Links (3-pill row on mobile) */}
@@ -407,7 +407,7 @@ export function Navbar() {
                             setMobileOpen(false);
                             setOpenMobileGroup(null);
                           }}
-                          className="text-center rounded-xl bg-white/75 border border-[#363C7A]/12 px-2.5 py-2 text-[#162230] hover:bg-[#363C7A]/10 hover:text-[#363C7A] transition"
+                          className="text-center rounded-xl bg-white/75 border border-[#2E9E44]/12 px-2.5 py-2 text-[#162230] hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
                         >
                           {label}
                         </Link>
@@ -464,7 +464,7 @@ export function Navbar() {
                         return (
                           <div
                             key={group.key}
-                            className="rounded-2xl bg-white/70 border border-[#363C7A]/12 overflow-hidden"
+                            className="rounded-2xl bg-white/70 border border-[#2E9E44]/12 overflow-hidden"
                           >
                             <button
                               type="button"
@@ -474,8 +474,8 @@ export function Navbar() {
                               aria-expanded={isExpanded}
                               className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left font-bold transition ${
                                 isExpanded
-                                  ? "bg-[#363C7A] text-white"
-                                  : "text-[#162230] hover:bg-[#363C7A]/8"
+                                  ? "bg-[#2E9E44] text-white"
+                                  : "text-[#162230] hover:bg-[#2E9E44]/8"
                               }`}
                             >
                               <span>{group.title}</span>
@@ -506,10 +506,10 @@ export function Navbar() {
                                           setMobileOpen(false);
                                           setOpenMobileGroup(null);
                                         }}
-                                        className="flex items-center justify-between rounded-xl bg-[#EAF5FF]/60 hover:bg-[#363C7A]/10 px-2.5 py-2 text-[11px] font-bold text-[#162230] hover:text-[#363C7A] transition"
+                                        className="flex items-center justify-between rounded-xl bg-[#ECF8EE]/60 hover:bg-[#2E9E44]/10 px-2.5 py-2 text-[11px] font-bold text-[#162230] hover:text-[#1E7330] transition"
                                       >
                                         <span className="truncate">{label}</span>
-                                        <ArrowRight className="h-3 w-3 text-[#363C7A]/60 shrink-0 ml-1" />
+                                        <ArrowRight className="h-3 w-3 text-[#1E7330]/60 shrink-0 ml-1" />
                                       </Link>
                                     ))}
                                   </div>
@@ -528,7 +528,7 @@ export function Navbar() {
                           setMobileOpen(false);
                           setOpenMobileGroup(null);
                         }}
-                        className="flex-1 text-center rounded-full border border-[#363C7A]/25 bg-white/85 py-2.5 text-[#363C7A] font-bold hover:bg-white transition"
+                        className="flex-1 text-center rounded-full border border-[#2E9E44]/25 bg-white/85 py-2.5 text-[#1E7330] font-bold hover:bg-white transition"
                       >
                         {session ? "Dashboard" : "Login"}
                       </Link>
@@ -538,7 +538,7 @@ export function Navbar() {
                           setMobileOpen(false);
                           setOpenMobileGroup(null);
                         }}
-                        className="flex-1 text-center rounded-full bg-[#363C7A] py-2.5 text-white font-bold shadow-md hover:bg-[#242856] transition"
+                        className="flex-1 text-center rounded-full bg-[#2E9E44] py-2.5 text-white font-bold shadow-md hover:bg-[#1E7330] transition"
                       >
                         Apply Now
                       </Link>
@@ -551,7 +551,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Subtle Blur Backdrop When Mobile Menu Is Open */}
+      {/* Crisp Dim Overlay When Mobile Menu Is Open */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -561,12 +561,12 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.26 }}
             onClick={() => setMobileOpen(false)}
-            className="xl:hidden fixed inset-0 z-40 bg-[#162230]/35 backdrop-blur-[3px]"
+            className="xl:hidden fixed inset-0 z-40 bg-slate-900/45"
           />
         )}
       </AnimatePresence>
 
-      {/* SPOTLIGHT GLASSMORPHISM SEARCH MODAL (Cmd+K / Click) */}
+      {/* ACADEMIC SPOTLIGHT SEARCH MODAL (Cmd+K / Click) */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
@@ -574,7 +574,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSearchOpen(false)}
-            className="fixed inset-0 z-[70] bg-[#162230]/50 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4"
+            className="fixed inset-0 z-[70] bg-slate-900/55 flex items-start justify-center pt-16 sm:pt-24 px-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: -16 }}
@@ -582,11 +582,11 @@ export function Navbar() {
               exit={{ opacity: 0, scale: 0.95, y: -12 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-[28px] glass-card bg-white/95 border border-white/80 shadow-[0_32px_90px_-14px_rgba(22,34,48,0.45)] overflow-hidden"
+              className="w-full max-w-2xl rounded-[28px] glass-card bg-white/95 border border-white/80 shadow-[0_32px_90px_-14px_rgba(15,23,42,0.45)] overflow-hidden"
             >
               {/* Search Input Header */}
-              <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 px-5 py-4 border-b border-[#363C7A]/10 bg-white/80">
-                <div className="h-9 w-9 rounded-full bg-[#363C7A] text-[#FFD447] flex items-center justify-center shrink-0">
+              <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 px-5 py-4 border-b border-[#2E9E44]/10 bg-white/80">
+                <div className="h-9 w-9 rounded-full bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0">
                   <Search className="h-4 w-4" />
                 </div>
                 <input
@@ -601,7 +601,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="text-xs font-bold text-slate-400 hover:text-[#363C7A] px-2"
+                    className="text-xs font-bold text-slate-400 hover:text-[#1E7330] px-2"
                   >
                     Clear
                   </button>
@@ -610,14 +610,14 @@ export function Navbar() {
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Close search"
-                  className="rounded-full p-1.5 text-slate-500 hover:bg-[#363C7A]/10 hover:text-[#363C7A]"
+                  className="rounded-full p-1.5 text-slate-500 hover:bg-[#2E9E44]/10 hover:text-[#1E7330]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </form>
 
               {/* Quick Filter Chips */}
-              <div className="px-5 py-2.5 flex items-center gap-2 overflow-x-auto border-b border-slate-100 bg-[#F7F9FC]/80">
+              <div className="px-5 py-2.5 flex items-center gap-2 overflow-x-auto border-b border-slate-100 bg-[#F8FAF8]/80">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 shrink-0">
                   Trending:
                 </span>
@@ -626,7 +626,7 @@ export function Navbar() {
                     key={c.label}
                     type="button"
                     onClick={() => setSearchQuery(c.query)}
-                    className="shrink-0 rounded-full bg-white border border-[#363C7A]/15 px-3 py-1 text-[11px] font-bold text-[#363C7A] hover:bg-[#363C7A] hover:text-white transition"
+                    className="shrink-0 rounded-full bg-white border border-[#2E9E44]/15 px-3 py-1 text-[11px] font-bold text-[#1E7330] hover:bg-[#2E9E44] hover:text-white transition"
                   >
                     {c.label}
                   </button>
@@ -638,7 +638,7 @@ export function Navbar() {
                 {/* Matching Courses */}
                 {liveMatches.courses.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#363C7A] px-1">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E7330] px-1">
                       Courses & Programs
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -647,9 +647,9 @@ export function Navbar() {
                           key={c.id}
                           type="button"
                           onClick={() => navigateAndClose(`/courses/${c.slug}`)}
-                          className="shimmer-card flex items-center gap-3 rounded-2xl p-3 bg-white/80 hover:bg-white border border-[#363C7A]/10 hover:border-[#363C7A]/30 text-left transition"
+                          className="shimmer-card flex items-center gap-3 rounded-2xl p-3 bg-white/80 hover:bg-white border border-[#2E9E44]/10 hover:border-[#2E9E44]/30 text-left transition"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-[#363C7A] text-[#FFD447] flex items-center justify-center shrink-0">
+                          <div className="h-10 w-10 rounded-xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0">
                             <GraduationCap className="h-5 w-5" />
                           </div>
                           <div className="min-w-0">
@@ -665,7 +665,7 @@ export function Navbar() {
                 {/* Matching Faculty */}
                 {liveMatches.faculty.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#363C7A] px-1">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E7330] px-1">
                       Our Gurus (Faculty)
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -674,12 +674,12 @@ export function Navbar() {
                           key={f.id}
                           type="button"
                           onClick={() => navigateAndClose(`/faculty/${f.id}`)}
-                          className="shimmer-card flex items-center gap-3 rounded-2xl p-2.5 bg-white/80 hover:bg-white border border-[#363C7A]/10 hover:border-[#363C7A]/30 text-left transition"
+                          className="shimmer-card flex items-center gap-3 rounded-2xl p-2.5 bg-white/80 hover:bg-white border border-[#2E9E44]/10 hover:border-[#2E9E44]/30 text-left transition"
                         >
                           <img src={f.imageUrl} alt={f.name} className="h-9 w-9 rounded-full object-cover shrink-0" />
                           <div className="min-w-0">
                             <div className="text-xs font-extrabold text-[#162230] truncate">{f.name}</div>
-                            <div className="text-[11px] text-[#363C7A] font-semibold truncate">
+                            <div className="text-[11px] text-[#1E7330] font-semibold truncate">
                               {f.subject} • {f.experienceYears}+ yrs
                             </div>
                           </div>
@@ -692,7 +692,7 @@ export function Navbar() {
                 {/* Quick Pages & Test Series */}
                 {(liveMatches.tests.length > 0 || liveMatches.pages.length > 0) && (
                   <div className="space-y-2">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#363C7A] px-1">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E7330] px-1">
                       Tests & Quick Navigation
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -701,7 +701,7 @@ export function Navbar() {
                           key={t.id}
                           type="button"
                           onClick={() => navigateAndClose(`/test-series/${t.slug}`)}
-                          className="flex items-center justify-between rounded-2xl px-3.5 py-2.5 bg-[#363C7A]/5 hover:bg-[#363C7A] hover:text-white text-left text-xs font-bold text-[#162230] transition"
+                          className="flex items-center justify-between rounded-2xl px-3.5 py-2.5 bg-[#2E9E44]/5 hover:bg-[#2E9E44] hover:text-white text-left text-xs font-bold text-[#162230] transition"
                         >
                           <span className="truncate">{t.title}</span>
                           <ArrowRight className="h-3.5 w-3.5 shrink-0 ml-2" />
@@ -712,9 +712,9 @@ export function Navbar() {
                           key={p.href}
                           type="button"
                           onClick={() => navigateAndClose(p.href)}
-                          className="flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 bg-white/80 hover:bg-white border border-[#363C7A]/10 text-left text-xs font-bold text-[#162230] transition"
+                          className="flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 bg-white/80 hover:bg-white border border-[#2E9E44]/10 text-left text-xs font-bold text-[#162230] transition"
                         >
-                          <p.icon className="h-4 w-4 text-[#363C7A] shrink-0" />
+                          <p.icon className="h-4 w-4 text-[#1E7330] shrink-0" />
                           <span className="truncate">{p.title}</span>
                         </button>
                       ))}
@@ -727,12 +727,12 @@ export function Navbar() {
                   liveMatches.tests.length === 0 &&
                   liveMatches.pages.length === 0 && (
                     <div className="py-8 text-center space-y-2">
-                      <Search className="h-7 w-7 text-[#363C7A] mx-auto" />
+                      <Search className="h-7 w-7 text-[#1E7330] mx-auto" />
                       <div className="text-sm font-extrabold text-[#162230]">No direct match for “{searchQuery}”</div>
                       <button
                         type="button"
                         onClick={() => navigateAndClose(`/courses?search=${encodeURIComponent(searchQuery)}`)}
-                        className="rounded-full bg-[#363C7A] px-5 py-2 text-xs font-bold text-white"
+                        className="rounded-full bg-[#2E9E44] px-5 py-2 text-xs font-bold text-white"
                       >
                         Search Full Catalog →
                       </button>
@@ -741,9 +741,9 @@ export function Navbar() {
               </div>
 
               {/* Footer Hint */}
-              <div className="px-5 py-2.5 bg-[#F7F9FC] border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <div className="px-5 py-2.5 bg-[#F8FAF8] border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                 <span className="inline-flex items-center gap-1">
-                  <Users className="h-3.5 w-3.5 text-[#363C7A]" /> The Hind Guru Spotlight Search
+                  <Users className="h-3.5 w-3.5 text-[#1E7330]" /> The Hind Guru Spotlight Search
                 </span>
                 <span>Press ESC to close • Enter for full results</span>
               </div>

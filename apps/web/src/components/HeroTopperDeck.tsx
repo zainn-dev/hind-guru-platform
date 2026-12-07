@@ -34,36 +34,36 @@ export interface HeroTopperCard {
 const HERO_TOPPERS: HeroTopperCard[] = [
   {
     id: "topper-fahad",
-    badge: "NEET-UG",
+    badge: "NEET 706/720",
     name: "Fahad",
-    program: "NEET-UG Medical Achiever",
-    highlight: "Okhla Batch • Top Medical Ranker",
+    program: "VMMC Govt. Medical College",
+    highlight: "12th Studying • New Delhi",
     shortLine: "Focused teachers & daily practice",
     quote: HIND_GURU_SITE_DATA.testimonials[0].quote,
     imageUrl: "https://thehindguru.com/images/achievement-cover.jpg",
-    batch: "One Year Medical Program",
+    batch: "NEET Medical Program",
   },
   {
-    id: "topper-abdurehman",
-    badge: "ACHIEVER",
-    name: "Abdurehman",
-    program: "Preferred College Selection",
-    highlight: "Target Batch • Delhi Campus",
-    shortLine: "Focused mentorship & resources",
-    quote: HIND_GURU_SITE_DATA.testimonials[1].quote,
+    id: "topper-tahir",
+    badge: "JEE ADV. AIR 334",
+    name: "Mohd. Tahir",
+    program: "IIT-BHU (CSE) Selection",
+    highlight: "JEE Advanced 2025 Qualifier",
+    shortLine: "Problem-solving drills & weekly tests",
+    quote: HIND_GURU_SITE_DATA.testimonials[4].quote,
     imageUrl: "https://thehindguru.com/images/about/about.jpg",
-    batch: "Two Year Classroom Batch",
+    batch: "IIT-JEE Batch",
   },
   {
-    id: "topper-iffat",
-    badge: "IIT-JEE",
-    name: "Iffat",
-    program: "IIT-JEE & Boards Scholar",
-    highlight: "Science & Analytical Merit",
-    shortLine: "Supportive & motivating peers",
-    quote: HIND_GURU_SITE_DATA.testimonials[2].quote,
+    id: "topper-atiqua",
+    badge: "98.3% • 3RD JAMIA",
+    name: "Atiqua",
+    program: "100 in Maths & Science",
+    highlight: "Class 10th 2026 Topper",
+    shortLine: "Supportive & disciplined mentors",
+    quote: HIND_GURU_SITE_DATA.testimonials[5].quote,
     imageUrl: "https://thehindguru.com/images/5.jpg",
-    batch: "Integrated JEE Classroom",
+    batch: "Foundation + Jamia Batch",
   },
 ];
 
@@ -135,57 +135,57 @@ export function HeroTopperDeck() {
         onPointerLeave={handlePointerLeave}
         className="relative h-[395px] sm:h-[445px] flex items-center justify-center perspective-[1200px]"
       >
-        {/* Reference-matched luminous sky/cyan ambient halo + 2 concentric orbit circles + blue dot */}
+        {/* Crisp academic emerald orbit rings + glowing green dot */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
-          <div className="h-[380px] w-[380px] sm:h-[470px] sm:w-[470px] rounded-full bg-[radial-gradient(circle_at_64%_38%,rgba(56,189,248,0.26),rgba(54,60,122,0.06)_46%,transparent_72%)]" />
-          <div className="absolute h-[335px] w-[335px] sm:h-[420px] sm:w-[420px] rounded-full border border-slate-300/65" />
-          <div className="absolute h-[245px] w-[245px] sm:h-[310px] sm:w-[310px] rounded-full border border-slate-300/40" />
+          <div className="h-[380px] w-[380px] sm:h-[470px] sm:w-[470px] rounded-full bg-[radial-gradient(circle_at_64%_38%,rgba(46,158,68,0.14),rgba(71,183,73,0.06)_48%,transparent_72%)]" />
+          <div className="absolute h-[335px] w-[335px] sm:h-[420px] sm:w-[420px] rounded-full border border-slate-200" />
+          <div className="absolute h-[245px] w-[245px] sm:h-[310px] sm:w-[310px] rounded-full border border-slate-200/75" />
           <motion.span
             animate={{ scale: [1, 1.25, 1], opacity: [0.9, 1, 0.9] }}
             transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute bottom-6 sm:bottom-5 right-16 sm:right-24 h-3 w-3 rounded-full bg-[#0EA5E9] shadow-[0_0_12px_rgba(14,165,233,0.75)]"
+            className="absolute bottom-6 sm:bottom-5 right-16 sm:right-24 h-3 w-3 rounded-full bg-[#2E9E44] shadow-[0_0_10px_rgba(46,158,68,0.6)]"
           />
         </div>
 
-        {/* Left Floating Glass Pill */}
+        {/* Left Floating Card Pill */}
         <motion.div
           style={{ x: pillDriftX, y: pillDriftY }}
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
-          className="inline-flex items-center gap-2 absolute top-[26%] left-1 sm:left-0 z-40 rounded-xl bg-white/95 backdrop-blur-md border border-slate-100 px-3.5 py-2 shadow-[0_10px_28px_rgba(15,23,42,0.10)]"
+          className="inline-flex items-center gap-2 absolute top-[26%] left-1 sm:left-0 z-40 rounded-xl bg-white border border-slate-200 px-3.5 py-2 shadow-md"
         >
-          <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
-          <span className="text-[11px] sm:text-xs font-extrabold text-[#162230] whitespace-nowrap">
-            Verified toppers
+          <CheckCircle2 className="h-4 w-4 text-[#2E9E44]" />
+          <span className="text-[11px] sm:text-xs font-extrabold text-[#0F172A] whitespace-nowrap">
+            Verified 2026 results
           </span>
         </motion.div>
 
-        {/* Right Floating Glass Pill */}
+        {/* Right Floating Card Pill */}
         <motion.div
           style={{ x: pillDriftX }}
           animate={{ y: [0, 5, 0] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.35 }}
-          className="inline-flex items-center gap-2 absolute top-[53%] right-1 sm:right-0 z-40 rounded-xl bg-white/95 backdrop-blur-md border border-slate-100 px-3.5 py-2 shadow-[0_10px_28px_rgba(15,23,42,0.10)]"
+          className="inline-flex items-center gap-2 absolute top-[53%] right-1 sm:right-0 z-40 rounded-xl bg-white border border-slate-200 px-3.5 py-2 shadow-md"
         >
-          <Trophy className="h-4 w-4 text-[#363C7A]" />
-          <span className="text-[11px] sm:text-xs font-extrabold text-[#162230] whitespace-nowrap">
-            90% scholarship
+          <Trophy className="h-4 w-4 text-[#2E9E44]" />
+          <span className="text-[11px] sm:text-xs font-extrabold text-[#0F172A] whitespace-nowrap">
+            100% HGST scholarship
           </span>
         </motion.div>
 
-        {/* Bottom-Left Floating Glass Pill */}
+        {/* Bottom-Left Floating Card Pill */}
         <motion.div
           style={{ x: pillDriftX, y: pillDriftY }}
           animate={{ y: [0, -4, 0] }}
           transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
-          className="inline-flex items-center gap-2 absolute bottom-2 left-5 sm:left-14 z-40 rounded-xl bg-white/95 backdrop-blur-md border border-slate-100 px-3.5 py-2 shadow-[0_10px_28px_rgba(15,23,42,0.12)]"
+          className="inline-flex items-center gap-2 absolute bottom-2 left-5 sm:left-14 z-40 rounded-xl bg-white border border-slate-200 px-3.5 py-2 shadow-md"
         >
-          <GraduationCap className="h-4 w-4 text-[#363C7A]" />
-          <span className="text-[11px] sm:text-xs font-extrabold text-[#162230] whitespace-nowrap">
-            2500+ top scholars
+          <GraduationCap className="h-4 w-4 text-[#2E9E44]" />
+          <span className="text-[11px] sm:text-xs font-extrabold text-[#0F172A] whitespace-nowrap">
+            Separate Boys &amp; Girls Campus
           </span>
         </motion.div>
 
@@ -307,7 +307,7 @@ export function HeroTopperDeck() {
                   <motion.div
                     whileHover={{ scale: 1.1 }}
                     transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                    className="relative z-10 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-white/20 backdrop-blur-md border border-white/55 flex items-center justify-center text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] group-hover:bg-white/30 transition"
+                    className="relative z-10 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-white/20 border border-white/55 flex items-center justify-center text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] group-hover:bg-white/30 transition"
                   >
                     <Play className="h-5 w-5 sm:h-6 sm:w-6 text-white fill-none stroke-[2] ml-0.5" />
                   </motion.div>
@@ -369,13 +369,13 @@ export function HeroTopperDeck() {
                 >
                   <X className="h-4 w-4" />
                 </button>
-                <span className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1 rounded-full bg-[#FFD447] px-3 py-1 text-[10px] font-extrabold text-[#363C7A]">
+                <span className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1 rounded-full bg-[#FFD447] px-3 py-1 text-[10px] font-extrabold text-[#1E7330]">
                   <Award className="h-3 w-3" /> {selectedTopper.badge}
                 </span>
               </div>
               <div className="p-6 space-y-3">
                 <div>
-                  <div className="text-xs font-extrabold text-[#363C7A]">{selectedTopper.batch}</div>
+                  <div className="text-xs font-extrabold text-[#1E7330]">{selectedTopper.batch}</div>
                   <h3 className="text-xl font-extrabold text-[#162230]">
                     {selectedTopper.name} — {selectedTopper.program}
                   </h3>
@@ -389,13 +389,13 @@ export function HeroTopperDeck() {
                 <div className="flex items-center gap-2.5 pt-1">
                   <Link
                     href="/results"
-                    className="flex-1 text-center rounded-xl bg-[#363C7A] py-2.5 text-xs font-extrabold text-white hover:bg-[#242856]"
+                    className="flex-1 text-center rounded-xl bg-[#2E9E44] py-2.5 text-xs font-extrabold text-white hover:bg-[#1E7330]"
                   >
                     View All Results & Achievers
                   </Link>
                   <Link
                     href="/register"
-                    className="flex-1 text-center rounded-xl bg-[#FFD447] py-2.5 text-xs font-extrabold text-[#363C7A] hover:brightness-95"
+                    className="flex-1 text-center rounded-xl bg-[#FFD447] py-2.5 text-xs font-extrabold text-[#1E7330] hover:brightness-95"
                   >
                     Apply for Scholarship
                   </Link>

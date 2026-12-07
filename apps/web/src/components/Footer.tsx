@@ -18,7 +18,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full mt-10 bg-gradient-to-br from-[#363C7A] via-[#2c3168] to-[#202452] text-white border-t border-white/15">
+    <footer className="w-full mt-12 bg-gradient-to-br from-[#14532D] via-[#1B6B30] to-[#0E3B1F] text-white border-t border-green-800">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Column 1: Brand, Vision, Socials & Alerts */}
         <div className="col-span-2 lg:col-span-4 space-y-4">
@@ -42,7 +42,7 @@ export function Footer() {
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#FFD447] hover:text-[#363C7A] transition"
+                className="rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#FFD447] hover:text-[#1E7330] transition"
               >
                 {name}
               </a>
@@ -70,7 +70,7 @@ export function Footer() {
                 <button
                   type="submit"
                   aria-label="Subscribe for updates"
-                  className="rounded-full bg-[#FFD447] px-3.5 py-1.5 text-xs font-extrabold text-[#363C7A] hover:brightness-95 transition inline-flex items-center gap-1"
+                  className="rounded-full bg-[#FFD447] px-3.5 py-1.5 text-xs font-extrabold text-[#1E7330] hover:brightness-95 transition inline-flex items-center gap-1"
                 >
                   Join <ArrowRight className="h-3 w-3" />
                 </button>
@@ -123,7 +123,7 @@ export function Footer() {
             <div className="flex items-start gap-2.5">
               <MapPin className="h-4 w-4 text-[#FFD447] shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-white">Head Office — Okhla, New Delhi</div>
+                <div className="font-bold text-white">Head Office & Girls Campus — Okhla, Delhi</div>
                 <div className="text-white/80 leading-relaxed">
                   {HIND_GURU_SITE_DATA.contact.headOffice.address}
                 </div>
@@ -150,12 +150,12 @@ export function Footer() {
 
           <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5 space-y-1 text-[11px] text-white/85">
             <div className="font-bold text-[#FFD447] uppercase tracking-wider text-[10px]">
-              Branch Offices
+              Campuses & Branches (8 Centres)
             </div>
-            <div>• Radiance Building, D-307, Abul Fazal Enclave, Jamia Nagar, Okhla</div>
-            <div>• VR Academy, E-92, South Ex Part 1, New Delhi - 110049</div>
+            <div>• Boys Campus: D-307, Radiance Building, Near Al-Shifa Hospital, Okhla</div>
+            <div>• Jamia Hamdard Univ. Campus (Admin Bldg) • Campus 3: Joga Bai, Okhla</div>
             <div>
-              • The Hind Guru International School, Garhi Pukhta, Shamli (U.P.) •{" "}
+              • Shamli School (CBSE Aff. 2132036) • Didauli • Meerut • Saharanpur • Kanpur • Budaun •{" "}
               <a href="tel:+919411030726" className="font-bold text-white hover:text-[#FFD447]">
                 (+91) 9411 030 726
               </a>

@@ -33,7 +33,7 @@ export function AuthShowcasePanel({ mode }: { mode: "login" | "register" }) {
       initial={{ opacity: 0, x: -16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative rounded-[26px] p-5 sm:p-6 overflow-hidden bg-gradient-to-br from-[#363C7A] via-[#272D63] to-[#17254E] text-white shadow-[0_24px_54px_-14px_rgba(23,37,78,0.45)] h-full flex flex-col justify-between gap-3.5"
+      className="relative rounded-[26px] p-5 sm:p-6 overflow-hidden bg-gradient-to-br from-[#14532D] via-[#1B6B30] to-[#1E7330] text-white shadow-[0_24px_54px_-14px_rgba(20,83,45,0.4)] h-full flex flex-col justify-between gap-3.5"
     >
       {/* Subtle Ambient Glows */}
       <div
@@ -69,10 +69,10 @@ export function AuthShowcasePanel({ mode }: { mode: "login" | "register" }) {
         className="relative z-10 rounded-[20px] bg-white/95 text-[#162230] px-3.5 py-3 shadow-inner cursor-pointer overflow-hidden"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#363C7A]/10 px-2.5 py-0.5 text-[10px] font-extrabold text-[#363C7A]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2E9E44]/10 px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E7330]">
             <GraduationCap className="h-3 w-3" /> GURU COMPANION
           </span>
-          <span className="text-[10px] font-bold text-[#363C7A]/70">Tap for tip</span>
+          <span className="text-[10px] font-bold text-[#1E7330]/70">Tap for tip</span>
         </div>
 
         <div className="h-[188px] flex items-center justify-center overflow-hidden">
@@ -94,7 +94,7 @@ export function AuthShowcasePanel({ mode }: { mode: "login" | "register" }) {
               }}
               className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
                 idx === tipIdx
-                  ? "bg-[#363C7A] text-[#FFD447] shadow-sm"
+                  ? "bg-[#2E9E44] text-[#FFD447] shadow-sm"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >

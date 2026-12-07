@@ -45,7 +45,7 @@ const INITIAL_REELS: ReelItem[] = [
     tag: "OFFICIAL",
     caption: "Inside The Hind Guru Academy (Okhla, New Delhi) — Learn. Practice. Achieve. Up to 90% Scholarships!",
     thumbnail: "https://thehindguru.com/images/about/about.jpg",
-    accentGradient: "from-[#363C7A] via-[#242856] to-[#064A91]",
+    accentGradient: "from-[#2E9E44] via-[#1E7330] to-[#166534]",
     formula: "100+ Years Collective Faculty Experience",
     likes: 842,
     comments: ["Best NEET & JEE environment in Jamia Nagar!", "Alhamdulillah, amazing teachers."],
@@ -60,7 +60,7 @@ const INITIAL_REELS: ReelItem[] = [
     tag: "NEET / JEE",
     caption: "Count α-hydrogens next to sp² carbon in 3 seconds! 3° > 2° > 1° > CH₃⁺ #OrganicChemistry",
     thumbnail: "https://thehindguru.com/images/teachers/3.jpg",
-    accentGradient: "from-[#363C7A] via-[#4F57A6] to-[#0879CE]",
+    accentGradient: "from-[#2E9E44] via-[#4F57A6] to-[#47B749]",
     formula: "Stability ∝ Number of α-Hydrogens (3° has 9 α-H)",
     likes: 615,
     comments: ["Crystal clear explanation sir!", "Saved for NEET revision!"],
@@ -75,7 +75,7 @@ const INITIAL_REELS: ReelItem[] = [
     tag: "IIT-JEE",
     caption: "Crack string-pulley acceleration problems in 10 seconds using Σ(T · a) = 0!",
     thumbnail: "https://thehindguru.com/images/teachers/2.jpg",
-    accentGradient: "from-[#242856] via-[#363C7A] to-[#159BEF]",
+    accentGradient: "from-[#1E7330] via-[#2E9E44] to-[#47B749]",
     formula: "Σ T · a = 0  ⇒  Instant Constraint Equation",
     likes: 734,
     comments: ["Virtual work method saved me 2 mins in mock test!"],
@@ -90,7 +90,7 @@ const INITIAL_REELS: ReelItem[] = [
     tag: "NEET-UG",
     caption: "Atrial Systole (0.1s) + Ventricular Systole (0.3s) + Joint Diastole (0.4s) = 0.8s!",
     thumbnail: "https://thehindguru.com/images/teachers/1.jpg",
-    accentGradient: "from-[#363C7A] via-[#159B72]/80 to-[#242856]",
+    accentGradient: "from-[#2E9E44] via-[#2E9E44]/80 to-[#1E7330]",
     formula: "CO = Stroke Volume (70 mL) × HR (72) ≈ 5 L/min",
     likes: 928,
     comments: ["Direct NCERT table question!", "Thank you Danish sir!"],
@@ -105,7 +105,7 @@ const INITIAL_REELS: ReelItem[] = [
     tag: "JEE MAINS",
     caption: "∫[a→b] f(x)dx = ∫[a→b] f(a+b-x)dx — Most repeated JEE Mains shortcut!",
     thumbnail: "https://thehindguru.com/images/teachers/5.jpg",
-    accentGradient: "from-[#363C7A] via-[#242856] to-[#363C7A]",
+    accentGradient: "from-[#2E9E44] via-[#1E7330] to-[#2E9E44]",
     formula: "2I = ∫(f(x) + f(a+b-x))dx",
     likes: 519,
     comments: ["Classic JEE Advanced & Mains saver!"],
@@ -174,7 +174,7 @@ export default function InstaVideoReelsGalleryPage() {
         {/* Left Info & Reel Playlist (Desktop) */}
         <div className="lg:col-span-5 space-y-5">
           <div className="glass-card rounded-3xl p-6 space-y-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#363C7A] px-3 py-1 text-[11px] font-extrabold text-[#FFD447]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2E9E44] px-3 py-1 text-[11px] font-extrabold text-[#FFD447]">
               <Play className="h-3.5 w-3.5 fill-[#FFD447]" /> INSTA REELS VIDEO GALLERY
             </span>
             <h1 className="text-3xl font-extrabold text-[#101828]">Hind Guru Video Reels</h1>
@@ -185,7 +185,7 @@ export default function InstaVideoReelsGalleryPage() {
               href={HIND_GURU_SITE_DATA.contact.socials.youtube}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#363C7A] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#242856]"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#2E9E44] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#1E7330]"
             >
               Official YouTube Channel <ExternalLink className="h-3.5 w-3.5 text-[#FFD447]" />
             </a>
@@ -193,7 +193,7 @@ export default function InstaVideoReelsGalleryPage() {
 
           {/* Quick Jump Playlist */}
           <div className="hidden lg:block glass-card rounded-3xl p-5 space-y-2.5">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#363C7A] mb-2">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-[#1E7330] mb-2">
               Up Next in Reels Feed
             </div>
             {reels.map((r, idx) => (
@@ -202,7 +202,7 @@ export default function InstaVideoReelsGalleryPage() {
                 type="button"
                 onClick={() => scrollToReel(idx)}
                 className={`w-full flex items-center gap-3 rounded-2xl p-2.5 text-left transition ${
-                  idx === activeIdx ? "bg-[#363C7A] text-white shadow-md" : "bg-white/75 hover:bg-white"
+                  idx === activeIdx ? "bg-[#2E9E44] text-white shadow-md" : "bg-white/75 hover:bg-white"
                 }`}
               >
                 <img src={r.thumbnail} alt={r.title} className="h-11 w-11 rounded-xl object-cover shrink-0" />
@@ -219,7 +219,7 @@ export default function InstaVideoReelsGalleryPage() {
 
         {/* Center-Right: Authentic Vertical 9:16 Insta Reels Feed */}
         <div className="lg:col-span-7 flex items-center justify-center gap-4">
-          <div className="relative w-full max-w-[400px] h-[76vh] min-h-[540px] max-h-[760px] rounded-[34px] border-[5px] border-[#363C7A] bg-[#242856] shadow-[0_24px_60px_-12px_rgba(54,60,122,0.55)] overflow-hidden">
+          <div className="relative w-full max-w-[400px] h-[76vh] min-h-[540px] max-h-[760px] rounded-[34px] border-[5px] border-[#2E9E44] bg-[#1E7330] shadow-[0_24px_60px_-12px_rgba(46,158,68,0.55)] overflow-hidden">
             <div
               ref={feedRef}
               onScroll={handleScroll}
@@ -240,7 +240,7 @@ export default function InstaVideoReelsGalleryPage() {
                       alt={reel.title}
                       className="absolute inset-0 h-full w-full object-cover opacity-55"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#16193B] via-[#363C7A]/25 to-black/45" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#16193B] via-[#2E9E44]/25 to-black/45" />
 
                     {/* Top Animated Reel Progress Bars */}
                     <div className="absolute top-3 left-4 right-4 z-20 flex gap-1.5">
@@ -262,14 +262,14 @@ export default function InstaVideoReelsGalleryPage() {
 
                     {/* Top Header */}
                     <div className="absolute top-7 left-4 right-4 z-20 flex items-center justify-between">
-                      <span className="rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-[11px] font-extrabold text-[#FFD447]">
+                      <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-extrabold text-[#FFD447]">
                         Reels • {reel.tag}
                       </span>
                       <button
                         type="button"
                         onClick={() => setMuted((m) => !m)}
                         aria-label="Toggle sound"
-                        className="h-9 w-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center"
+                        className="h-9 w-9 rounded-full bg-black/40 flex items-center justify-center"
                       >
                         {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                       </button>
@@ -284,7 +284,7 @@ export default function InstaVideoReelsGalleryPage() {
                       <motion.div
                         animate={playing ? { y: [0, -6, 0], scale: [1, 1.02, 1] } : { scale: 0.96 }}
                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                        className="rounded-3xl bg-white/15 backdrop-blur-xl border border-white/30 px-5 py-4 shadow-2xl mb-4"
+                        className="rounded-3xl bg-white/15 border border-white/30 px-5 py-4 shadow-2xl mb-4"
                       >
                         <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#FFD447]">
                           {reel.subject} KEY CONCEPT
@@ -292,7 +292,7 @@ export default function InstaVideoReelsGalleryPage() {
                         <div className="text-sm sm:text-base font-extrabold mt-1">{reel.formula}</div>
                       </motion.div>
 
-                      <div className="h-14 w-14 rounded-full bg-black/40 backdrop-blur-md border border-white/30 flex items-center justify-center">
+                      <div className="h-14 w-14 rounded-full bg-black/40 border border-white/30 flex items-center justify-center">
                         {playing ? (
                           <Pause className="h-6 w-6 text-white" />
                         ) : (
@@ -320,7 +320,7 @@ export default function InstaVideoReelsGalleryPage() {
                         onClick={() => toggleLike(reel.id)}
                         className="flex flex-col items-center gap-1 text-xs font-bold"
                       >
-                        <div className="h-11 w-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center">
+                        <div className="h-11 w-11 rounded-full bg-black/40 flex items-center justify-center">
                           <Heart className={`h-5 w-5 ${isLiked ? "text-rose-500 fill-rose-500" : "text-white"}`} />
                         </div>
                         <span>{reel.likes}</span>
@@ -331,7 +331,7 @@ export default function InstaVideoReelsGalleryPage() {
                         onClick={() => setCommentOpen(true)}
                         className="flex flex-col items-center gap-1 text-xs font-bold"
                       >
-                        <div className="h-11 w-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center">
+                        <div className="h-11 w-11 rounded-full bg-black/40 flex items-center justify-center">
                           <MessageCircle className="h-5 w-5" />
                         </div>
                         <span>{reel.comments.length}</span>
@@ -346,7 +346,7 @@ export default function InstaVideoReelsGalleryPage() {
                         }
                         className="flex flex-col items-center gap-1 text-xs font-bold"
                       >
-                        <div className="h-11 w-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center">
+                        <div className="h-11 w-11 rounded-full bg-black/40 flex items-center justify-center">
                           <Bookmark className={`h-5 w-5 ${isSaved ? "text-[#FFD447] fill-[#FFD447]" : "text-white"}`} />
                         </div>
                         <span>{isSaved ? "Saved" : "Save"}</span>
@@ -357,7 +357,7 @@ export default function InstaVideoReelsGalleryPage() {
                         onClick={() => navigator.clipboard?.writeText(window.location.href)}
                         className="flex flex-col items-center gap-1 text-xs font-bold"
                       >
-                        <div className="h-11 w-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center">
+                        <div className="h-11 w-11 rounded-full bg-black/40 flex items-center justify-center">
                           <Share2 className="h-5 w-5" />
                         </div>
                         <span>Share</span>
@@ -383,13 +383,13 @@ export default function InstaVideoReelsGalleryPage() {
                           href={reel.youtubeUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="rounded-lg bg-white/20 backdrop-blur-md px-2.5 py-1 text-[10px] font-bold hover:bg-[#FFD447] hover:text-[#363C7A]"
+                          className="rounded-lg bg-white/20 px-2.5 py-1 text-[10px] font-bold hover:bg-[#FFD447] hover:text-[#1E7330]"
                         >
                           Watch on YouTube
                         </a>
                         <Link
                           href="/courses"
-                          className="rounded-lg bg-[#FFD447] text-[#363C7A] px-2.5 py-1 text-[10px] font-extrabold"
+                          className="rounded-lg bg-[#FFD447] text-[#1E7330] px-2.5 py-1 text-[10px] font-extrabold"
                         >
                           Explore Batch
                         </Link>
@@ -404,7 +404,7 @@ export default function InstaVideoReelsGalleryPage() {
             {commentOpen && (
               <div className="absolute inset-x-0 bottom-0 z-30 rounded-t-3xl bg-white text-[#101828] p-5 space-y-3 shadow-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-sm text-[#363C7A]">
+                  <span className="font-extrabold text-sm text-[#1E7330]">
                     Reel Comments ({currentReel.comments.length})
                   </span>
                   <button
@@ -417,7 +417,7 @@ export default function InstaVideoReelsGalleryPage() {
                 </div>
                 <div className="max-h-36 overflow-y-auto space-y-2">
                   {currentReel.comments.map((c, i) => (
-                    <div key={i} className="rounded-xl bg-[#F4F7FF] px-3 py-2 text-xs font-medium">
+                    <div key={i} className="rounded-xl bg-[#F8FAF8] px-3 py-2 text-xs font-medium">
                       {c}
                     </div>
                   ))}
@@ -427,9 +427,9 @@ export default function InstaVideoReelsGalleryPage() {
                     value={commentText}
                     onChange={(e) => setCommentText(e.target.value)}
                     placeholder="Add a comment..."
-                    className="flex-1 rounded-xl border border-[#363C7A]/25 px-3 py-2 text-xs"
+                    className="flex-1 rounded-xl border border-[#2E9E44]/25 px-3 py-2 text-xs"
                   />
-                  <button type="submit" className="rounded-xl bg-[#363C7A] px-3 text-white">
+                  <button type="submit" className="rounded-xl bg-[#2E9E44] px-3 text-white">
                     <Send className="h-3.5 w-3.5" />
                   </button>
                 </form>
@@ -444,11 +444,11 @@ export default function InstaVideoReelsGalleryPage() {
               disabled={activeIdx === 0}
               onClick={() => scrollToReel(activeIdx - 1)}
               aria-label="Previous reel"
-              className="h-11 w-11 rounded-full glass-card flex items-center justify-center text-[#363C7A] disabled:opacity-35 hover:bg-white"
+              className="h-11 w-11 rounded-full glass-card flex items-center justify-center text-[#1E7330] disabled:opacity-35 hover:bg-white"
             >
               <ChevronUp className="h-5 w-5" />
             </button>
-            <div className="text-center text-xs font-extrabold text-[#363C7A]">
+            <div className="text-center text-xs font-extrabold text-[#1E7330]">
               {activeIdx + 1}/{reels.length}
             </div>
             <button
@@ -456,7 +456,7 @@ export default function InstaVideoReelsGalleryPage() {
               disabled={activeIdx === reels.length - 1}
               onClick={() => scrollToReel(activeIdx + 1)}
               aria-label="Next reel"
-              className="h-11 w-11 rounded-full glass-card flex items-center justify-center text-[#363C7A] disabled:opacity-35 hover:bg-white"
+              className="h-11 w-11 rounded-full glass-card flex items-center justify-center text-[#1E7330] disabled:opacity-35 hover:bg-white"
             >
               <ChevronDown className="h-5 w-5" />
             </button>
