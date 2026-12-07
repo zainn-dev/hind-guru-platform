@@ -5,7 +5,7 @@ dist
 package-lock.json
 apps/api
 apps/mobile
-docs
+/docs
 docker-compose.yml
 .env
 .env.*
