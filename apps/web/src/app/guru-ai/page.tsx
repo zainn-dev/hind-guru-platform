@@ -103,7 +103,7 @@ export default function GuruAiPage() {
             <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E7330]">
               24/7 AI TUTOR
             </span>
-            <h1 className="text-xl font-extrabold text-[#101828] mt-1">Guru AI Tutor</h1>
+            <h1 className="text-xl font-extrabold text-[#01202B] mt-1">Guru AI Tutor</h1>
           </div>
         </div>
         <button
@@ -157,7 +157,7 @@ export default function GuruAiPage() {
             <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-line ${
-                  m.role === "user" ? "bg-[#2E9E44] text-white" : "bg-white border border-[#2E9E44]/15 text-[#101828]"
+                  m.role === "user" ? "bg-[#2E9E44] text-white" : "bg-white border border-[#2E9E44]/15 text-[#01202B]"
                 }`}
               >
                 {m.content}

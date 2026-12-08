@@ -1,0 +1,240 @@
+/* StackedProfileDeck — Swiper "cards" deck of pastel profile cards. */
+
+.spd-wrap {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 2rem 0 0.25rem;
+}
+
+.spd-swiper.swiper {
+  width: 100%;
+  overflow: visible;
+}
+
+.spd-swiper .swiper-slide {
+  width: 260px;
+  min-width: 260px;
+  max-width: 260px;
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+}
+
+/* Swiper writes the stacking transform inline on each slide, so the pop-out goes on the card. */
+.spd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 452px;
+  min-height: 452px;
+  overflow: hidden;
+  border-radius: 30px;
+  border: 1px solid rgba(30, 115, 48, 0.16);
+  box-shadow: 0 8px 22px rgba(1, 32, 43, 0.09);
+  color: #01202b;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s ease;
+}
+.spd-swiper .swiper-slide-active .spd-card {
+  transform: scale(1.05);
+}
+
+/* ---------- portrait area ---------- */
+.spd-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 255px;
+  pointer-events: none;
+}
+.spd-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%);
+}
+.spd-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%);
+}
+.spd-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.spd-initial {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  font-weight: 600;
+  color: #1e7330;
+  opacity: 0.85;
+}
+.spd-privacy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34%;
+  height: 17%;
+}
+
+/* ---------- text area ---------- */
+.spd-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 196px;
+  margin-top: 256px;
+  padding: 0 16px 6px;
+  pointer-events: none;
+}
+.spd-title {
+  display: flex;
+  max-width: 100%;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.spd-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spd-sub {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.spd-inter {
+  font-family: var(--font-spd-inter), "Inter", sans-serif;
+}
+.spd-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.spd-badge {
+  border-radius: 20px;
+  padding: 3px 10px;
+  background: rgba(255, 255, 255, 0.35);
+  color: #1d2d3a;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.spd-badge--framed {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.spd-tag {
+  border: 1px dashed rgba(41, 62, 79, 0.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #1d2d3a;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.spd-metric {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.spd-cta {
+  display: block;
+  width: 70%;
+  border: none;
+  border-radius: 40px;
+  padding: 8px 4px;
+  background: #1e7330;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  color: #ffd447;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.2s ease;
+}
+.spd-cta:hover {
+  background: #17602a;
+}
+.spd-link {
+  margin: 8px 0;
+  border: none;
+  padding: 0;
+  background: none;
+  color: #1e7330;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.spd-cta:focus-visible,
+.spd-link:focus-visible {
+  outline: 2px solid #1e7330;
+  outline-offset: 2px;
+}
+
+/* ---------- controls under the deck ---------- */
+.spd-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .spd-swiper .swiper-slide {
+    width: 279px;
+    min-width: 279px;
+    max-width: 279px;
+  }
+  .spd-swiper .swiper-slide-active .spd-card {
+    transform: none;
+  }
+}
+
+/* Cards behind the front one show only their edges; content fades in when a card comes forward. */
+.spd-top,
+.spd-body {
+  transition: opacity 0.3s ease;
+}
+.spd-swiper .swiper-slide:not(.swiper-slide-active) .spd-top,
+.spd-swiper .swiper-slide:not(.swiper-slide-active) .spd-body {
+  opacity: 0;
+}

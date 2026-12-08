@@ -1,128 +1,143 @@
-"use client";
+import React from "react";
+import { CheckCircle2, GraduationCap, PlayCircle, Sparkles, Trophy, Users } from "lucide-react";
+import { ClimbScene, StudyDeskScene } from "./illustrations/AuthScenes";
+import { Doodle } from "./illustrations/Doodles";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { BookOpen, GraduationCap, ShieldCheck } from "lucide-react";
-import { Scholar2DCharacter } from "./characters/HindGuruCharacters";
+const COPY = {
+  login: {
+    eyebrow: "Welcome back",
+    title: (
+      <>
+        Your classroom is <span className="relative whitespace-nowrap text-[#1E7330]">waiting for you<Underline /></span>
+      </>
+    ),
+    text: "Pick up right where you left off — live lectures, weekly NTA-pattern tests, notes and 1-on-1 doubt clearing.",
+    points: ["Live & recorded classes", "Weekly mock tests", "Guru AI doubt help"],
+  },
+  register: {
+    eyebrow: "Join Hind Guru",
+    title: (
+      <>
+        Start climbing towards <span className="relative whitespace-nowrap text-[#1E7330]">your dream rank<Underline /></span>
+      </>
+    ),
+    text: "NEET-UG, IIT-JEE, Foundation, CUET, CLAT & UPSC — with up to 100% HGST tuition scholarship for meritorious students.",
+    points: ["Free account in 30 sec", "Scholarship test access", "Expert faculty mentors"],
+  },
+} as const;
 
-const SUBJECT_TIPS = [
-  {
-    label: "Biology",
-    tip: "Line-by-line NCERT mastery scores 340+ in NEET!",
-  },
-  {
-    label: "Physics",
-    tip: "Visualize Free-Body Diagrams before solving.",
-  },
-  {
-    label: "Chemistry",
-    tip: "Master electron flow & carbocation stability.",
-  },
-  {
-    label: "90% Aid",
-    tip: "Up to 90% merit scholarships open for batches!",
-  },
-];
+function Underline() {
+  return (
+    <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" className="absolute left-0 -bottom-1.5 h-2.5 w-full text-[#FFD447]">
+      <path d="M2 8 C50 2 120 2 198 7" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function FloatCard({
+  className,
+  delay = "0s",
+  icon,
+  title,
+  sub,
+}: {
+  className: string;
+  delay?: string;
+  icon: React.ReactNode;
+  title: string;
+  sub: string;
+}) {
+  return (
+    <div
+      className={`dd-card absolute flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.25)] ${className}`}
+      style={{ animationDelay: delay }}
+    >
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#ECF8EE] text-[#2E9E44]">{icon}</span>
+      <span className="leading-tight">
+        <span className="block text-[11.5px] font-extrabold text-[#01202B] whitespace-nowrap">{title}</span>
+        <span className="block text-[10.5px] font-semibold text-slate-500 whitespace-nowrap">{sub}</span>
+      </span>
+    </div>
+  );
+}
 
 export function AuthShowcasePanel({ mode }: { mode: "login" | "register" }) {
-  const [tipIdx, setTipIdx] = useState(0);
-  const current = SUBJECT_TIPS[tipIdx] ?? SUBJECT_TIPS[0];
+  const copy = COPY[mode];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -16 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative rounded-[26px] p-5 sm:p-6 overflow-hidden bg-gradient-to-br from-[#14532D] via-[#1B6B30] to-[#1E7330] text-white shadow-[0_24px_54px_-14px_rgba(20,83,45,0.4)] h-full flex flex-col justify-between gap-3.5"
-    >
-      {/* Subtle Ambient Glows */}
+    <div className="relative h-full overflow-hidden rounded-3xl border border-[#D7EEDC] bg-[#F4FAF5] p-6 sm:p-8 flex flex-col">
+      {/* paper dots + doodles */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#38BDF8]/15 blur-2xl"
+        className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(#2E9E44_0.7px,transparent_0.7px)] [background-size:20px_20px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-[#FFD447]/15 blur-2xl"
-      />
+      <Doodle name="spiral" className="absolute right-6 top-6 h-9 w-9 text-[#2E9E44]/50 dd-spin" />
+      <Doodle name="sparkle" className="absolute right-20 top-16 h-4 w-4 text-[#FFD447] dd-twinkle" />
 
-      <div className="relative z-10 space-y-1.5">
-        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[10px] font-bold tracking-wider text-[#FFD447]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FFD447]" />
-          THE HIND GURU ACADEMY • NEW DELHI
-        </div>
-
-        <h2 className="text-xl sm:text-[23px] font-extrabold leading-snug tracking-tight">
-          {mode === "login"
-            ? "Welcome back to your classroom."
-            : "Start your prep with top gurus."}
-        </h2>
-        <p className="text-xs text-white/75 leading-relaxed">
-          {mode === "login"
-            ? "Lectures, weekly NTA tests, study notes & 1-on-1 doubt clearing."
-            : "NEET-UG, IIT-JEE, CUET, CLAT, UPSC & Foundation with up to 90% scholarships."}
-        </p>
+      <div className="relative">
+        <span className="eyebrow">{copy.eyebrow}</span>
+        <h2 className="mt-3 text-2xl sm:text-[28px] font-extrabold leading-tight text-[#01202B] max-w-md">{copy.title}</h2>
+        <p className="mt-3 text-sm text-slate-600 leading-relaxed max-w-md">{copy.text}</p>
       </div>
 
-      {/* Compact Interactive Animated 2D Scholar Stage */}
-      <div
-        onClick={() => setTipIdx((prev) => (prev + 1) % SUBJECT_TIPS.length)}
-        className="relative z-10 rounded-[20px] bg-white/95 text-[#162230] px-3.5 py-3 shadow-inner cursor-pointer overflow-hidden"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2E9E44]/10 px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E7330]">
-            <GraduationCap className="h-3 w-3" /> GURU COMPANION
-          </span>
-          <span className="text-[10px] font-bold text-[#1E7330]/70">Tap for tip</span>
-        </div>
+      {/* Illustration stage */}
+      <div className="relative mt-4 flex-1 flex items-end justify-center min-h-[250px]">
+        {mode === "login" ? (
+          <StudyDeskScene className="w-full max-w-[420px] h-auto" />
+        ) : (
+          <ClimbScene className="w-full max-w-[420px] h-auto" />
+        )}
 
-        <div className="h-[188px] flex items-center justify-center overflow-hidden">
-          <Scholar2DCharacter
-            className="scale-[0.68] origin-center"
-            message={current?.tip ?? "Learn. Practice. Achieve!"}
-          />
-        </div>
-
-        {/* Compact Single-Row Subject Tip Pills */}
-        <div className="flex flex-wrap justify-center gap-1.5">
-          {SUBJECT_TIPS.map((item, idx) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setTipIdx(idx);
-              }}
-              className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
-                idx === tipIdx
-                  ? "bg-[#2E9E44] text-[#FFD447] shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        {mode === "login" ? (
+          <>
+            <FloatCard
+              className="left-0 top-6 hidden sm:flex"
+              icon={<PlayCircle className="h-4 w-4" />}
+              title="Live: Organic Chemistry"
+              sub="Starts in 5 min"
+            />
+            <FloatCard
+              className="right-0 bottom-1 hidden sm:flex"
+              delay="1.2s"
+              icon={<Trophy className="h-4 w-4" />}
+              title="Mock Test • 92%"
+              sub="Rank improved ↑ 140"
+            />
+          </>
+        ) : (
+          <>
+            <FloatCard
+              className="left-0 top-4 hidden sm:flex"
+              icon={<GraduationCap className="h-4 w-4" />}
+              title="HGST Scholarship"
+              sub="Up to 100% tuition"
+            />
+            <FloatCard
+              className="right-0 -top-2 hidden sm:flex"
+              delay="1.2s"
+              icon={<Users className="h-4 w-4" />}
+              title="Separate campuses"
+              sub="Boys & Girls • Okhla"
+            />
+          </>
+        )}
       </div>
 
-      {/* Compact Campus Stats Strip */}
-      <div className="relative z-10 grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-xl bg-white/10 border border-white/15 px-2 py-2">
-          <div className="text-sm font-extrabold text-[#FFD447]">30+</div>
-          <div className="text-[10px] font-semibold text-white/80">Expert Faculty</div>
-        </div>
-        <div className="rounded-xl bg-white/10 border border-white/15 px-2 py-2">
-          <div className="text-sm font-extrabold text-white flex items-center justify-center gap-1">
-            <BookOpen className="h-3.5 w-3.5 text-[#FFD447]" /> 1000+
-          </div>
-          <div className="text-[10px] font-semibold text-white/80">Library Books</div>
-        </div>
-        <div className="rounded-xl bg-white/10 border border-white/15 px-2 py-2">
-          <div className="text-sm font-extrabold text-white flex items-center justify-center gap-1">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#63E6BE]" /> 24/7
-          </div>
-          <div className="text-[10px] font-semibold text-white/80">Online Support</div>
-        </div>
-      </div>
-    </motion.div>
+      <ul className="relative mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        {copy.points.map((p, i) => (
+          <li
+            key={p}
+            className="flex items-center gap-2 rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-xs font-bold text-[#01202B]"
+          >
+            {i === 0 ? (
+              <Sparkles className="h-4 w-4 shrink-0 text-[#E5B800]" />
+            ) : (
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2E9E44]" />
+            )}
+            {p}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -1,20 +1,25 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, FileCheck2 } from "lucide-react";
 import { FALLBACK_TESTS } from "../../lib/webClient";
+import { PageHero } from "../../components/PageHero";
+
+export const metadata: Metadata = {
+  title: "Online Test Series",
+  description: "Timed NTA-pattern online mock tests for IIT-JEE, NEET, CUET and CLAT with instant score analysis.",
+};
 
 export default function TestSeriesPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="glass-card rounded-3xl p-8">
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#1E7330]">
-          IIT-JEE • NEET • CUET • CLAT
-        </span>
-        <h1 className="text-3xl font-extrabold text-[#162230] mt-1">Hind Guru Online Test Series</h1>
-        <p className="text-sm text-[#667085] mt-2 max-w-3xl">
-          Attempt timed NTA-pattern tests with question palettes, mark-for-review, negative marking, and instant score analytics.
-        </p>
-      </div>
+    <>
+    <PageHero
+      crumb="Test Series"
+      eyebrow="IIT-JEE • NEET • CUET • CLAT"
+      title="Hind Guru Online Test Series"
+      description="Attempt timed NTA-pattern tests with question palettes, mark-for-review, negative marking and instant score analysis."
+    />
+    <div className="container-page py-10 sm:py-14 space-y-8">
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {FALLBACK_TESTS.map((t) => (
@@ -26,7 +31,7 @@ export default function TestSeriesPage() {
                 </span>
                 <span className="rounded-full bg-[#2E9E44]/10 px-2.5 py-0.5 font-bold text-[#1E7330]">NTA Pattern</span>
               </div>
-              <h2 className="text-lg font-extrabold text-[#101828]">{t.title}</h2>
+              <h2 className="text-lg font-extrabold text-[#01202B]">{t.title}</h2>
               <p className="text-sm text-slate-600">{t.description}</p>
             </div>
 
@@ -59,9 +64,10 @@ export default function TestSeriesPage() {
       <div className="glass-card rounded-3xl p-6 flex items-center gap-3 text-xs text-slate-600">
         <Clock className="h-5 w-5 text-[#1E7330] shrink-0" />
         <span>
-          Note: When signed in with <code className="font-bold text-[#1E7330]">apps/api</code> running, attempts are started, timed, and graded authoritatively on the server.
+          Tip: Sign in before starting a test so your attempts, scores and analysis are saved to your student dashboard.
         </span>
       </div>
     </div>
+    </>
   );
 }

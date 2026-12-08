@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Download, FileText } from "lucide-react";
+import { PageHero } from "../../components/PageHero";
 
 const MATERIALS = [
   {
@@ -90,26 +91,28 @@ export default function StudyMaterialsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="glass-card rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span className="text-xs font-extrabold text-[#1E7330] uppercase">1000+ LIBRARY • OLD PAPERS • NOTES</span>
-          <h1 className="text-3xl font-extrabold text-[#162230] mt-1">Study Materials & Past Papers</h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {["ALL", "NEET", "IIT_JEE", "FOUNDATION", "CUET_CLAT"].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setFilter(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold ${
-                filter === cat ? "bg-[#2E9E44] text-white" : "bg-white text-[#1E7330]"
+    <>
+    <PageHero
+      crumb="Study Materials"
+      eyebrow="Library • Old Papers • Notes"
+      title="Study Materials & Past Papers"
+      description="Previous year questions, formula archives and NCERT revision notes for NEET, IIT-JEE, Foundation and CUET."
+    />
+    <div className="container-page py-10 sm:py-14 space-y-6">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        {["ALL", "NEET", "IIT_JEE", "FOUNDATION", "CUET_CLAT"].map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setFilter(cat)}
+            aria-pressed={filter === cat}
+            className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition ${
+                filter === cat ? "bg-[#2E9E44] border-[#2E9E44] text-white shadow-sm" : "bg-white border-slate-200 text-slate-700 hover:border-[#2E9E44] hover:text-[#1E7330]"
               }`}
-            >
-              {cat === "ALL" ? "All" : cat.replace("_", " ")}
-            </button>
-          ))}
-        </div>
+          >
+            {cat === "ALL" ? "All" : cat.replace("_", " ")}
+          </button>
+        ))}
       </div>
 
       {downloaded && (
@@ -119,16 +122,16 @@ export default function StudyMaterialsPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {list.map((m) => (
           <div key={m.id} className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="h-11 w-11 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0">
+              <div className="h-11 w-11 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center shrink-0">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
                 <div className="text-[11px] font-bold text-[#1E7330]">{m.category.replace("_", " ")}</div>
-                <h2 className="font-extrabold text-base text-[#162230]">{m.title}</h2>
+                <h2 className="font-extrabold text-base text-[#01202B]">{m.title}</h2>
                 <div className="text-xs text-[#667085] mt-1">{m.pages}</div>
               </div>
             </div>
@@ -143,5 +146,6 @@ export default function StudyMaterialsPage() {
         ))}
       </div>
     </div>
+    </>
   );
 }

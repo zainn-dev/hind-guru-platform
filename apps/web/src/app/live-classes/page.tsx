@@ -3,22 +3,21 @@
 import React, { useState } from "react";
 import { Bell, Clock, Video, X } from "lucide-react";
 import { FALLBACK_LIVE_CLASSES } from "../../lib/webClient";
+import { PageHero } from "../../components/PageHero";
 
 export default function LiveClassesPage() {
   const [reminded, setReminded] = useState<string[]>([]);
   const [activeStream, setActiveStream] = useState<string | null>(null);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="glass-indigo rounded-3xl p-8 text-white">
-        <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#1E7330]">
-          LIVE & RECORDED SCHEDULE
-        </span>
-        <h1 className="text-3xl font-extrabold mt-2">Daily Live Classes</h1>
-        <p className="text-sm text-white/80 mt-1">
-          Interactive live sessions with automatic recording availability after class.
-        </p>
-      </div>
+    <>
+    <PageHero
+      crumb="Live Classes"
+      eyebrow="Live & Recorded Schedule"
+      title="Daily Live Classes"
+      description="Interactive live sessions with recordings available after every class."
+    />
+    <div className="container-page py-10 sm:py-14 space-y-8">
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {FALLBACK_LIVE_CLASSES.map((cls) => {
@@ -36,7 +35,7 @@ export default function LiveClassesPage() {
                   </span>
                   <span className="text-[#1E7330]">{cls.subject}</span>
                 </div>
-                <h2 className="text-lg font-extrabold text-[#101828]">{cls.title}</h2>
+                <h2 className="text-lg font-extrabold text-[#01202B]">{cls.title}</h2>
                 <p className="text-xs text-slate-600">{cls.topic}</p>
                 <div className="text-xs font-bold text-[#1E7330]">{cls.facultyName}</div>
                 <div className="text-xs text-slate-500 flex items-center gap-1">
@@ -67,11 +66,11 @@ export default function LiveClassesPage() {
       </div>
 
       {activeStream && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="glass-card rounded-3xl max-w-lg w-full p-6 bg-white space-y-4">
+        <div onClick={() => setActiveStream(null)} className="fixed inset-0 z-[80] bg-black/60 flex items-center justify-center p-4">
+          <div onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" className="glass-card rounded-3xl max-w-lg w-full p-6 bg-white space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-[#1E7330]">Interactive Live Classroom</h3>
-              <button type="button" onClick={() => setActiveStream(null)}>
+              <button type="button" onClick={() => setActiveStream(null)} aria-label="Close" className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-slate-100">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -92,5 +91,6 @@ export default function LiveClassesPage() {
         </div>
       )}
     </div>
+    </>
   );
 }

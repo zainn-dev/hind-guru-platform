@@ -1,38 +1,90 @@
-import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { FloatingGuruAiWidget } from "../components/FloatingGuruAiWidget";
+import { Preloader } from "../components/Preloader";
+import { WhatsAppButton } from "../components/WhatsAppButton";
+import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 
+/** Structured data so Google can show the academy's name, address, phone and socials. */
+const { contact } = HIND_GURU_SITE_DATA;
+const ORG_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "The Hind Guru Academy",
+  url: "https://thehindguru.com",
+  logo: "https://thehindguru.com/images/logo.png",
+  description:
+    "NEET-UG, IIT-JEE and Foundation (Class 8–12) coaching with separate Boys & Girls campuses in Okhla, New Delhi, and up to 100% HGST scholarship.",
+  telephone: contact.phones[0],
+  email: contact.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "D-6, AFE-1, Thokar No. 3, Kalindi Kunj Road, Abul Fazal Enclave, Jamia Nagar, Okhla",
+    addressLocality: "New Delhi",
+    postalCode: "110025",
+    addressRegion: "Delhi",
+    addressCountry: "IN",
+  },
+  sameAs: Object.values(contact.socials),
+};
+
+/** One family for everything, same as vedantu.com: Poppins 400 body, 500/600 UI & headings. */
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-poppins",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "The Hind Guru Academy | Dream Big • Learn. Practice. Achieve. | NEET, IIT-JEE & Foundation",
+  metadataBase: new URL("https://thehindguru.com"),
+  title: {
+    default: "The Hind Guru Academy | NEET, IIT-JEE & Foundation Coaching in Okhla, New Delhi",
+    template: "%s | The Hind Guru Academy",
+  },
   description:
     "The Hind Guru Academy (Okhla, Jamia Nagar, New Delhi & Shamli) — Admissions Open 2026–27 for NEET-UG, IIT-JEE, Foundation 8th–12th & CBSE Schooling with up to 100% HGST Scholarship.",
+  openGraph: {
+    type: "website",
+    siteName: "The Hind Guru Academy",
+    title: "The Hind Guru Academy — Learn. Practice. Achieve.",
+    description:
+      "NEET-UG, IIT-JEE & Foundation coaching with separate Boys & Girls campuses in Okhla, New Delhi. Up to 100% HGST scholarship.",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1E7330",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-white text-[#0F172A] antialiased selection:bg-[#2E9E44] selection:text-white">
+    <html lang="en" className={poppins.variable}>
+      <body className="min-h-screen flex flex-col bg-white text-[#01202B] antialiased selection:bg-[#2E9E44]/20 selection:text-[#01202B]">
+        <noscript>
+          <style>{`#hg-preloader{display:none!important}`}</style>
+        </noscript>
+        <Preloader />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#1E7330] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <main className="pt-[96px] sm:pt-[102px]">{children}</main>
+        {/* 32px notice strip + 64px navbar = 96px fixed header */}
+        <main id="main-content" className="flex-1 pt-24">
+          {children}
+        </main>
         <Footer />
+        <WhatsAppButton />
         <FloatingGuruAiWidget />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
       </body>
     </html>
   );

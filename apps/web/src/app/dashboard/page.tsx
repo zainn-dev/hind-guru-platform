@@ -64,7 +64,7 @@ export default function StudentDashboardPage() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center">
                   <Flame className="h-6 w-6" />
                 </div>
                 <div>
@@ -73,7 +73,7 @@ export default function StudentDashboardPage() {
                 </div>
               </div>
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center">
                   <BookOpen className="h-6 w-6" />
                 </div>
                 <div>
@@ -82,7 +82,7 @@ export default function StudentDashboardPage() {
                 </div>
               </div>
               <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
                 <div>
@@ -93,7 +93,7 @@ export default function StudentDashboardPage() {
             </div>
 
             <div className="glass-card rounded-3xl p-6 space-y-4">
-              <h2 className="text-lg font-extrabold text-[#101828]">Continue Learning</h2>
+              <h2 className="text-lg font-extrabold text-[#01202B]">Continue Learning</h2>
               <div className="rounded-2xl bg-[#2E9E44] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-bold text-[#FFD447]">NEET-UG ONE YEAR PROGRAM</div>
@@ -114,7 +114,7 @@ export default function StudentDashboardPage() {
 
         {(tab === "My Courses" || tab === "Live & Recorded") && (
           <div className="glass-card rounded-3xl p-6 space-y-5">
-            <h2 className="text-xl font-extrabold text-[#101828]">Enrolled Course & Lesson Player</h2>
+            <h2 className="text-xl font-extrabold text-[#01202B]">Enrolled Course & Lesson Player</h2>
             {FALLBACK_COURSES[0]!.modules.map((m) => (
               <div key={m.id} className="space-y-2.5">
                 <div className="font-bold text-sm text-[#1E7330]">{m.title}</div>
@@ -125,7 +125,7 @@ export default function StudentDashboardPage() {
                       <div className="flex items-center gap-3">
                         <PlayCircle className="h-5 w-5 text-[#1E7330]" />
                         <div>
-                          <div className="font-bold text-sm text-[#101828]">{l.title}</div>
+                          <div className="font-bold text-sm text-[#01202B]">{l.title}</div>
                           <div className="text-xs text-slate-500">{l.durationMinutes} mins • Recorded Lecture</div>
                         </div>
                       </div>
@@ -161,7 +161,7 @@ export default function StudentDashboardPage() {
 
         {tab === "Tests & Results" && (
           <div className="glass-card rounded-3xl p-6 space-y-4">
-            <h2 className="text-xl font-extrabold text-[#101828]">Pending Tests & Results</h2>
+            <h2 className="text-xl font-extrabold text-[#01202B]">Pending Tests & Results</h2>
             <p className="text-sm text-slate-600">Launch a timed NTA-pattern exam in the Hind Guru Exam Engine.</p>
             <Link href="/test-series" className="inline-block rounded-xl bg-[#2E9E44] px-5 py-2.5 text-xs font-bold text-white">
               Go to Test Series Engine
@@ -171,7 +171,7 @@ export default function StudentDashboardPage() {
 
         {tab === "Notifications" && (
           <div className="glass-card rounded-3xl p-6 space-y-3">
-            <h2 className="text-xl font-extrabold text-[#101828] flex items-center gap-2">
+            <h2 className="text-xl font-extrabold text-[#01202B] flex items-center gap-2">
               <Bell className="h-5 w-5 text-[#1E7330]" /> Notifications
             </h2>
             <div className="rounded-2xl bg-white p-4 text-sm">
@@ -185,7 +185,7 @@ export default function StudentDashboardPage() {
 
         {tab === "Orders" && (
           <div className="glass-card rounded-3xl p-6 space-y-3">
-            <h2 className="text-xl font-extrabold text-[#101828]">Orders & Sandbox Receipts</h2>
+            <h2 className="text-xl font-extrabold text-[#01202B]">Orders & Receipts</h2>
             <div className="rounded-2xl bg-white p-4 flex items-center justify-between text-sm">
               <div>
                 <div className="font-bold">NEET-UG One Year Classroom & Digital Program</div>

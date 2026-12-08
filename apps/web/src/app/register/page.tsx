@@ -78,23 +78,23 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-3 lg:py-4 min-h-[calc(100vh-125px)] flex items-center">
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left: Compact Animated 2D Campus & Scholar Showcase */}
-        <div className="lg:col-span-6 order-2 lg:order-1">
+    <div className="container-page !max-w-6xl py-8 sm:py-12 lg:min-h-[calc(100vh-96px)] flex items-center">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        {/* Left: animated 2D illustration panel */}
+        <div className="lg:col-span-7 order-2 lg:order-1">
           <AuthShowcasePanel mode="register" />
         </div>
 
         {/* Right: Compact Right-Aligned Registration Card */}
-        <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end items-center">
+        <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center items-center">
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card rounded-[26px] p-5 sm:p-6 w-full max-w-[430px] space-y-3.5 shadow-[0_24px_60px_-14px_rgba(46,158,68,0.18)]"
+            className="glass-card rounded-2xl p-5 sm:p-6 w-full max-w-[430px] space-y-3.5 shadow-[0_24px_60px_-14px_rgba(46,158,68,0.18)]"
           >
             {/* Mode Switcher */}
-            <div className="grid grid-cols-2 rounded-2xl bg-[#2E9E44]/8 p-1 border border-[#2E9E44]/10">
+            <div className="grid grid-cols-2 rounded-2xl bg-[#2E9E44]/[0.08] p-1 border border-[#2E9E44]/10">
               <Link
                 href="/login"
                 className="rounded-xl py-2 text-center text-xs font-extrabold text-[#1E7330] hover:bg-white/60 transition"
@@ -107,7 +107,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-1">
-              <h1 className="text-2xl font-extrabold text-[#162230] tracking-tight">
+              <h1 className="text-2xl font-extrabold text-[#01202B] tracking-tight">
                 Student Registration
               </h1>
               <p className="text-xs text-[#667085]">
@@ -128,7 +128,7 @@ export default function RegisterPage() {
                     placeholder="Enter your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-4 py-2 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
+                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-4 py-2 text-sm text-[#01202B] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
                   />
                 </div>
               </div>
@@ -147,7 +147,7 @@ export default function RegisterPage() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-4 py-2 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
+                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-4 py-2 text-sm text-[#01202B] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
                   />
                 </div>
               </div>
@@ -165,7 +165,7 @@ export default function RegisterPage() {
                       placeholder="+91 98..."
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-3 py-2 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
+                      className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-3 py-2 text-sm text-[#01202B] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
                     />
                   </div>
                 </div>
@@ -208,7 +208,7 @@ export default function RegisterPage() {
                     placeholder="Minimum 8 characters"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-11 py-2 text-sm text-[#162230] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
+                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-11 py-2 text-sm text-[#01202B] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
                   />
                   <button
                     type="button"

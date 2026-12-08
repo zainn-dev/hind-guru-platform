@@ -135,8 +135,8 @@ export function Scholar2DCharacter({
           transition={{ duration: 4.2, repeat: Infinity, times: [0, 0.46, 0.5, 0.54, 1] }}
           style={{ transformOrigin: "130px 123px" }}
         >
-          <circle cx="110" cy="123" r="4.2" fill="#101828" />
-          <circle cx="150" cy="123" r="4.2" fill="#101828" />
+          <circle cx="110" cy="123" r="4.2" fill="#01202B" />
+          <circle cx="150" cy="123" r="4.2" fill="#01202B" />
           <circle cx="111.5" cy="121.5" r="1.3" fill="#FFFFFF" />
           <circle cx="151.5" cy="121.5" r="1.3" fill="#FFFFFF" />
         </motion.g>
@@ -183,7 +183,7 @@ export function GuruAi2DCharacter({ thinking = false }: { thinking?: boolean }) 
       {/* Head Shell */}
       <rect x="34" y="42" width="112" height="84" rx="28" fill="url(#aiBody)" stroke="#FFFFFF" strokeWidth="3" />
       {/* Visor */}
-      <rect x="48" y="58" width="84" height="44" rx="16" fill="#101828" />
+      <rect x="48" y="58" width="84" height="44" rx="16" fill="#01202B" />
 
       {/* Glowing Eyes */}
       <motion.g
@@ -244,8 +244,8 @@ export function Mentor2DCharacter() {
       <path d="M90 165 C90 120, 162 120, 162 165 Z" fill="#47B749" stroke="#FFFFFF" strokeWidth="2.5" />
       <circle cx="126" cy="96" r="24" fill="#F9C9A5" stroke="#2E9E44" strokeWidth="2" />
       <path d="M102 90 C105 68, 148 68, 150 90 Z" fill="#1E7330" />
-      <circle cx="118" cy="96" r="2.8" fill="#101828" />
-      <circle cx="134" cy="96" r="2.8" fill="#101828" />
+      <circle cx="118" cy="96" r="2.8" fill="#01202B" />
+      <circle cx="134" cy="96" r="2.8" fill="#01202B" />
       <path d="M119 107 Q126 113 133 107" stroke="#2E9E44" strokeWidth="2.2" fill="none" strokeLinecap="round" />
 
       {/* Animated Pointer Stick */}

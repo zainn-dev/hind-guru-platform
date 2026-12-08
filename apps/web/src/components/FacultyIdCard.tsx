@@ -18,13 +18,11 @@ export function FacultyIdCard({
   compact?: boolean;
 }) {
   return (
-    <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg hover:border-[#2E9E44] transition flex flex-col h-full">
+    <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#2E9E44] transition duration-200 flex flex-col h-full">
       {/* Upper White ID Header */}
-      <div className={`bg-white px-4 text-center flex flex-col items-center ${compact ? "pt-3 pb-12" : "pt-4 pb-16"}`}>
-        <div className="scale-[0.78] origin-top">
-          <BrandLogo />
-        </div>
-        <div className="text-[10px] font-bold tracking-wide text-slate-500 -mt-1">
+      <div className={`bg-white px-4 text-center flex flex-col items-center ${compact ? "pt-4 pb-14" : "pt-5 pb-16"}`}>
+        <BrandLogo size="sm" />
+        <div className="text-[10px] font-semibold tracking-wide text-slate-400 mt-1.5">
           www.thehindguru.com
         </div>
       </div>
@@ -35,7 +33,8 @@ export function FacultyIdCard({
           <img
             src={faculty.imageUrl}
             alt={faculty.name}
-            className="h-full w-full object-cover"
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
           />
         </div>
 
@@ -77,20 +76,20 @@ export function FacultyIdCard({
         <div className="mt-3 pt-2.5 border-t border-white/20 flex items-center gap-1.5">
           <Link
             href={`/faculty/${faculty.id}`}
-            className="flex-1 text-center rounded-lg bg-white text-[#1E7330] hover:bg-[#ECF8EE] py-1.5 text-[11px] font-extrabold transition"
+            className="flex-1 text-center rounded-lg bg-white text-[#1E7330] hover:bg-[#ECF8EE] py-2 text-xs font-extrabold transition"
           >
             Profile
           </Link>
           <Link
             href="/guru-connect"
-            className="inline-flex items-center justify-center gap-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 px-2.5 py-1.5 text-[11px] font-bold text-white transition"
+            className="inline-flex items-center justify-center gap-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-2 text-xs font-bold text-white transition"
           >
             <MessageSquare className="h-3 w-3" /> Ask
           </Link>
           {!compact && (
             <Link
               href="/guru-quick-meet"
-              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#FFD447] px-2.5 py-1.5 text-[11px] font-extrabold text-[#14532D] transition"
+              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#FFD447] px-3 py-2 text-xs font-extrabold text-[#14532D] transition"
             >
               <Calendar className="h-3 w-3" /> Meet
             </Link>

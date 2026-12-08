@@ -49,7 +49,7 @@ export default function GuruConnectPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div className="lg:col-span-4 glass-card rounded-3xl p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-extrabold text-[#101828]">Guru Connect Inbox</h1>
+          <h1 className="text-xl font-extrabold text-[#01202B]">Guru Connect Inbox</h1>
           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2E9E44]">
             <ShieldCheck className="h-3.5 w-3.5" /> Phone Private
           </span>
@@ -64,7 +64,7 @@ export default function GuruConnectPage() {
                 selectedFacultyId === f.id ? "bg-[#2E9E44] text-white" : "bg-white/80 hover:bg-white"
               }`}
             >
-              <img src={f.imageUrl} alt={f.name} className="h-10 w-10 rounded-full object-cover" />
+              <img src={f.imageUrl} alt={f.name} loading="lazy" className="h-10 w-10 rounded-full object-cover" />
               <div className="min-w-0">
                 <div className="font-bold text-sm truncate">{f.name}</div>
                 <div className="text-xs opacity-75 truncate">{f.subject}</div>
@@ -77,7 +77,7 @@ export default function GuruConnectPage() {
       <div className="lg:col-span-8 glass-card rounded-3xl p-6 flex flex-col h-[540px]">
         <div className="pb-3 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <div className="font-extrabold text-[#101828]">{activeFaculty.name}</div>
+            <div className="font-extrabold text-[#01202B]">{activeFaculty.name}</div>
             <div className="text-xs text-[#1E7330] font-semibold">
               {activeFaculty.subject} • {activeFaculty.availability}
             </div>

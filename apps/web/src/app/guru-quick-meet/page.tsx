@@ -80,7 +80,7 @@ export default function GuruQuickMeetPage() {
         <span className="rounded-full bg-[#FFD447] px-3 py-1 text-xs font-extrabold text-[#1E7330]">
           1-ON-1 FACULTY DOUBT SESSION
         </span>
-        <h1 className="text-3xl font-extrabold text-[#101828]">Book Guru Quick Meet</h1>
+        <h1 className="text-3xl font-extrabold text-[#01202B]">Book Guru Quick Meet</h1>
 
         <form onSubmit={handleBook} className="space-y-4">
           <div>
@@ -155,7 +155,7 @@ export default function GuruQuickMeetPage() {
       </div>
 
       <div className="lg:col-span-6 space-y-4">
-        <h2 className="text-xl font-extrabold text-[#101828]">Your Scheduled Meetings</h2>
+        <h2 className="text-xl font-extrabold text-[#01202B]">Your Scheduled Meetings</h2>
         {bookings.map((b) => (
           <div key={b.id} className="glass-card rounded-3xl p-5 space-y-3">
             <div className="flex items-center justify-between">

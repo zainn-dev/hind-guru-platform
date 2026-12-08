@@ -1,6 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Building2, CheckCircle2, FileDown, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
+import { PageHero } from "../../components/PageHero";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "About The Hind Guru Academy — vision, mission, separate Boys & Girls campuses, Shams Hostel and our group of institutions.",
+};
 
 export default function AboutPage() {
   const { founder, campuses, hostel, branches, groupInstitutions, hgstScholarship } =
@@ -8,30 +15,28 @@ export default function AboutPage() {
 
   return (
     <div className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="rounded-3xl bg-gradient-to-r from-[#1E7330] to-[#2E9E44] p-7 sm:p-10 text-white space-y-4 shadow-md">
-          <span className="inline-block rounded-full bg-[#FFD447] text-[#14532D] px-3 py-1 text-xs font-extrabold">
-            ABOUT &amp; PROSPECTUS 2026 • THE HIND GURU ACADEMY
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold">
-            About {HIND_GURU_SITE_DATA.brand.name}
-          </h1>
-          <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-            {HIND_GURU_SITE_DATA.about.summary}
-          </p>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <p className="text-xs text-[#FFD447] font-bold">
-              Founder &amp; Managing Director: {founder.name} ({founder.degrees.join(" • ")})
-            </p>
-            <a
-              href="/docs/hind-guru-prospectus-2026.pdf"
-              download="The-Hind-Guru-Academy-Prospectus-2026.pdf"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#1E7330] hover:bg-[#ECF8EE] transition shadow-sm"
-            >
-              <FileDown className="h-4 w-4" /> Download Prospectus 2026 (PDF)
-            </a>
-          </div>
-        </div>
+      <PageHero
+        crumb="About Us"
+        eyebrow="About & Prospectus 2026"
+        title="About The Hind Guru Academy"
+        description={HIND_GURU_SITE_DATA.about.summary}
+        actions={
+          <a
+            href="/docs/hind-guru-prospectus-2026.pdf"
+            download="The-Hind-Guru-Academy-Prospectus-2026.pdf"
+            className="btn-primary"
+          >
+            <FileDown className="h-4 w-4" /> Download Prospectus 2026
+          </a>
+        }
+      >
+        <p className="text-sm font-semibold text-slate-600">
+          Founder &amp; Managing Director: <span className="text-[#1E7330]">{founder.name}</span>{" "}
+          <span className="text-slate-400">({founder.degrees.join(" • ")})</span>
+        </p>
+      </PageHero>
+
+      <div className="container-page py-12 sm:py-16 space-y-8 sm:space-y-10">
 
         {/* Vision & Mission */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -50,12 +55,12 @@ export default function AboutPage() {
           <div className="rounded-2xl border border-slate-200 bg-[#F8FAF8] p-6 space-y-4">
             <div className="flex items-center gap-2">
               <Building2 className="h-5 w-5 text-[#2E9E44]" />
-              <h2 className="text-xl font-extrabold text-[#0F172A]">Separate Girls &amp; Boys Campuses</h2>
+              <h2 className="text-xl font-extrabold text-[#01202B]">Separate Girls &amp; Boys Campuses</h2>
             </div>
             <div className="space-y-3">
               {campuses.map((c) => (
                 <div key={c.label} className="rounded-xl bg-white border border-slate-200 p-4">
-                  <div className="text-xs font-extrabold text-[#1E7330] uppercase">{c.label}</div>
+                  <div className="text-[13px] font-semibold text-[#1E7330]">{c.label}</div>
                   <div className="text-sm font-semibold text-slate-700 mt-1">{c.address}</div>
                 </div>
               ))}
@@ -75,7 +80,7 @@ export default function AboutPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-[#2E9E44]" />
-                <h2 className="text-xl font-extrabold text-[#0F172A]">{hostel.name}</h2>
+                <h2 className="text-xl font-extrabold text-[#01202B]">{hostel.name}</h2>
               </div>
               <span className="rounded-full bg-[#2E9E44] px-3 py-0.5 text-[10px] font-extrabold text-white">
                 {hostel.subtitle}
@@ -85,14 +90,14 @@ export default function AboutPage() {
               <div className="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1">
                 <div className="font-extrabold text-[#1E7330]">Campus for Girls</div>
                 <div className="text-slate-600">{hostel.girls.address}</div>
-                <div className="font-bold text-[#0F172A]">
+                <div className="font-bold text-[#01202B]">
                   {hostel.girls.contactPerson}: {hostel.girls.phone}
                 </div>
               </div>
               <div className="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1">
                 <div className="font-extrabold text-[#1E7330]">Campus for Boys</div>
                 <div className="text-slate-600">{hostel.boys.address}</div>
-                <div className="font-bold text-[#0F172A]">
+                <div className="font-bold text-[#01202B]">
                   {hostel.boys.contactPerson}: {hostel.boys.phone}
                 </div>
               </div>
@@ -113,7 +118,7 @@ export default function AboutPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 space-y-5 shadow-sm">
           <div className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-[#2E9E44]" />
-            <h2 className="text-xl font-extrabold text-[#0F172A]">
+            <h2 className="text-xl font-extrabold text-[#01202B]">
               Hind Guru Group of Institutions &amp; 8 Branches
             </h2>
           </div>
@@ -128,7 +133,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
             {branches.map((b) => (
               <div key={b.city} className="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
-                <div className="flex items-center gap-1 text-xs font-extrabold text-[#0F172A]">
+                <div className="flex items-center gap-1 text-xs font-extrabold text-[#01202B]">
                   <MapPin className="h-3.5 w-3.5 text-[#2E9E44] shrink-0" /> {b.city}
                 </div>
                 <div className="text-[11px] text-slate-600 leading-snug">{b.address}</div>
@@ -139,7 +144,7 @@ export default function AboutPage() {
 
         {/* Core Values */}
         <div className="rounded-2xl border border-slate-200 bg-white p-7 space-y-4 shadow-sm">
-          <h2 className="text-xl font-extrabold text-[#0F172A]">
+          <h2 className="text-xl font-extrabold text-[#01202B]">
             Core Values &amp; Educational Philosophy
           </h2>
           <p className="text-sm text-slate-700 leading-relaxed">{HIND_GURU_SITE_DATA.about.philosophy}</p>

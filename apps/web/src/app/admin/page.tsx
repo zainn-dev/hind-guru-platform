@@ -33,14 +33,12 @@ export default function AdminPortalPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="glass-indigo rounded-3xl p-8 text-white">
-        <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1 text-xs font-extrabold">
-          ADMIN & SUPER ADMIN CONTROL CENTER
-        </span>
-        <h1 className="text-3xl font-extrabold mt-2">Platform Governance & Catalog</h1>
-        <p className="text-sm text-white/80">
-          RBAC-protected on backend (`/api/v1/admin/*`). Manage courses, batches, users, and audit logs.
+    <div className="container-page py-10 sm:py-12 space-y-8">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_16px_rgba(1,32,43,0.06)] sm:p-8">
+        <span className="text-sm font-semibold text-[#1E7330]">Admin &amp; Super Admin control centre</span>
+        <h1 className="mt-1 text-3xl font-semibold text-[#01202B]">Platform Governance &amp; Catalog</h1>
+        <p className="mt-1 text-sm text-slate-600">
+          Manage courses, batches, faculty, users and audit logs from one secure dashboard.
         </p>
       </div>
 
@@ -48,26 +46,26 @@ export default function AdminPortalPage() {
         {[
           ["Courses", String(coursesCount)],
           ["Faculty Gurus", "10"],
-          ["Active Mode", "Live + Offline Sync"],
-          ["Security", "JWT + RBAC"],
+          ["Programs", "6 Streams"],
+          ["Campuses", "8 Centres"],
         ].map(([k, v]) => (
-          <div key={k} className="glass-card rounded-3xl p-5">
+          <div key={k} className="rounded-2xl border border-slate-200 bg-[#F8F8F8] p-5">
             <div className="text-xs font-bold text-slate-500">{k}</div>
-            <div className="text-2xl font-extrabold text-[#1E7330] mt-1">{v}</div>
+            <div className="text-xl sm:text-2xl font-extrabold text-[#1E7330] mt-1">{v}</div>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="glass-card rounded-3xl p-6 space-y-4">
-          <h2 className="text-lg font-extrabold text-[#101828]">Publish New Course Batch</h2>
+        <div className="rounded-2xl border border-slate-200 bg-[#F8F8F8] p-6 space-y-4">
+          <h2 className="text-lg font-extrabold text-[#01202B]">Publish New Course Batch</h2>
           <form onSubmit={handleCreateCourse} className="space-y-3">
             <input
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Course Title (e.g. NEET Crash Course 2027)"
-              className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
+              className="field"
             />
             <textarea
               required
@@ -75,17 +73,17 @@ export default function AdminPortalPage() {
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="Course overview & target audience..."
-              className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm"
+              className="field"
             />
             {status && <div className="text-xs font-bold text-[#2E9E44]">{status}</div>}
-            <button type="submit" className="rounded-xl bg-[#2E9E44] px-5 py-2.5 text-xs font-extrabold text-white">
+            <button type="submit" className="btn-primary">
               Create & Publish Course
             </button>
           </form>
         </div>
 
-        <div className="glass-card rounded-3xl p-6 space-y-4">
-          <h2 className="text-lg font-extrabold text-[#101828] flex items-center gap-2">
+        <div className="rounded-2xl border border-slate-200 bg-[#F8F8F8] p-6 space-y-4">
+          <h2 className="text-lg font-extrabold text-[#01202B] flex items-center gap-2">
             <ShieldAlert className="h-5 w-5 text-[#1E7330]" /> Super Admin Audit & Role Matrix
           </h2>
           <div className="space-y-2 text-xs">
@@ -93,13 +91,13 @@ export default function AdminPortalPage() {
               ["STUDENT", "Enrolled learning, tests, Guru AI, Connect, Quick Meet"],
               ["FACULTY", "Assigned courses, student doubts inbox, Quick Meet slots"],
               ["ADMIN", "Course catalog, test series, enrollments & reports"],
-              ["SUPER_ADMIN", "Admin accounts, RBAC matrix, system health & audit logs"],
+              ["SUPER_ADMIN", "Admin accounts, role permissions, system health & audit logs"],
             ].map(([role, perm]) => (
-              <div key={role} className="flex items-center justify-between rounded-xl bg-white p-3">
+              <div key={role} className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-xl bg-[#F8FAF8] border border-slate-200 p-3">
                 <span className="font-extrabold text-[#1E7330] inline-flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5" /> {role}
                 </span>
-                <span className="text-slate-600 text-right">{perm}</span>
+                <span className="text-slate-600 sm:text-right">{perm}</span>
               </div>
             ))}
           </div>

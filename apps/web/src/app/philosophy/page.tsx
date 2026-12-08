@@ -1,20 +1,25 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { CheckCircle2 } from "lucide-react";
+import { PageHero } from "../../components/PageHero";
+
+export const metadata: Metadata = {
+  title: "Our Philosophy",
+  description: "The educational philosophy and core values of The Hind Guru Academy.",
+};
 
 export default function PhilosophyPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="glass-indigo rounded-3xl p-8 text-white space-y-3">
-        <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1 text-xs font-extrabold">
-          OUR PHILOSOPHY • THEHINDGURU.COM
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold">Our Educational Philosophy</h1>
-        <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-          {HIND_GURU_SITE_DATA.about.philosophy}
-        </p>
-      </div>
+    <>
+    <PageHero
+      crumb="Philosophy"
+      eyebrow="Our Philosophy"
+      title="Our Educational Philosophy"
+      description={HIND_GURU_SITE_DATA.about.philosophy}
+    />
+    <div className="container-page py-12 sm:py-16 space-y-6">
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="glass-card rounded-3xl p-6 space-y-2">
@@ -38,7 +43,7 @@ export default function PhilosophyPage() {
       </div>
 
       <div className="glass-card rounded-3xl p-7 space-y-3">
-        <h2 className="text-xl font-extrabold text-[#162230]">Core Values</h2>
+        <h2 className="text-xl font-extrabold text-[#01202B]">Core Values</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {HIND_GURU_SITE_DATA.about.coreValues.map((v) => (
             <div key={v} className="flex items-start gap-2.5 text-sm text-slate-700">
@@ -54,5 +59,6 @@ export default function PhilosophyPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -14,24 +14,27 @@
   --hg-bg: #FFFFFF;
   --hg-surface-muted: #F8FAF8;
   --hg-border: #E2E8F0;
-  --hg-heading: #0F172A;
-  --hg-paragraph: #475569;
+  --hg-heading: #01202B;
+  --hg-paragraph: #344E5A;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Fixed header (32px notice strip + 64px navbar) — keeps anchor jumps from hiding under it */
+  scroll-padding-top: 108px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: #FFFFFF;
   color: var(--hg-heading);
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-poppins), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 /* Crisp Academic White Canvas (Zero Glassmorphism) */
@@ -50,24 +53,20 @@ h1, h2, h3, h4, .font-display {
   position: relative;
   background-color: #FFFFFF;
   border: 1px solid #E2E8F0;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .glass-card-hover {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-  will-change: transform;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .glass-card-hover:hover {
-  transform: translate3d(0, -3px, 0);
-  box-shadow: 0 12px 28px rgba(46, 158, 68, 0.12);
-  border-color: #2E9E44;
+  border-color: #CBD5E1;
+  box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.18);
 }
 
 .glass-indigo {
   position: relative;
   background: linear-gradient(135deg, #1E7330 0%, #2E9E44 100%);
   border: 1px solid #166534;
-  box-shadow: 0 12px 28px rgba(30, 115, 48, 0.16);
 }
 
 .shimmer-card {
@@ -79,14 +78,144 @@ h1, h2, h3, h4, .font-display {
 .card-3d {
   background-color: #FFFFFF;
   border: 1px solid #E2E8F0;
-  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.07);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
-  will-change: transform;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .card-3d:hover {
-  transform: translate3d(0, -4px, 0);
+  border-color: #CBD5E1;
+  box-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.22);
+}
+
+@layer components {
+/* ---------- Shared design-system primitives ---------- */
+
+/* Small uppercase label above section / page titles */
+/* Plain text label — no pill, no dot (quiet, editorial) */
+/* Small tag, like Vedantu's "JEE MAIN 2027" / "Popular Courses" labels */
+.eyebrow {
+  display: inline-block;
+  border-radius: 6px;
+  background-color: #FFF4CC;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #6B4E00;
+}
+.eyebrow-invert {
+  background-color: rgba(255, 212, 71, 0.18);
+  color: #FFD447;
+}
+
+/* Consistent vertical rhythm for page sections */
+.section {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+@media (min-width: 640px) {
+  .section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.container-page {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .container-page {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.btn-primary {
+  background-color: #2E9E44;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #1E7330;
+}
+.btn-primary:hover {
+  background-color: #1E7330;
+}
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #01202B;
+  border: 1px solid #DDE3E6;
+}
+.btn-secondary:hover {
+  border-color: #94A3B8;
+  background-color: #F8FAFC;
+}
+.btn-accent {
+  background-color: #FFD447;
+  color: #14532D;
+}
+.btn-accent:hover {
+  background-color: #F5C518;
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  color: #01202B;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder {
+  color: #94A3B8;
+}
+.field:focus {
+  outline: none;
   border-color: #2E9E44;
-  box-shadow: 0 16px 32px -8px rgba(46, 158, 68, 0.16);
+  box-shadow: 0 0 0 3px rgba(46, 158, 68, 0.15);
+}
+}
+
+/* Vedantu-style type: Poppins tops out at semibold for headings & UI. */
+.font-bold,
+.font-extrabold,
+.font-black {
+  font-weight: 600;
+}
+
+/* Accessible keyboard focus ring everywhere */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #2E9E44;
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -97,9 +226,358 @@ h1, h2, h3, h4, .font-display {
   scrollbar-width: none;
 }
 
+/* ============================================================
+   Brand preloader — "Hind Guru" hand-written by a pencil
+   Timeline (seconds from first paint):
+   0.1 eyebrow • 0.3–2.4 letters traced + inked • 0.1–2.7 pencil
+   2.3 highlighter swoosh • 2.35 ACADEMY • 2.6–3.0 tagline words
+   ============================================================ */
+.hg-pre {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(ellipse at 50% 46%, rgba(236, 248, 238, 0.95) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(90deg, transparent calc(8% - 1px), rgba(239, 68, 68, 0.28) calc(8% - 1px), rgba(239, 68, 68, 0.28) 8%, transparent 8%),
+    repeating-linear-gradient(180deg, transparent 0 35px, rgba(46, 158, 68, 0.1) 35px 36px);
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), box-shadow 0.85s ease;
+  will-change: transform;
+}
+.hg-pre.is-exit {
+  transform: translate3d(0, -100%, 0);
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+}
+.hg-pre-inner {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+.hg-pre.is-exit .hg-pre-inner {
+  opacity: 0;
+  transform: translateY(-30px) scale(0.97);
+}
+
+.hg-pre-eyebrow {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #64748B;
+  animation: hg-fade-up 0.6s ease 0.1s both;
+}
+
+.hg-pre-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hg-pre-word {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 150px;
+  font-weight: 800;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.hg-pre-letter {
+  stroke: #1E7330;
+  stroke-width: 2.5px;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  fill-opacity: 0;
+  animation-name: hg-draw, hg-ink;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1), ease;
+  animation-fill-mode: both;
+}
+@keyframes hg-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes hg-ink {
+  to { fill-opacity: 1; }
+}
+
+.hg-pre-underline {
+  fill: none;
+  stroke: #FFD447;
+  stroke-width: 12px;
+  stroke-linecap: round;
+  stroke-dasharray: 820;
+  stroke-dashoffset: 820;
+  opacity: 0.95;
+  animation: hg-draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) 2.3s both;
+}
+
+.hg-pre-pencil {
+  filter: drop-shadow(6px 10px 6px rgba(15, 23, 42, 0.22));
+  animation: hg-pencil-travel 2.6s linear 0.1s both;
+}
+.hg-pre-pencil-bob {
+  animation: hg-pencil-bob 0.22s ease-in-out 0.3s 11 alternate both;
+}
+@keyframes hg-pencil-travel {
+  0%   { transform: translate(60px, 40px); opacity: 0; }
+  8%   { transform: translate(110px, 165px); opacity: 1; }
+  85%  { transform: translate(890px, 165px); opacity: 1; }
+  100% { transform: translate(1030px, 20px); opacity: 0; }
+}
+@keyframes hg-pencil-bob {
+  from { transform: translate(-4px, -42px) rotate(-4deg); }
+  to   { transform: translate(6px, 24px) rotate(4deg); }
+}
+
+.hg-pre-academy {
+  margin-top: -0.25rem;
+  padding-left: 0.6em; /* balances the trailing letter-spacing */
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: clamp(14px, 2.6vw, 20px);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1E7330;
+  animation: hg-track 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.35s both;
+}
+@keyframes hg-track {
+  from { opacity: 0; letter-spacing: 0.1em; }
+  to   { opacity: 1; letter-spacing: 0.6em; }
+}
+
+.hg-pre-tag {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 700;
+  color: #01202B;
+}
+.hg-pre-tag span {
+  display: inline-block;
+  animation: hg-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.hg-pre-tag span:last-child {
+  color: #2E9E44;
+}
+@keyframes hg-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hg-pre-bar {
+  margin: 1.75rem auto 0;
+  width: min(260px, 70%);
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #E2E8F0;
+  overflow: hidden;
+}
+.hg-pre-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2E9E44, #FFD447);
+  animation: hg-bar 3.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes hg-bar {
+  to { width: 100%; }
+}
+.hg-pre-hint {
+  margin-top: 0.75rem;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94A3B8;
+  animation: hg-fade-up 0.6s ease 0.4s both;
+}
+@keyframes hg-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   2D doodles & character motion (.dd-*) — used by Doodle + AuthScenes
+   ============================================================ */
+.dd-pulse, .dd-twinkle, .dd-plane, .dd-sway, .dd-breathe, .dd-blink, .dd-wave, .dd-steam,
+.dd-confetti, .dd-float-sm, .dd-flag, .dd-shadow, .dd-jump, .dd-cheer, .dd-pony, .dd-tassel,
+.dd-float, .dd-spin, .dd-wiggle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.dd-pulse     { animation: dd-pulse 3s ease-in-out infinite alternate; }
+.dd-twinkle   { animation: dd-twinkle 1.6s ease-in-out infinite alternate; }
+.dd-plane     { animation: dd-plane 4s ease-in-out infinite alternate; }
+.dd-sway      { animation: dd-sway 3.2s ease-in-out infinite alternate; }
+.dd-breathe   { animation: dd-breathe 2.4s ease-in-out infinite alternate; }
+.dd-blink     { animation: dd-blink 4.2s ease-in-out infinite; }
+.dd-wave      { animation: dd-wave 2.6s ease-in-out infinite; }
+.dd-steam     { animation: dd-steam 1.8s ease-out infinite; }
+.dd-confetti  { animation: dd-confetti 3.6s linear infinite; }
+.dd-float-sm  { animation: dd-float-sm 2s ease-in-out infinite alternate; }
+.dd-flag      { animation: dd-flag 0.9s ease-in-out infinite alternate; }
+.dd-jump      { animation: dd-jump 0.55s cubic-bezier(0.33, 0, 0.67, 1) infinite alternate; }
+.dd-shadow    { animation: dd-shadow 0.55s cubic-bezier(0.33, 0, 0.67, 1) infinite alternate; }
+.dd-cheer     { animation: dd-cheer 0.55s ease-in-out infinite alternate; }
+.dd-pony      { animation: dd-pony 0.55s ease-in-out infinite alternate; }
+.dd-tassel    { animation: dd-tassel 0.8s ease-in-out infinite alternate; }
+.dd-float     { animation: dd-float 4.5s ease-in-out infinite alternate; }
+.dd-spin      { animation: dd-spin 22s linear infinite; }
+.dd-wiggle    { animation: dd-wiggle 2.8s ease-in-out infinite alternate; }
+
+@keyframes dd-pulse    { to { transform: scale(1.08); } }
+@keyframes dd-twinkle  { from { transform: scale(0.7) rotate(-10deg); opacity: 0.55; } to { transform: scale(1.1) rotate(10deg); opacity: 1; } }
+@keyframes dd-plane    { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(34px, -10px) rotate(6deg); } }
+@keyframes dd-sway     { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes dd-breathe  { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+@keyframes dd-blink    { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
+@keyframes dd-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-18deg); }
+  30% { transform: rotate(6deg); }
+  45% { transform: rotate(-14deg); }
+}
+@keyframes dd-steam {
+  0%   { opacity: 0; transform: translateY(4px); }
+  40%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes dd-confetti {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(300px) rotate(540deg); opacity: 0; }
+}
+@keyframes dd-float-sm { to { transform: translateY(-4px); } }
+@keyframes dd-flag     { from { transform: scaleX(1) skewY(0deg); } to { transform: scaleX(0.9) skewY(-4deg); } }
+@keyframes dd-jump     { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes dd-shadow   { from { transform: scaleX(1); opacity: 0.15; } to { transform: scaleX(0.7); opacity: 0.08; } }
+@keyframes dd-cheer    { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@keyframes dd-pony     { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes dd-tassel   { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes dd-float    { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-10px) rotate(6deg); } }
+@keyframes dd-spin     { to { transform: rotate(360deg); } }
+@keyframes dd-wiggle   { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+/* Floating info cards around illustrations */
+.dd-card {
+  animation: dd-card 3.4s ease-in-out infinite alternate;
+}
+@keyframes dd-card { to { transform: translateY(-7px); } }
+
+/* ============================================================
+   Footer wordmark — a pencil writes "HIND GURU" on a 10s loop:
+   letters trace + fill one by one, pencil swooshes an underline,
+   everything holds, then erases letter by letter and starts again.
+   ============================================================ */
+.hg-ft-word {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 230px;
+  font-weight: 800;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.hg-ft-letter {
+  stroke: rgba(255, 212, 71, 0.6);
+  stroke-width: 2px;
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  fill-opacity: 0;
+  animation: hg-ft-letter 10s cubic-bezier(0.45, 0, 0.3, 1) infinite both;
+}
+@keyframes hg-ft-letter {
+  0%        { stroke-dashoffset: 2200; fill-opacity: 0; opacity: 1; }
+  9%        { stroke-dashoffset: 0; fill-opacity: 0; }
+  15%       { fill-opacity: 0.22; }
+  70%       { stroke-dashoffset: 0; fill-opacity: 0.22; opacity: 1; }
+  77%, 100% { stroke-dashoffset: 0; fill-opacity: 0.22; opacity: 0; }
+}
+
+.hg-ft-underline {
+  fill: none;
+  stroke: #FFD447;
+  stroke-width: 9px;
+  stroke-linecap: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  opacity: 0.75;
+  animation: hg-ft-underline 10s ease-in-out infinite both;
+}
+@keyframes hg-ft-underline {
+  0%, 29%   { stroke-dashoffset: 1400; opacity: 0.75; }
+  38%       { stroke-dashoffset: 0; }
+  70%       { stroke-dashoffset: 0; opacity: 0.75; }
+  77%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.hg-ft-pencil {
+  filter: drop-shadow(8px 12px 8px rgba(0, 0, 0, 0.35));
+  animation: hg-ft-pencil 10s linear infinite both;
+}
+/* x positions = centre of each glyph, timed to that letter's draw */
+@keyframes hg-ft-pencil {
+  0%        { transform: translate(-40px, 40px); opacity: 0; }
+  2%        { transform: translate(70px, 130px); opacity: 1; }
+  4.5%      { transform: translate(135px, 130px); }
+  7.7%      { transform: translate(256px, 130px); }
+  10.9%     { transform: translate(379px, 130px); }
+  14.1%     { transform: translate(551px, 130px); }
+  17.3%     { transform: translate(785px, 130px); }
+  20.5%     { transform: translate(955px, 130px); }
+  23.7%     { transform: translate(1112px, 130px); }
+  26.9%     { transform: translate(1268px, 130px); }
+  29%       { transform: translate(1340px, 238px); }
+  38%       { transform: translate(70px, 238px); opacity: 1; }
+  42%, 100% { transform: translate(-90px, 150px); opacity: 0; }
+}
+.hg-ft-pencil-bob {
+  animation: hg-ft-bob 10s ease-in-out infinite both;
+}
+/* scribbling only while letters are being written (2%–28%) */
+@keyframes hg-ft-bob {
+  0%, 28%, 100% { transform: translate(0, 0) rotate(0deg); }
+  3%, 6.2%, 9.4%, 12.6%, 15.8%, 19%, 22.2%, 25.4% { transform: translate(-4px, 38px) rotate(3deg); }
+  4.6%, 7.8%, 11%, 14.2%, 17.4%, 20.6%, 23.8%, 27% { transform: translate(5px, -42px) rotate(-3deg); }
+}
+.hg-ft-paused * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .hg-pre * {
+    animation-delay: 0s !important;
+  }
+  [class*="dd-"] {
+    animation: none !important;
+  }
+  .hg-ft-letter,
+  .hg-ft-underline {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    fill-opacity: 0.22;
+  }
+  .hg-ft-pencil {
+    display: none;
+  }
+}
+
+/* Pages with a mobile sticky action bar (course detail) lift floating widgets above it. */
+@media (max-width: 1023px) {
+  html.has-bottom-bar {
+    --hg-bottom-bar: 68px;
+  }
+  html.has-bottom-bar body {
+    padding-bottom: var(--hg-bottom-bar);
   }
 }

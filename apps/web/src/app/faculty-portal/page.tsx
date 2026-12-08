@@ -9,39 +9,37 @@ export default function FacultyPortalPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="glass-indigo rounded-3xl p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_16px_rgba(1,32,43,0.06)] sm:flex-row sm:items-center sm:p-8">
         <div>
-          <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1 text-xs font-extrabold">
-            FACULTY PORTAL • ROLE-PROTECTED
-          </span>
-          <h1 className="text-3xl font-extrabold mt-2">Mr. Razi Akhtar — Faculty Workspace</h1>
-          <p className="text-sm text-white/80">Manage assigned batches, student doubts, study notes, and Quick Meet slots.</p>
+          <span className="text-sm font-semibold text-[#1E7330]">Faculty portal · role-protected</span>
+          <h1 className="mt-1 text-3xl font-semibold text-[#01202B]">Mr. Razi Akhtar — Faculty Workspace</h1>
+          <p className="mt-1 text-sm text-slate-600">Manage assigned batches, student doubts, study notes, and Quick Meet slots.</p>
         </div>
-        <Link href="/guru-connect" className="rounded-2xl bg-white text-[#1E7330] px-5 py-2.5 text-xs font-extrabold">
+        <Link href="/guru-connect" className="btn-primary shrink-0">
           Open Doubt Inbox
         </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="glass-card rounded-3xl p-6 space-y-2">
+        <div className="rounded-2xl border border-slate-200 bg-[#F8F8F8] p-6 space-y-2">
           <BookOpen className="h-6 w-6 text-[#1E7330]" />
           <div className="font-extrabold text-lg">Assigned Batches (3)</div>
           <p className="text-xs text-slate-600">NEET-UG 1-Year, IIT-JEE 2-Year & Knowledge Train Program.</p>
         </div>
-        <div className="glass-card rounded-3xl p-6 space-y-2">
+        <div className="rounded-2xl border border-slate-200 bg-[#F8F8F8] p-6 space-y-2">
           <MessageSquare className="h-6 w-6 text-[#1E7330]" />
           <div className="font-extrabold text-lg">Pending Doubts (4)</div>
           <p className="text-xs text-slate-600">Respond to assigned students securely in Guru Connect.</p>
         </div>
-        <div className="glass-card rounded-3xl p-6 space-y-2">
+        <div className="rounded-2xl border border-slate-200 bg-[#F8F8F8] p-6 space-y-2">
           <Calendar className="h-6 w-6 text-[#1E7330]" />
           <div className="font-extrabold text-lg">Quick Meet Slots</div>
           <p className="text-xs text-slate-600">2 upcoming 1-on-1 doubt mentoring sessions scheduled.</p>
         </div>
       </div>
 
-      <div className="glass-card rounded-3xl p-6 space-y-4">
-        <h2 className="text-lg font-extrabold text-[#101828] flex items-center gap-2">
+      <div className="rounded-2xl border border-slate-200 bg-[#F8F8F8] p-6 space-y-4">
+        <h2 className="text-lg font-extrabold text-[#01202B] flex items-center gap-2">
           <UploadCloud className="h-5 w-5 text-[#1E7330]" /> Upload Lecture / Study Material
         </h2>
         <div className="flex flex-wrap gap-3">

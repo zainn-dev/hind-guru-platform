@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -10,17 +10,20 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
+  FileDown,
   FileText,
   GraduationCap,
   Image as ImageIcon,
+  Mail,
   MessageSquare,
   Phone,
-  Play,
   Search,
+  Sparkles,
+  Trophy,
   UserCircle2,
-  Users,
   Video,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { BrandLogo } from "./BrandLogo";
@@ -33,26 +36,106 @@ import {
   type StoredSession,
 } from "../lib/webClient";
 
+const PROSPECTUS_PDF = "/docs/hind-guru-prospectus-2026.pdf";
+
+type MenuItem = { label: string; href: string; sub?: string; icon?: LucideIcon };
+type NavEntry = { label: string; href: string; items?: MenuItem[]; wide?: boolean };
+
+/** Same menu as thehindguru.com, kept in one place for desktop + mobile. */
+const NAV: NavEntry[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "About Us",
+    href: "/about",
+    items: [
+      { label: "About the Academy", href: "/about", sub: "Vision, campuses & hostel", icon: GraduationCap },
+      { label: "Our Philosophy", href: "/philosophy", sub: "How we teach", icon: BookOpen },
+      { label: "Results & Achievers", href: "/results", sub: "NEET, JEE & board toppers", icon: Trophy },
+      { label: "Prospectus 2026", href: PROSPECTUS_PDF, sub: "Download PDF", icon: FileDown },
+    ],
+  },
+  {
+    label: "Courses",
+    href: "/courses",
+    wide: true,
+    items: [
+      { label: "NEET-UG", href: "/courses?category=NEET", sub: "Medical entrance", icon: Award },
+      { label: "IIT-JEE (Mains & Adv.)", href: "/courses?category=IIT_JEE", sub: "Engineering entrance", icon: GraduationCap },
+      { label: "Foundation", href: "/courses?category=FOUNDATION", sub: "Class 8th, 9th & 10th", icon: BookOpen },
+      { label: "CUET & CLAT", href: "/courses?category=CUET_CLAT", sub: "Central universities & NLUs", icon: FileText },
+      { label: "UPSC Civil Services", href: "/courses?category=UPSC", sub: "GS + CSAT foundation", icon: Award },
+      { label: "All Courses", href: "/courses", sub: "Complete catalogue", icon: ArrowRight },
+    ],
+  },
+  { label: "Faculty", href: "/faculty" },
+  { label: "Gallery", href: "/gallery" },
+  {
+    label: "Old Paper & Tests",
+    href: "/test-series",
+    items: [
+      { label: "IIT Test Series", href: "/test-series/iit-jee-mains-sprint-demo-01", icon: FileText },
+      { label: "NEET Test Series", href: "/test-series/neet-grand-mock-demo-01", icon: FileText },
+      { label: "Daily Practice Quiz", href: "/#daily-quiz", icon: Sparkles },
+      { label: "HGST Scholarship Test", href: "/scholarship", icon: Trophy },
+      { label: "Study Materials & PYQs", href: "/study-materials", icon: BookOpen },
+      { label: "Live Classes", href: "/live-classes", icon: Video },
+      { label: "Guru Connect", href: "/guru-connect", icon: MessageSquare },
+      { label: "Quick Meet", href: "/guru-quick-meet", icon: Calendar },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
+];
+
 const QUICK_SEARCH_CHIPS = [
   { label: "NEET-UG", query: "NEET" },
   { label: "IIT-JEE", query: "JEE" },
   { label: "Knowledge Train", query: "Knowledge Train" },
   { label: "CUET & CLAT", query: "CUET" },
-  { label: "Physics Faculty", query: "Physics" },
+  { label: "Physics", query: "Physics" },
   { label: "Test Series", query: "Test" },
 ];
 
 const QUICK_PAGES = [
-  { title: "Insta Video Reels Gallery", sub: "60s concept reels & campus tours", href: "/video-gallery", icon: Play },
-  { title: "Campus Photo Gallery", sub: "Okhla, South Ex & Shamli visuals", href: "/gallery", icon: ImageIcon },
-  { title: "IIT & NEET Test Series", sub: "Timed NTA-pattern mock exams", href: "/test-series", icon: FileText },
-  { title: "Live Classes Schedule", sub: "Join live & recorded lectures", href: "/live-classes", icon: Video },
-  { title: "Study Materials & Old Papers", sub: "PYQs & NCERT revision notes", href: "/study-materials", icon: BookOpen },
-  { title: "Guru Quick Meet (1-on-1)", sub: "Book a mentor slot", href: "/guru-quick-meet", icon: Calendar },
+  { title: "HGST Scholarship Test", sub: "Up to 100% scholarship", href: "/scholarship", icon: Trophy },
+  { title: "Photo Gallery", sub: "Okhla & Shamli campuses", href: "/gallery", icon: ImageIcon },
+  { title: "IIT & NEET Test Series", sub: "Timed NTA-pattern mocks", href: "/test-series", icon: FileText },
+  { title: "Live Classes", sub: "Live & recorded lectures", href: "/live-classes", icon: Video },
+  { title: "Study Materials & Old Papers", sub: "PYQs & NCERT notes", href: "/study-materials", icon: BookOpen },
+  { title: "Guru Quick Meet", sub: "Book a 1-on-1 mentor slot", href: "/guru-quick-meet", icon: Calendar },
 ];
+
+const isExternal = (href: string) => href.endsWith(".pdf");
+
+function MenuLink({ item, onNavigate }: { item: MenuItem; onNavigate?: () => void }) {
+  const Icon = item.icon;
+  const body = (
+    <>
+      {Icon && (
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition group-hover/item:bg-[#ECF8EE] group-hover/item:text-[#1E7330]">
+          <Icon className="h-4 w-4" />
+        </span>
+      )}
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold text-slate-800 group-hover/item:text-[#1E7330]">{item.label}</span>
+        {item.sub && <span className="block text-xs text-slate-500">{item.sub}</span>}
+      </span>
+    </>
+  );
+  const cls = `group/item flex gap-3 rounded-lg px-2.5 py-2 transition hover:bg-slate-50 ${item.sub ? "items-start" : "items-center"}`;
+  return isExternal(item.href) ? (
+    <a href={item.href} target="_blank" rel="noreferrer" className={cls} onClick={onNavigate}>
+      {body}
+    </a>
+  ) : (
+    <Link href={item.href} className={cls} onClick={onNavigate}>
+      {body}
+    </Link>
+  );
+}
 
 export function Navbar() {
   const router = useRouter();
+  const pathname = usePathname() || "/";
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
@@ -63,7 +146,8 @@ export function Navbar() {
 
   useEffect(() => {
     setSession(getSavedSession());
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -81,18 +165,22 @@ export function Navbar() {
     };
   }, []);
 
+  // Close the mobile drawer whenever the route changes.
   useEffect(() => {
-    if (searchOpen) {
-      setTimeout(() => inputRef.current?.focus(), 60);
-    }
+    setMobileOpen(false);
+    setOpenMobileGroup(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (searchOpen) setTimeout(() => inputRef.current?.focus(), 60);
   }, [searchOpen]);
 
   const liveMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) {
       return {
-        courses: FALLBACK_COURSES.slice(0, 3),
-        faculty: FALLBACK_FACULTY.slice(0, 3),
+        courses: FALLBACK_COURSES.slice(0, 4),
+        faculty: FALLBACK_FACULTY.slice(0, 4),
         tests: FALLBACK_TESTS.slice(0, 2),
         pages: QUICK_PAGES.slice(0, 4),
       };
@@ -110,11 +198,15 @@ export function Navbar() {
       tests: FALLBACK_TESTS.filter(
         (t) => t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
       ).slice(0, 3),
-      pages: QUICK_PAGES.filter(
-        (p) => p.title.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q)
-      ).slice(0, 4),
+      pages: QUICK_PAGES.filter((p) => p.title.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q)).slice(0, 4),
     };
   }, [searchQuery]);
+
+  const noResults =
+    liveMatches.courses.length === 0 &&
+    liveMatches.faculty.length === 0 &&
+    liveMatches.tests.length === 0 &&
+    liveMatches.pages.length === 0;
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,413 +233,264 @@ export function Navbar() {
       ? "/faculty-portal"
       : "/dashboard";
 
+  const isActive = (entry: NavEntry) => {
+    if (entry.href === "/") return pathname === "/";
+    const prefixes = [entry.href, ...(entry.items ?? []).map((i) => i.href.split("?")[0])].filter(
+      (h) => h !== "/" && !isExternal(h)
+    );
+    return prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  };
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setOpenMobileGroup(null);
+  };
+
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 w-full">
-        {/* Top Academic Notice Strip */}
-        <div className="bg-[#1E7330] text-white text-xs py-1.5 px-4">
-          <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-3 font-medium">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[11px] font-extrabold text-[#14532D]">
-                ADMISSIONS 2026–27
-              </span>
-              <span className="hidden sm:inline text-white/95">
-                {HIND_GURU_SITE_DATA.brand.scholarshipBanner}
-              </span>
-            </div>
-            <div className="flex items-center gap-4 text-white/95">
-              <a href="tel:+919206961786" className="inline-flex items-center gap-1 hover:text-[#FFD447] transition">
-                <Phone className="h-3.5 w-3.5" /> +91-9206961786
+      <header className="fixed inset-x-0 top-0 z-50 w-full">
+        {/* Announcement strip */}
+        <div className="h-8 bg-[#14532D] text-[12px] text-white/85">
+          <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <p className="min-w-0 truncate">
+              <span className="font-semibold text-[#FFD447]">Admissions open 2026–27</span>
+              <span className="hidden sm:inline"> · NEET, IIT-JEE &amp; Foundation · Up to 100% tuition scholarship (HGST)</span>
+            </p>
+            <div className="flex shrink-0 items-center gap-5">
+              <a href="tel:+919206961786" className="inline-flex items-center gap-1.5 hover:text-white transition">
+                <Phone className="h-3.5 w-3.5" /> +91 92069 61786
               </a>
-              <a href="mailto:info@thehindguru.com" className="hidden md:inline hover:text-[#FFD447] transition">
-                info@thehindguru.com
+              <a
+                href={`mailto:${HIND_GURU_SITE_DATA.contact.email}`}
+                className="hidden lg:inline-flex items-center gap-1.5 hover:text-white transition"
+              >
+                <Mail className="h-3.5 w-3.5" /> {HIND_GURU_SITE_DATA.contact.email}
               </a>
             </div>
           </div>
         </div>
 
-        {/* Crisp Full-Width Academic White Navbar */}
-        <div className={`w-full bg-white border-b border-slate-200 transition-shadow duration-200 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
-          <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="h-[64px] flex items-center justify-between gap-3">
-              <Link href="/" className="shrink-0">
-                <BrandLogo className="h-10 w-auto" />
+        {/* Main bar */}
+        <div
+          className={`w-full border-b bg-white transition-[box-shadow,border-color] duration-200 ${
+            scrolled ? "border-transparent shadow-[0_1px_0_rgba(15,23,42,0.06),0_8px_24px_-12px_rgba(15,23,42,0.12)]" : "border-slate-200/80"
+          }`}
+        >
+          <nav aria-label="Main" className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+            <div className="flex h-16 items-center gap-6">
+              <Link href="/" className="shrink-0" aria-label="The Hind Guru Academy — Home">
+                <BrandLogo />
               </Link>
 
-              {/* Exact Menu from thehindguru.com */}
-              <div className="hidden xl:flex items-center gap-0.5 text-[13.5px] font-semibold text-[#162230]">
-                <Link href="/" className="px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition">
-                  Home
-                </Link>
+              {/* Desktop menu */}
+              <ul className="hidden xl:flex flex-1 items-center justify-center gap-1">
+                {NAV.map((entry) => {
+                  const active = isActive(entry);
+                  const linkCls = `relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[14px] font-medium transition ${
+                    active ? "text-[#1E7330]" : "text-slate-600 hover:text-slate-900"
+                  }`;
+                  const indicator = (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-3 -bottom-[13px] h-[2px] rounded-full bg-[#2E9E44] transition-opacity ${
+                        active ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  );
 
-                {/* About Us Dropdown */}
-                <div className="relative group">
-                  <Link
-                    href="/about"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
-                  >
-                    About Us <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
-                  </Link>
-                  <div className="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2.5 w-56">
-                    <div className="glass-card rounded-2xl p-2 space-y-1">
-                      <Link href="/about" className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-white/60 hover:bg-white text-xs font-bold text-[#162230]">
-                        About Us
+                  if (!entry.items) {
+                    return (
+                      <li key={entry.label}>
+                        <Link href={entry.href} className={linkCls} aria-current={active ? "page" : undefined}>
+                          {entry.label}
+                          {indicator}
+                        </Link>
+                      </li>
+                    );
+                  }
+
+                  return (
+                    <li key={entry.label} className="group relative">
+                      <Link href={entry.href} className={linkCls} aria-haspopup="true">
+                        {entry.label}
+                        <ChevronDown className="h-3.5 w-3.5 text-slate-400 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                        {indicator}
                       </Link>
-                      <Link href="/philosophy" className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-white/60 hover:bg-white text-xs font-bold text-[#162230]">
-                        Philosophy
-                      </Link>
-                      <Link href="/results" className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-white hover:bg-[#ECF8EE] text-xs font-bold text-[#162230]">
-                        Results &amp; Achievements
-                      </Link>
-                      <a
-                        href="/docs/hind-guru-prospectus-2026.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="shimmer-card block rounded-xl px-3.5 py-2.5 bg-[#ECF8EE] hover:bg-[#2E9E44] hover:text-white text-xs font-extrabold text-[#1E7330] transition"
+                      <div
+                        className={`invisible absolute top-full z-10 pt-3 opacity-0 translate-y-1 transition duration-150 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 ${
+                          entry.wide ? "left-1/2 -translate-x-1/2 w-[520px]" : "left-0 w-64"
+                        }`}
                       >
-                        Prospectus 2026 (PDF)
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Courses Mega-Menu */}
-                <div className="relative group">
-                  <Link
-                    href="/courses"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
-                  >
-                    Courses <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
-                  </Link>
-                  <div className="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2.5 w-[470px]">
-                    <div className="glass-card rounded-[24px] p-4 space-y-3">
-                      <div className="grid grid-cols-2 gap-2">
-                        {[
-                          { title: "NEET", sub: "Medical Entrance Coaching", href: "/courses?category=NEET", icon: Award },
-                          { title: "JEE (Mains & Advanced)", sub: "IIT-JEE Engineering Prep", href: "/courses?category=IIT_JEE", icon: GraduationCap },
-                          { title: "Foundation Course", sub: "Class 8th, 9th & 10th", href: "/courses?category=FOUNDATION", icon: BookOpen },
-                          { title: "CUET & CLAT", sub: "Central Universities & NLUs", href: "/courses?category=CUET_CLAT", icon: FileText },
-                          { title: "UPSC Civil Services", sub: "GS + CSAT Foundation", href: "/courses?category=UPSC", icon: Award },
-                          { title: "All Courses", sub: "View Complete Catalog", href: "/courses", icon: ArrowRight },
-                        ].map((item) => (
-                          <Link
-                            key={item.title}
-                            href={item.href}
-                            className="shimmer-card flex items-start gap-2.5 rounded-2xl p-2.5 bg-white/65 hover:bg-white transition"
-                          >
-                            <div className="h-9 w-9 rounded-full bg-[#2E9E44]/10 text-[#1E7330] flex items-center justify-center shrink-0">
-                              <item.icon className="h-4 w-4" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-extrabold text-[#162230]">{item.title}</div>
-                              <div className="text-[11px] text-[#667085]">{item.sub}</div>
-                            </div>
-                          </Link>
-                        ))}
+                        <div
+                          className={`rounded-xl border border-slate-200 bg-white p-2 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.25)] ${
+                            entry.wide ? "grid grid-cols-2 gap-0.5" : "space-y-0.5"
+                          }`}
+                        >
+                          {entry.items.map((item) => (
+                            <MenuLink key={item.label} item={item} />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
+                    </li>
+                  );
+                })}
+              </ul>
 
-                <Link href="/faculty" className="px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition">
-                  Faculty
-                </Link>
-
-                {/* Gallery Dropdown */}
-                <div className="relative group">
-                  <Link
-                    href="/gallery"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
-                  >
-                    Gallery <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
-                  </Link>
-                  <div className="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2.5 w-60">
-                    <div className="glass-card rounded-2xl p-2.5 space-y-1.5">
-                      <Link href="/gallery" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <ImageIcon className="h-4 w-4 text-[#1E7330]" /> Photo Gallery
-                      </Link>
-                      <Link href="/video-gallery" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Play className="h-4 w-4 text-[#1E7330]" /> Video Gallery (Reels)
-                      </Link>
-                      <Link href="/guru-shorts" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Video className="h-4 w-4 text-[#1E7330]" /> Guru Shorts
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Old Paper & Tests Dropdown */}
-                <div className="relative group">
-                  <Link
-                    href="/test-series"
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
-                  >
-                    Old Paper & Tests <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
-                  </Link>
-                  <div className="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute right-0 top-full pt-2.5 w-64">
-                    <div className="glass-card rounded-2xl p-2.5 space-y-1.5">
-                      <Link href="/test-series/iit-jee-mains-sprint-demo-01" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <FileText className="h-4 w-4 text-[#1E7330]" /> IIT Test Series
-                      </Link>
-                      <Link href="/test-series/neet-grand-mock-demo-01" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <FileText className="h-4 w-4 text-[#1E7330]" /> NEET Test Series
-                      </Link>
-                      <Link href="/study-materials" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <BookOpen className="h-4 w-4 text-[#1E7330]" /> Study Materials & Old Papers
-                      </Link>
-                      <Link href="/live-classes" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Video className="h-4 w-4 text-[#1E7330]" /> Live Classes
-                      </Link>
-                      <Link href="/guru-connect" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <MessageSquare className="h-4 w-4 text-[#1E7330]" /> Guru Connect
-                      </Link>
-                      <Link href="/guru-quick-meet" className="shimmer-card flex items-center gap-2.5 rounded-xl px-3.5 py-2 bg-white/65 hover:bg-white text-xs font-bold text-[#162230]">
-                        <Calendar className="h-4 w-4 text-[#1E7330]" /> Quick Meet
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                <Link href="/contact" className="px-3 py-2 rounded-full hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition">
-                  Contact
-                </Link>
-              </div>
-
-              {/* Right Actions */}
-              <div className="flex items-center gap-2">
-                {/* Impressive Spotlight Search Trigger Pill */}
+              {/* Actions */}
+              <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  aria-label="Open Spotlight Search"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#2E9E44]/15 bg-white/80 px-3 sm:px-3.5 py-2 text-xs font-semibold text-[#1E7330] hover:bg-white hover:border-[#2E9E44]/35 shadow-sm transition"
+                  aria-label="Search (Ctrl + K)"
+                  title="Search (Ctrl + K)"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm text-slate-500 transition hover:border-slate-300 hover:text-slate-800"
                 >
-                  <Search className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline text-slate-500">Search...</span>
-                  <kbd className="hidden lg:inline-block rounded-md bg-[#2E9E44]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#1E7330]">
-                    ⌘K
+                  <Search className="h-4 w-4" />
+                  <span className="hidden 2xl:inline pr-6">Search</span>
+                  <kbd className="hidden 2xl:inline rounded border border-slate-200 bg-slate-50 px-1.5 text-[10px] font-medium text-slate-500">
+                    Ctrl K
                   </kbd>
                 </button>
 
                 {session ? (
-                  <div className="hidden sm:flex items-center gap-2">
-                    <Link
-                      href={dashboardHref}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E9E44] text-white text-xs font-bold shadow-md hover:bg-[#1E7330] transition"
-                    >
-                      <UserCircle2 className="h-4 w-4 text-[#FFD447]" />
-                      Dashboard
-                    </Link>
+                  <div className="hidden sm:flex items-center gap-1">
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="px-3 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-white/80 transition"
+                      className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition"
                     >
                       Logout
                     </button>
+                    <Link
+                      href={dashboardHref}
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2E9E44] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E7330] transition"
+                    >
+                      <UserCircle2 className="h-4 w-4" /> Dashboard
+                    </Link>
                   </div>
                 ) : (
-                  <div className="hidden sm:flex items-center gap-2">
+                  <div className="hidden sm:flex items-center gap-1">
                     <Link
                       href="/login"
-                      className="px-4 py-2 rounded-full border border-[#2E9E44]/20 bg-white/75 text-xs font-bold text-[#1E7330] hover:bg-white transition"
+                      className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:text-[#1E7330] transition"
                     >
-                      Login
+                      Log in
                     </Link>
                     <Link
                       href="/register"
-                      className="px-4 py-2 rounded-full bg-[#2E9E44] text-white text-xs font-bold shadow-[0_10px_24px_rgba(46,158,68,0.34)] hover:bg-[#1E7330] transition"
+                      className="whitespace-nowrap rounded-lg bg-[#2E9E44] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E7330] transition"
                     >
                       Apply Now
                     </Link>
                   </div>
                 )}
 
-                <motion.button
+                <button
                   type="button"
-                  whileTap={{ scale: 0.9 }}
                   onClick={() => setMobileOpen((v) => !v)}
-                  aria-label="Toggle mobile menu"
+                  aria-label={mobileOpen ? "Close menu" : "Open menu"}
                   aria-expanded={mobileOpen}
-                  className="xl:hidden relative h-10 w-10 rounded-full border border-[#2E9E44]/20 bg-white/85 text-[#1E7330] flex flex-col items-center justify-center gap-[5px] shadow-sm hover:bg-white transition"
+                  className="xl:hidden relative flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg border border-slate-200 text-slate-800 hover:bg-slate-50 transition"
                 >
                   <motion.span
                     animate={mobileOpen ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="block h-[2px] w-[18px] rounded-full bg-[#2E9E44] origin-center"
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="block h-[1.5px] w-[18px] rounded-full bg-current"
                   />
                   <motion.span
-                    animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="block h-[2px] w-[18px] rounded-full bg-[#2E9E44]"
+                    animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
+                    transition={{ duration: 0.15 }}
+                    className="block h-[1.5px] w-[18px] rounded-full bg-current"
                   />
                   <motion.span
                     animate={mobileOpen ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="block h-[2px] w-[18px] rounded-full bg-[#2E9E44] origin-center"
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="block h-[1.5px] w-[18px] rounded-full bg-current"
                   />
-                </motion.button>
+                </button>
               </div>
             </div>
 
+            {/* Mobile drawer */}
             <AnimatePresence initial={false}>
               {mobileOpen && (
                 <motion.div
                   key="mobile-drawer"
-                  initial={{ height: 0, opacity: 0, y: -6 }}
-                  animate={{ height: "auto", opacity: 1, y: 0 }}
-                  exit={{ height: 0, opacity: 0, y: -6 }}
-                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  className="xl:hidden overflow-hidden border-t border-[#2E9E44]/10"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="xl:hidden overflow-hidden border-t border-slate-100"
                 >
-                  <div className="max-h-[75vh] overflow-y-auto py-3 px-1 space-y-2 text-xs sm:text-sm font-semibold">
-                    {/* Direct Top Links (3-pill row on mobile) */}
-                    <div className="grid grid-cols-3 gap-1.5">
-                      {[
-                        ["Home", "/"],
-                        ["Faculty", "/faculty"],
-                        ["Contact", "/contact"],
-                      ].map(([label, href]) => (
-                        <Link
-                          key={href}
-                          href={href!}
-                          onClick={() => {
-                            setMobileOpen(false);
-                            setOpenMobileGroup(null);
-                          }}
-                          className="text-center rounded-xl bg-white/75 border border-[#2E9E44]/12 px-2.5 py-2 text-[#162230] hover:bg-[#2E9E44]/10 hover:text-[#1E7330] transition"
-                        >
-                          {label}
-                        </Link>
-                      ))}
-                    </div>
-
-                    {/* Interactive Expandable Mobile Submenus */}
-                    <div className="space-y-1.5">
-                      {[
-                        {
-                          key: "about",
-                          title: "About Us",
-                          items: [
-                            ["About Academy", "/about"],
-                            ["Philosophy", "/philosophy"],
-                            ["Results & Achievers", "/results"],
-                            ["Prospectus 2026 (PDF)", "/docs/hind-guru-prospectus-2026.pdf"],
-                          ],
-                        },
-                        {
-                          key: "courses",
-                          title: "Courses",
-                          items: [
-                            ["NEET-UG Medical", "/courses?category=NEET"],
-                            ["IIT-JEE (Mains & Adv)", "/courses?category=IIT_JEE"],
-                            ["Foundation (8th–10th)", "/courses?category=FOUNDATION"],
-                            ["CUET & CLAT", "/courses?category=CUET_CLAT"],
-                            ["UPSC Civil Services", "/courses?category=UPSC"],
-                            ["All Courses", "/courses"],
-                          ],
-                        },
-                        {
-                          key: "gallery",
-                          title: "Gallery",
-                          items: [
-                            ["Photo Gallery", "/gallery"],
-                            ["Video Reels", "/video-gallery"],
-                            ["Guru Shorts", "/guru-shorts"],
-                          ],
-                        },
-                        {
-                          key: "tests",
-                          title: "Old Paper & Tests",
-                          items: [
-                            ["IIT Test Series", "/test-series/iit-jee-mains-sprint-demo-01"],
-                            ["NEET Test Series", "/test-series/neet-grand-mock-demo-01"],
-                            ["Study Material & PYQs", "/study-materials"],
-                            ["Live Classes", "/live-classes"],
-                            ["Guru Connect", "/guru-connect"],
-                            ["Quick Meet", "/guru-quick-meet"],
-                          ],
-                        },
-                      ].map((group) => {
-                        const isExpanded = openMobileGroup === group.key;
+                  <div className="max-h-[calc(100vh-112px)] overflow-y-auto pb-4 pt-2">
+                    <ul className="divide-y divide-slate-100">
+                      {NAV.map((entry) => {
+                        const active = isActive(entry);
+                        if (!entry.items) {
+                          return (
+                            <li key={entry.label}>
+                              <Link
+                                href={entry.href}
+                                onClick={closeMobile}
+                                className={`flex items-center justify-between py-3.5 text-[15px] font-medium ${
+                                  active ? "text-[#1E7330]" : "text-slate-800"
+                                }`}
+                              >
+                                {entry.label}
+                              </Link>
+                            </li>
+                          );
+                        }
+                        const expanded = openMobileGroup === entry.label;
                         return (
-                          <div
-                            key={group.key}
-                            className="rounded-2xl bg-white/70 border border-[#2E9E44]/12 overflow-hidden"
-                          >
+                          <li key={entry.label}>
                             <button
                               type="button"
-                              onClick={() =>
-                                setOpenMobileGroup((cur) => (cur === group.key ? null : group.key))
-                              }
-                              aria-expanded={isExpanded}
-                              className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left font-bold transition ${
-                                isExpanded
-                                  ? "bg-[#2E9E44] text-white"
-                                  : "text-[#162230] hover:bg-[#2E9E44]/8"
+                              onClick={() => setOpenMobileGroup((cur) => (cur === entry.label ? null : entry.label))}
+                              aria-expanded={expanded}
+                              className={`flex w-full items-center justify-between py-3.5 text-left text-[15px] font-medium ${
+                                active || expanded ? "text-[#1E7330]" : "text-slate-800"
                               }`}
                             >
-                              <span>{group.title}</span>
-                              <motion.span
-                                animate={{ rotate: isExpanded ? 180 : 0 }}
-                                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                                className="shrink-0"
-                              >
-                                <ChevronDown className="h-4 w-4" />
-                              </motion.span>
+                              {entry.label}
+                              <ChevronDown
+                                className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+                              />
                             </button>
-
                             <AnimatePresence initial={false}>
-                              {isExpanded && (
+                              {expanded && (
                                 <motion.div
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: "auto", opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                                   className="overflow-hidden"
                                 >
-                                  <div className="p-2 grid grid-cols-2 gap-1.5 bg-white/80">
-                                    {group.items.map(([label, href]) => (
-                                      <Link
-                                        key={href}
-                                        href={href!}
-                                        onClick={() => {
-                                          setMobileOpen(false);
-                                          setOpenMobileGroup(null);
-                                        }}
-                                        className="flex items-center justify-between rounded-xl bg-[#ECF8EE]/60 hover:bg-[#2E9E44]/10 px-2.5 py-2 text-[11px] font-bold text-[#162230] hover:text-[#1E7330] transition"
-                                      >
-                                        <span className="truncate">{label}</span>
-                                        <ArrowRight className="h-3 w-3 text-[#1E7330]/60 shrink-0 ml-1" />
-                                      </Link>
+                                  <div className="-mx-2.5 grid grid-cols-1 sm:grid-cols-2 gap-0.5 pb-3">
+                                    {entry.items.map((item) => (
+                                      <MenuLink key={item.label} item={item} onNavigate={closeMobile} />
                                     ))}
                                   </div>
                                 </motion.div>
                               )}
                             </AnimatePresence>
-                          </div>
+                          </li>
                         );
                       })}
-                    </div>
+                    </ul>
 
-                    <div className="pt-2 pb-1 flex gap-2.5">
+                    <div className="mt-3 grid grid-cols-2 gap-2.5">
                       <Link
                         href={session ? dashboardHref : "/login"}
-                        onClick={() => {
-                          setMobileOpen(false);
-                          setOpenMobileGroup(null);
-                        }}
-                        className="flex-1 text-center rounded-full border border-[#2E9E44]/25 bg-white/85 py-2.5 text-[#1E7330] font-bold hover:bg-white transition"
+                        onClick={closeMobile}
+                        className="rounded-lg border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-800 hover:bg-slate-50 transition"
                       >
-                        {session ? "Dashboard" : "Login"}
+                        {session ? "Dashboard" : "Log in"}
                       </Link>
                       <Link
                         href="/register"
-                        onClick={() => {
-                          setMobileOpen(false);
-                          setOpenMobileGroup(null);
-                        }}
-                        className="flex-1 text-center rounded-full bg-[#2E9E44] py-2.5 text-white font-bold shadow-md hover:bg-[#1E7330] transition"
+                        onClick={closeMobile}
+                        className="rounded-lg bg-[#2E9E44] py-2.5 text-center text-sm font-semibold text-white hover:bg-[#1E7330] transition"
                       >
                         Apply Now
                       </Link>
@@ -560,7 +503,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Crisp Dim Overlay When Mobile Menu Is Open */}
+      {/* Dim page behind the mobile drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -568,49 +511,50 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.26 }}
+            transition={{ duration: 0.2 }}
             onClick={() => setMobileOpen(false)}
-            className="xl:hidden fixed inset-0 z-40 bg-slate-900/45"
+            className="xl:hidden fixed inset-0 z-40 bg-slate-900/40"
           />
         )}
       </AnimatePresence>
 
-      {/* ACADEMIC SPOTLIGHT SEARCH MODAL (Cmd+K / Click) */}
+      {/* Search (Ctrl/Cmd + K) */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
             onClick={() => setSearchOpen(false)}
-            className="fixed inset-0 z-[70] bg-slate-900/55 flex items-start justify-center pt-16 sm:pt-24 px-4"
+            className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-900/50 px-4 pt-16 sm:pt-24"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: -16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -12 }}
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Search"
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-[28px] glass-card bg-white/95 border border-white/80 shadow-[0_32px_90px_-14px_rgba(15,23,42,0.45)] overflow-hidden"
+              className="flex max-h-[calc(100vh-5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)]"
             >
-              {/* Search Input Header */}
-              <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 px-5 py-4 border-b border-[#2E9E44]/10 bg-white/80">
-                <div className="h-9 w-9 rounded-full bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0">
-                  <Search className="h-4 w-4" />
-                </div>
+              <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5">
+                <Search className="h-5 w-5 shrink-0 text-slate-400" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search courses, faculty gurus, NEET/JEE tests, or reels..."
-                  className="flex-1 bg-transparent text-sm sm:text-base font-medium text-[#162230] placeholder:text-slate-400 focus:outline-none"
+                  placeholder="Search courses, faculty, tests…"
+                  className="flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="text-xs font-bold text-slate-400 hover:text-[#1E7330] px-2"
+                    className="px-1 text-xs font-medium text-slate-400 hover:text-slate-700"
                   >
                     Clear
                   </button>
@@ -619,101 +563,86 @@ export function Navbar() {
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Close search"
-                  className="rounded-full p-1.5 text-slate-500 hover:bg-[#2E9E44]/10 hover:text-[#1E7330]"
+                  className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </form>
 
-              {/* Quick Filter Chips */}
-              <div className="px-5 py-2.5 flex items-center gap-2 overflow-x-auto border-b border-slate-100 bg-[#F8FAF8]/80">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 shrink-0">
-                  Trending:
-                </span>
+              <div className="flex items-center gap-2 overflow-x-auto border-b border-slate-100 px-4 py-2.5 no-scrollbar">
+                <span className="shrink-0 text-xs text-slate-400">Popular:</span>
                 {QUICK_SEARCH_CHIPS.map((c) => (
                   <button
                     key={c.label}
                     type="button"
                     onClick={() => setSearchQuery(c.query)}
-                    className="shrink-0 rounded-full bg-white border border-[#2E9E44]/15 px-3 py-1 text-[11px] font-bold text-[#1E7330] hover:bg-[#2E9E44] hover:text-white transition"
+                    className="shrink-0 rounded-md border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-[#2E9E44] hover:text-[#1E7330] transition"
                   >
                     {c.label}
                   </button>
                 ))}
               </div>
 
-              {/* Live Categorized Results */}
-              <div className="max-h-[58vh] overflow-y-auto p-4 sm:p-5 space-y-5">
-                {/* Matching Courses */}
+              <div className="max-h-[58vh] space-y-5 overflow-y-auto p-3 sm:p-4">
                 {liveMatches.courses.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E7330] px-1">
-                      Courses & Programs
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {liveMatches.courses.map((c) => (
-                        <button
-                          key={c.id}
-                          type="button"
-                          onClick={() => navigateAndClose(`/courses/${c.slug}`)}
-                          className="shimmer-card flex items-center gap-3 rounded-2xl p-3 bg-white/80 hover:bg-white border border-[#2E9E44]/10 hover:border-[#2E9E44]/30 text-left transition"
-                        >
-                          <div className="h-10 w-10 rounded-xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0">
-                            <GraduationCap className="h-5 w-5" />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="text-xs font-extrabold text-[#162230] truncate">{c.title}</div>
-                            <div className="text-[11px] text-[#667085] truncate">{c.classEligibility}</div>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
+                  <div>
+                    <div className="px-2 pb-1.5 text-xs font-medium text-slate-400">Courses</div>
+                    {liveMatches.courses.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => navigateAndClose(`/courses/${c.slug}`)}
+                        className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-slate-50"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ECF8EE] text-[#1E7330]">
+                          <GraduationCap className="h-4 w-4" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-medium text-slate-900">{c.title}</span>
+                          <span className="block truncate text-xs text-slate-500">{c.classEligibility}</span>
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 )}
 
-                {/* Matching Faculty */}
                 {liveMatches.faculty.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E7330] px-1">
-                      Our Gurus (Faculty)
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <div className="px-2 pb-1.5 text-xs font-medium text-slate-400">Faculty</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2">
                       {liveMatches.faculty.map((f) => (
                         <button
                           key={f.id}
                           type="button"
                           onClick={() => navigateAndClose(`/faculty/${f.id}`)}
-                          className="shimmer-card flex items-center gap-3 rounded-2xl p-2.5 bg-white/80 hover:bg-white border border-[#2E9E44]/10 hover:border-[#2E9E44]/30 text-left transition"
+                          className="flex items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-slate-50"
                         >
-                          <img src={f.imageUrl} alt={f.name} className="h-9 w-9 rounded-full object-cover shrink-0" />
-                          <div className="min-w-0">
-                            <div className="text-xs font-extrabold text-[#162230] truncate">{f.name}</div>
-                            <div className="text-[11px] text-[#1E7330] font-semibold truncate">
-                              {f.subject} • {f.experienceYears}+ yrs
-                            </div>
-                          </div>
+                          <img src={f.imageUrl} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm font-medium text-slate-900">{f.name}</span>
+                            <span className="block truncate text-xs text-slate-500">
+                              {f.subject} · {f.experienceYears}+ yrs
+                            </span>
+                          </span>
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* Quick Pages & Test Series */}
                 {(liveMatches.tests.length > 0 || liveMatches.pages.length > 0) && (
-                  <div className="space-y-2">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E7330] px-1">
-                      Tests & Quick Navigation
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <div className="px-2 pb-1.5 text-xs font-medium text-slate-400">Tests &amp; pages</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2">
                       {liveMatches.tests.map((t) => (
                         <button
                           key={t.id}
                           type="button"
                           onClick={() => navigateAndClose(`/test-series/${t.slug}`)}
-                          className="flex items-center justify-between rounded-2xl px-3.5 py-2.5 bg-[#2E9E44]/5 hover:bg-[#2E9E44] hover:text-white text-left text-xs font-bold text-[#162230] transition"
+                          className="flex items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-slate-50"
                         >
-                          <span className="truncate">{t.title}</span>
-                          <ArrowRight className="h-3.5 w-3.5 shrink-0 ml-2" />
+                          <FileText className="h-4 w-4 shrink-0 text-slate-400" />
+                          <span className="truncate text-sm text-slate-800">{t.title}</span>
                         </button>
                       ))}
                       {liveMatches.pages.map((p) => (
@@ -721,40 +650,37 @@ export function Navbar() {
                           key={p.href}
                           type="button"
                           onClick={() => navigateAndClose(p.href)}
-                          className="flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 bg-white/80 hover:bg-white border border-[#2E9E44]/10 text-left text-xs font-bold text-[#162230] transition"
+                          className="flex items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-slate-50"
                         >
-                          <p.icon className="h-4 w-4 text-[#1E7330] shrink-0" />
-                          <span className="truncate">{p.title}</span>
+                          <p.icon className="h-4 w-4 shrink-0 text-slate-400" />
+                          <span className="truncate text-sm text-slate-800">{p.title}</span>
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {liveMatches.courses.length === 0 &&
-                  liveMatches.faculty.length === 0 &&
-                  liveMatches.tests.length === 0 &&
-                  liveMatches.pages.length === 0 && (
-                    <div className="py-8 text-center space-y-2">
-                      <Search className="h-7 w-7 text-[#1E7330] mx-auto" />
-                      <div className="text-sm font-extrabold text-[#162230]">No direct match for “{searchQuery}”</div>
-                      <button
-                        type="button"
-                        onClick={() => navigateAndClose(`/courses?search=${encodeURIComponent(searchQuery)}`)}
-                        className="rounded-full bg-[#2E9E44] px-5 py-2 text-xs font-bold text-white"
-                      >
-                        Search Full Catalog →
-                      </button>
-                    </div>
-                  )}
+                {noResults && (
+                  <div className="space-y-3 py-10 text-center">
+                    <div className="text-sm text-slate-600">No results for “{searchQuery}”</div>
+                    <button
+                      type="button"
+                      onClick={() => navigateAndClose(`/courses?search=${encodeURIComponent(searchQuery)}`)}
+                      className="rounded-lg bg-[#2E9E44] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1E7330]"
+                    >
+                      Search all courses
+                    </button>
+                  </div>
+                )}
               </div>
 
-              {/* Footer Hint */}
-              <div className="px-5 py-2.5 bg-[#F8FAF8] border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                <span className="inline-flex items-center gap-1">
-                  <Users className="h-3.5 w-3.5 text-[#1E7330]" /> The Hind Guru Spotlight Search
+              <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-xs text-slate-500">
+                <span>
+                  <kbd className="rounded border border-slate-200 bg-white px-1">Enter</kbd> to search all courses
                 </span>
-                <span>Press ESC to close • Enter for full results</span>
+                <span>
+                  <kbd className="rounded border border-slate-200 bg-white px-1">Esc</kbd> to close
+                </span>
               </div>
             </motion.div>
           </motion.div>

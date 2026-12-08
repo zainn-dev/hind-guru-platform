@@ -13,7 +13,7 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
   return (
     <motion.svg
       viewBox="0 0 120 120"
-      className="h-16 w-16 drop-shadow-[0_12px_24px_rgba(46,158,68,0.45)]"
+      className="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-[0_8px_16px_rgba(46,158,68,0.35)]"
       animate={{ y: [0, -6, 0], rotate: open ? 0 : [0, -2, 2, 0] }}
       transition={{
         y: { duration: 2.6, repeat: Infinity, ease: "easeInOut" },
@@ -70,7 +70,7 @@ function WavingGuruAiMascot({ open }: { open: boolean }) {
       </text>
 
       <rect x="30" y="26" width="64" height="52" rx="20" fill="url(#floatAiGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
-      <rect x="38" y="36" width="48" height="28" rx="11" fill="#101828" />
+      <rect x="38" y="36" width="48" height="28" rx="11" fill="#01202B" />
 
       <motion.g
         animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
@@ -164,22 +164,20 @@ export function FloatingGuruAiWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-[calc(1rem+var(--hg-bottom-bar,0px))] right-4 sm:bottom-[calc(1.5rem+var(--hg-bottom-bar,0px))] sm:right-6 z-50 flex flex-col items-end gap-3">
       <AnimatePresence>
         {!open && (
-          <motion.div
+          <motion.button
+            type="button"
             initial={{ opacity: 0, y: 8, scale: 0.9 }}
-            animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.9 }}
-            transition={{
-              y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
-              opacity: { duration: 0.25 },
-            }}
+            transition={{ duration: 0.25, delay: 1.2 }}
             onClick={() => setOpen(true)}
-            className="cursor-pointer rounded-full bg-[#2E9E44] text-white px-3.5 py-1.5 text-[11px] font-bold shadow-[0_10px_24px_rgba(46,158,68,0.35)] border border-white/25"
+            className="hidden lg:block rounded-full rounded-br-md bg-white text-[#01202B] px-4 py-2 text-xs font-semibold shadow-[0_10px_30px_-6px_rgba(15,23,42,0.25)] border border-slate-200"
           >
-            <span className="text-[#FFD447]">Hii! 👋</span> Need help with NEET / JEE?
-          </motion.div>
+            <span className="font-extrabold text-[#1E7330]">Hi! 👋</span> Need help with NEET / JEE?
+          </motion.button>
         )}
       </AnimatePresence>
 
@@ -190,7 +188,7 @@ export function FloatingGuruAiWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 320, damping: 25 }}
-            className="w-[calc(100vw-2rem)] sm:w-[375px] rounded-3xl glass-card bg-white/95 border border-[#2E9E44]/25 shadow-[0_24px_60px_-12px_rgba(46,158,68,0.45)] overflow-hidden flex flex-col"
+            className="w-[calc(100vw-2rem)] sm:w-[375px] max-h-[calc(100vh-7rem)] rounded-3xl glass-card bg-white/95 border border-[#2E9E44]/25 shadow-[0_24px_60px_-12px_rgba(46,158,68,0.45)] overflow-hidden flex flex-col"
           >
             <div className="bg-[#2E9E44] text-white px-4 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -235,7 +233,7 @@ export function FloatingGuruAiWidget() {
               </div>
             </div>
 
-            <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#F8FAF8]/75">
+            <div className="h-72 max-h-[45vh] overflow-y-auto p-3.5 space-y-2.5 bg-[#F8FAF8]/75">
               {messages.map((m) => (
                 <motion.div
                   key={m.id}
@@ -248,7 +246,7 @@ export function FloatingGuruAiWidget() {
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed ${
                       m.role === "user"
                         ? "bg-[#2E9E44] text-white"
-                        : "bg-white text-[#101828] border border-[#2E9E44]/15 shadow-sm"
+                        : "bg-white text-[#01202B] border border-[#2E9E44]/15 shadow-sm"
                     }`}
                   >
                     {m.content}
@@ -317,9 +315,9 @@ export function FloatingGuruAiWidget() {
         whileHover={{ scale: 1.06, y: -3 }}
         whileTap={{ scale: 0.94 }}
         aria-label="Toggle Guru AI Assistant"
-        className="group flex items-center gap-2 rounded-full pl-4 pr-1.5 py-1 glass-card border border-[#2E9E44]/25 shadow-[0_16px_38px_rgba(46,158,68,0.34)]"
+        className="group flex items-center gap-2 rounded-full p-0.5 sm:pl-4 sm:pr-1.5 sm:py-1 bg-white border border-[#2E9E44]/25 shadow-[0_16px_38px_rgba(46,158,68,0.3)]"
       >
-        <div className="text-left">
+        <div className="hidden sm:block text-left">
           <div className="text-[11px] font-extrabold text-[#1E7330] flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
             <AnimatePresence mode="wait">

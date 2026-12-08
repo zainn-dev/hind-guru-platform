@@ -6,10 +6,13 @@ import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 export function BrandLogo({
   white = false,
   className = "h-10 w-auto",
+  size = "md",
 }: {
   white?: boolean;
   className?: string;
+  size?: "sm" | "md";
 }) {
+  const sm = size === "sm";
   const [failed, setFailed] = useState(false);
 
   if (white) {
@@ -44,27 +47,39 @@ export function BrandLogo({
   }
 
   return (
-    <div className="inline-flex items-center gap-2 sm:gap-2.5 select-none">
+    <div className={`inline-flex items-center select-none ${sm ? "gap-1.5" : "gap-2 sm:gap-2.5"}`}>
       {failed ? (
-        <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl font-extrabold shadow-md bg-[#2E9E44] text-[#FFD447] text-sm">
+        <div
+          className={`flex items-center justify-center rounded-xl font-extrabold bg-[#2E9E44] text-[#FFD447] ${
+            sm ? "h-7 w-7 text-[10px]" : "h-9 w-9 sm:h-10 sm:w-10 text-sm"
+          }`}
+        >
           HG
         </div>
       ) : (
-        <div className="relative h-8 sm:h-10 w-[44px] sm:w-[54px] overflow-hidden shrink-0">
-          {/* Official banyan tree mark from logo-white.png (x: 0..38px of 150px width) */}
+        <div className={`relative overflow-hidden shrink-0 ${sm ? "h-7 w-[38px]" : "h-8 sm:h-10 w-[44px] sm:w-[54px]"}`}>
+          {/* Banyan tree mark: left 38px of the 150×29 logo-white.png sprite */}
           <img
             src={HIND_GURU_SITE_DATA.brand.logoWhiteUrl}
-            alt="The Hind Guru Academy Emblem"
-            className="h-8 sm:h-10 w-auto max-w-none object-left"
+            alt="The Hind Guru Academy"
+            className={`w-auto max-w-none object-left ${sm ? "h-7" : "h-8 sm:h-10"}`}
             onError={() => setFailed(true)}
           />
         </div>
       )}
-      <div className="flex flex-col leading-none">
-        <span className="text-[14px] sm:text-[18px] font-extrabold tracking-tight text-[#1E7330] whitespace-nowrap">
+      <div className="flex flex-col leading-none text-left">
+        <span
+          className={`font-extrabold tracking-tight text-[#1E7330] whitespace-nowrap ${
+            sm ? "text-[13px]" : "text-[15px] sm:text-[18px]"
+          }`}
+        >
           THE HIND GURU
         </span>
-        <span className="text-[8.5px] sm:text-[10px] font-extrabold tracking-[0.26em] text-[#45A834] uppercase mt-0.5 whitespace-nowrap">
+        <span
+          className={`font-extrabold uppercase text-[#45A834] mt-0.5 whitespace-nowrap ${
+            sm ? "text-[7.5px] tracking-[0.3em]" : "text-[8.5px] sm:text-[10px] tracking-[0.3em]"
+          }`}
+        >
           ACADEMY
         </span>
       </div>

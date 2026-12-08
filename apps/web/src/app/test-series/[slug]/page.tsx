@@ -126,28 +126,21 @@ export default function ExamEnginePage() {
   if (result) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 space-y-6">
-        <div className="glass-indigo rounded-3xl p-8 text-white text-center space-y-3">
-          <span className="rounded-full bg-[#FFD447] text-[#1E7330] px-3 py-1 text-xs font-extrabold">
-            EXAM SUBMITTED • RESULTS SUMMARY
-          </span>
-          <h1 className="text-3xl font-extrabold">{test.title}</h1>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-            <div className="rounded-2xl bg-white/15 p-3">
-              <div className="text-2xl font-extrabold text-[#FFD447]">{result.attempt.score}</div>
-              <div className="text-xs">Total Score</div>
-            </div>
-            <div className="rounded-2xl bg-white/15 p-3">
-              <div className="text-2xl font-extrabold text-emerald-300">{result.attempt.correctCount}</div>
-              <div className="text-xs">Correct</div>
-            </div>
-            <div className="rounded-2xl bg-white/15 p-3">
-              <div className="text-2xl font-extrabold text-rose-300">{result.attempt.incorrectCount}</div>
-              <div className="text-xs">Incorrect</div>
-            </div>
-            <div className="rounded-2xl bg-white/15 p-3">
-              <div className="text-2xl font-extrabold">{result.attempt.accuracyPercent}%</div>
-              <div className="text-xs">Accuracy</div>
-            </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-[0_2px_12px_rgba(1,32,43,0.06)] sm:p-8">
+          <span className="rounded-md bg-[#FFF4CC] px-2.5 py-1 text-[13px] font-medium text-[#6B4E00]">Test submitted · your result</span>
+          <h1 className="mt-4 text-[26px] font-semibold text-[#01202B] sm:text-3xl">{test.title}</h1>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { v: result.attempt.score, l: "Total score", bg: "#E9E5FF", fg: "#5B3FD6" },
+              { v: result.attempt.correctCount, l: "Correct", bg: "#D5F8EA", fg: "#08805A" },
+              { v: result.attempt.incorrectCount, l: "Incorrect", bg: "#FCE4EF", fg: "#C02E6E" },
+              { v: `${result.attempt.accuracyPercent}%`, l: "Accuracy", bg: "#FFF1DB", fg: "#C46A00" },
+            ].map((x) => (
+              <div key={x.l} className="rounded-xl p-4" style={{ backgroundColor: x.bg }}>
+                <div className="text-2xl font-semibold" style={{ color: x.fg }}>{x.v}</div>
+                <div className="mt-0.5 text-[13px] text-slate-700">{x.l}</div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -168,7 +161,7 @@ export default function ExamEnginePage() {
                     </span>
                   )}
                 </div>
-                <p className="font-semibold text-sm text-[#101828]">{q.prompt}</p>
+                <p className="font-semibold text-sm text-[#01202B]">{q.prompt}</p>
                 {b?.explanation && (
                   <p className="text-xs text-slate-600 bg-[#ECF8EE] rounded-xl p-3">
                     <strong>Explanation:</strong> {b.explanation}
@@ -193,7 +186,7 @@ export default function ExamEnginePage() {
           <span className="rounded-full bg-[#2E9E44]/10 px-3 py-1 text-xs font-extrabold text-[#1E7330]">
             TEST INSTRUCTIONS
           </span>
-          <h1 className="text-3xl font-extrabold text-[#101828]">{test.title}</h1>
+          <h1 className="text-3xl font-extrabold text-[#01202B]">{test.title}</h1>
           <p className="text-sm text-slate-600">{test.description}</p>
           <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
             {test.instructions.map((ins) => (
@@ -218,7 +211,7 @@ export default function ExamEnginePage() {
         <div className="flex items-center justify-between border-b border-slate-200 pb-4">
           <div>
             <div className="text-xs font-bold text-[#1E7330]">{currentQ?.subject}</div>
-            <h1 className="font-extrabold text-lg text-[#101828]">
+            <h1 className="font-extrabold text-lg text-[#01202B]">
               Question {currentIdx + 1} of {questions.length}
             </h1>
           </div>
@@ -229,7 +222,7 @@ export default function ExamEnginePage() {
 
         {currentQ && (
           <div className="space-y-5">
-            <p className="text-base font-semibold text-[#101828] leading-relaxed">{currentQ.prompt}</p>
+            <p className="text-base font-semibold text-[#01202B] leading-relaxed">{currentQ.prompt}</p>
 
             {currentQ.type === "MCQ" && currentQ.options ? (
               <div className="space-y-2.5">
@@ -324,7 +317,7 @@ export default function ExamEnginePage() {
 
       {/* Question Palette */}
       <div className="lg:col-span-4 glass-card rounded-3xl p-6 space-y-5 h-fit">
-        <h2 className="font-extrabold text-[#101828]">Question Palette</h2>
+        <h2 className="font-extrabold text-[#01202B]">Question Palette</h2>
         <div className="grid grid-cols-5 gap-2">
           {questions.map((q, idx) => {
             const answered = Boolean(answers[q.id]);
@@ -338,7 +331,7 @@ export default function ExamEnginePage() {
                   currentIdx === idx ? "ring-2 ring-[#2E9E44]" : ""
                 } ${
                   flagged
-                    ? "bg-amber-400 text-[#101828] border-amber-500"
+                    ? "bg-amber-400 text-[#01202B] border-amber-500"
                     : answered
                     ? "bg-emerald-600 text-white border-emerald-700"
                     : "bg-white text-slate-700 border-slate-200"
