@@ -4,7 +4,7 @@ import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import type { Course } from "@hind-guru/types";
-import { FALLBACK_COURSES, webApi } from "../../lib/webClient";
+import { useSiteContent } from "../../components/SiteContentProvider";
 import { CourseCard } from "../../components/CourseCard";
 import { PageHero } from "../../components/PageHero";
 
@@ -13,7 +13,7 @@ function CoursesCatalogInner() {
   const initialCat = params.get("category") || "ALL";
   const initialSearch = params.get("search") || "";
 
-  const [courses, setCourses] = useState<Course[]>(FALLBACK_COURSES);
+  const { courses } = useSiteContent();
   const [category, setCategory] = useState(initialCat);
   const [search, setSearch] = useState(initialSearch);
   const [sort, setSort] = useState<"popular" | "lectures">("popular");
@@ -22,15 +22,6 @@ function CoursesCatalogInner() {
     setCategory(params.get("category") || "ALL");
     setSearch(params.get("search") || "");
   }, [params]);
-
-  useEffect(() => {
-    webApi.courses
-      .list()
-      .then((res) => setCourses(res.data))
-      .catch(() => {
-        // Keep fallback catalog synced from thehindguru.com
-      });
-  }, []);
 
   const filtered = useMemo(() => {
     let list = [...courses];

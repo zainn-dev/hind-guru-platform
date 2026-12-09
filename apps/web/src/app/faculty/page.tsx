@@ -2,8 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import { Award, Users } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
-import { FacultyIdCard } from "../../components/FacultyIdCard";
-import { FALLBACK_FACULTY } from "../../lib/webClient";
+import { FacultyShuffleGrid } from "../../components/faculty/FacultyShuffleGrid";
+import { getFaculty } from "../../lib/server/siteContent";
 import { PageHero } from "../../components/PageHero";
 
 export const metadata: Metadata = {
@@ -11,8 +11,11 @@ export const metadata: Metadata = {
   description: "Leadership and experienced academic faculty of The Hind Guru Academy for NEET, IIT-JEE and Foundation.",
 };
 
-export default function FacultyDirectoryPage() {
+export const revalidate = 300;
+
+export default async function FacultyDirectoryPage() {
   const { founder, coordinator, advisoryBody } = HIND_GURU_SITE_DATA.prospectus2026;
+  const faculty = await getFaculty();
 
   return (
     <div className="bg-white">
@@ -65,22 +68,7 @@ export default function FacultyDirectoryPage() {
         </div>
 
         {/* All 15 Uploaded Faculty Directory Cards */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <h2 className="text-2xl font-extrabold text-[#01202B]">
-              Academic Faculty Directory ({FALLBACK_FACULTY.length})
-            </h2>
-            <span className="text-xs font-semibold text-slate-500">
-              Verified Academic Department Staff Records
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {FALLBACK_FACULTY.map((f) => (
-              <FacultyIdCard key={f.id} faculty={f} />
-            ))}
-          </div>
-        </div>
+        <FacultyShuffleGrid faculty={faculty} />
 
         {/* Distinguished Advisory Body (Prospectus Page 14) */}
         <div className="rounded-3xl border border-slate-200 bg-[#F8FAF8] p-6 sm:p-8 space-y-5">

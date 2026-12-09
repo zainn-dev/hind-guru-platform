@@ -220,9 +220,9 @@
 
 @media (max-width: 768px) {
   .spd-swiper .swiper-slide {
-    width: 279px;
-    min-width: 279px;
-    max-width: 279px;
+    width: min(279px, calc(100vw - 80px));
+    min-width: min(279px, calc(100vw - 80px));
+    max-width: min(279px, calc(100vw - 80px));
   }
   .spd-swiper .swiper-slide-active .spd-card {
     transform: none;

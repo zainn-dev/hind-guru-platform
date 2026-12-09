@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, PhoneCall } from "lucide-react";
 import { CourseCard } from "../CourseCard";
-import { FALLBACK_COURSES } from "../../lib/webClient";
+import { useSiteContent } from "../SiteContentProvider";
 
 /** Which programmes make sense for a student at each stage. */
 const STAGES: Array<{ id: string; label: string; courseIds: string[]; isNew?: boolean }> = [
@@ -27,14 +27,15 @@ const GOAL_LABELS: Record<string, string> = {
 };
 
 export function CourseFinder() {
+  const { courses } = useSiteContent();
   const [stageId, setStageId] = useState<string>("12");
   const [goal, setGoal] = useState<string>("ALL");
 
   const stage = STAGES.find((s) => s.id === stageId)!;
 
   const stageCourses = useMemo(
-    () => stage.courseIds.map((id) => FALLBACK_COURSES.find((c) => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c),
-    [stage],
+    () => stage.courseIds.map((id) => courses.find((c) => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c),
+    [stage, courses],
   );
 
   const goals = useMemo(() => Array.from(new Set(stageCourses.map((c) => c.category))), [stageCourses]);

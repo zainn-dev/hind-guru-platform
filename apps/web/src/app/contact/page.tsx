@@ -3,8 +3,11 @@
 import React, { useState } from "react";
 import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
-import { ADMISSIONS_PHONE, submitLead, whatsappLink } from "../../lib/leads";
+import { submitLead } from "../../lib/leads";
+import { useSiteContent } from "../../components/SiteContentProvider";
+import { telHref, waHref } from "../../lib/siteContent";
 import { PageHero } from "../../components/PageHero";
+import { BranchNetwork } from "../../components/branches/BranchNetwork";
 
 const EMPTY_FORM = {
   firstName: "",
@@ -16,6 +19,8 @@ const EMPTY_FORM = {
 };
 
 export default function ContactPage() {
+  const { info } = useSiteContent();
+  const ADMISSIONS_PHONE = info.phones[0] ?? "";
   const [form, setForm] = useState(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -69,8 +74,8 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <Phone className="h-5 w-5 text-[#2E9E44] shrink-0 mt-0.5" />
                 <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-x-4 gap-y-1">
-                  {contact.phones.map((p) => (
-                    <a key={p} href={`tel:${p.replace(/-/g, "")}`} className="font-medium text-[#01202B] hover:text-[#1E7330] transition">
+                  {info.phones.map((p) => (
+                    <a key={p} href={telHref(p)} className="font-medium text-[#01202B] hover:text-[#1E7330] transition">
                       {p}
                     </a>
                   ))}
@@ -78,8 +83,8 @@ export default function ContactPage() {
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-[#2E9E44] shrink-0" />
-                <a href={`mailto:${contact.email}`} className="font-medium text-[#01202B] hover:text-[#1E7330] transition">
-                  {contact.email}
+                <a href={`mailto:${info.email}`} className="font-medium text-[#01202B] hover:text-[#1E7330] transition">
+                  {info.email}
                 </a>
               </div>
               <div className="flex items-center gap-3">
@@ -204,7 +209,7 @@ export default function ContactPage() {
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <a
-                      href={whatsappLink(
+                      href={waHref(info.whatsapp, 
                         `Hi, I have an enquiry.
 Name: ${form.firstName} ${form.lastName}
 Mobile: ${form.mobile}
@@ -217,7 +222,7 @@ ${form.message}`,
                     >
                       Send on WhatsApp
                     </a>
-                    <a href={`tel:${ADMISSIONS_PHONE}`} className="btn-secondary !py-2">
+                    <a href={telHref(ADMISSIONS_PHONE)} className="btn-secondary !py-2">
                       <Phone className="h-4 w-4" /> {ADMISSIONS_PHONE}
                     </a>
                   </div>
@@ -240,11 +245,13 @@ ${form.message}`,
             </div>
             <div>
               <div className="font-extrabold text-[#1E7330]">Direct Helpline</div>
-              <a href="tel:+919206961786" className="block text-slate-600 mt-1 hover:text-[#1E7330]">+91-9206961786</a>
+              <a href={telHref(ADMISSIONS_PHONE)} className="block text-slate-600 mt-1 hover:text-[#1E7330]">{ADMISSIONS_PHONE}</a>
             </div>
           </div>
         </div>
       </div>
+
+      <BranchNetwork className="border-t border-slate-100 bg-[#FAFDFA]" />
     </>
   );
 }

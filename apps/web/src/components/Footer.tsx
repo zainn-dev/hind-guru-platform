@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,10 +17,11 @@ import {
   Youtube,
 } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
+import { useSiteContent } from "./SiteContentProvider";
+import { fmtPhone, telHref } from "../lib/siteContent";
 import { BrandLogo } from "./BrandLogo";
-import { PencilGlyph } from "./illustrations/Pencil";
+import { FooterSpotlightText } from "./FooterSpotlightText";
 
-const PROSPECTUS_PDF = "/docs/hind-guru-prospectus-2026.pdf";
 
 const QUICK_LINKS: Array<[string, string]> = [
   ["About Us", "/about"],
@@ -29,6 +30,8 @@ const QUICK_LINKS: Array<[string, string]> = [
   ["Results & Achievers", "/results"],
   ["Photo Gallery", "/gallery"],
   ["HGST Scholarship", "/scholarship"],
+  ["Blog", "/blog"],
+  ["Student & Parent Portal", "/login"],
   ["FAQs", "/faq"],
 ];
 
@@ -51,50 +54,30 @@ const SOCIALS = [
   { name: "Telegram", url: HIND_GURU_SITE_DATA.contact.socials.telegram, icon: Send },
 ];
 
-const PHONES = [
-  ["+919206961786", "+91 92069 61786"],
-  ["+919206962786", "+91 92069 62786"],
-  ["+919206963786", "+91 92069 63786"],
-  ["+919355898909", "+91 93558 98909"],
-];
-
 const CENTRES = ["Okhla (Girls)", "Okhla (Boys)", "Jamia Hamdard", "Shamli School", "Meerut", "Saharanpur", "Kanpur", "Budaun"];
 
 /** Wider than `container-page` so the footer columns use the full screen on large displays. */
 const WIDE = "mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-10";
 
-/** Letters of the footer wordmark; `null` marks the space. */
-const WORDMARK = "HIND GURU".split("").map((ch) => (ch === " " ? null : ch));
-
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mb-5 text-base font-semibold text-white">{children}</h3>
+    <h3 className="mb-4 sm:mb-5 text-[15px] sm:text-base font-semibold text-white">{children}</h3>
   );
 }
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-2 text-white/70 hover:text-white transition">
-      <span className="h-1 w-1 rounded-full bg-white/30 transition-all group-hover:w-3 group-hover:bg-[#FFD447]" />
+    <Link href={href} className="group inline-flex items-start gap-2 text-[13px] sm:text-sm leading-snug text-white/70 hover:text-white transition">
+      <span className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-white/30 transition-all group-hover:w-3 group-hover:bg-[#FFD447]" />
       {children}
     </Link>
   );
 }
 
 export function Footer() {
+  const { info } = useSiteContent();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
-  const [wordmarkVisible, setWordmarkVisible] = useState(true);
-
-  // Pause the looping wordmark animation while it is off-screen.
-  useEffect(() => {
-    const el = wordmarkRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => setWordmarkVisible(entry.isIntersecting), { rootMargin: "120px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,10 +102,10 @@ export function Footer() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/register" className="btn-primary">
+              <Link href="/scholarship#register" className="btn-primary">
                 Apply Now <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href="tel:+919206961786" className="btn-secondary">
+              <a href={telHref(info.phones[0] ?? "")} className="btn-secondary">
                 <Phone className="h-4 w-4" /> Call Counsellor
               </a>
             </div>
@@ -132,9 +115,9 @@ export function Footer() {
 
       {/* ── Dark footer body ── */}
       <div className="relative -mt-24 overflow-hidden bg-[#0B2E17] pt-36 text-white">
-        <div className={`${WIDE} relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 xl:grid-cols-[1.35fr_0.8fr_0.95fr_1.3fr_0.85fr] gap-10 lg:gap-8 xl:gap-10 pb-2`}>
+        <div className={`${WIDE} relative grid grid-cols-2 lg:grid-cols-12 xl:grid-cols-[1.35fr_0.8fr_0.95fr_1.3fr_0.85fr] gap-x-5 gap-y-9 sm:gap-10 lg:gap-8 xl:gap-10 pb-2`}>
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1 space-y-5">
+          <div className="col-span-2 lg:col-span-4 xl:col-span-1 space-y-5">
             <Link href="/" className="inline-block rounded-2xl bg-white px-4 py-2.5 shadow-lg" aria-label="The Hind Guru Academy — Home">
               <BrandLogo />
             </Link>
@@ -193,7 +176,7 @@ export function Footer() {
               ))}
               <li>
                 <a
-                  href={PROSPECTUS_PDF}
+                  href={info.prospectusUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 font-bold text-[#FFD447] hover:underline"
@@ -217,7 +200,7 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1">
+          <div className="col-span-2 lg:col-span-4 xl:col-span-1">
             <FooterHeading>Get in Touch</FooterHeading>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5">
@@ -234,8 +217,8 @@ export function Footer() {
                   <Phone className="h-4 w-4" />
                 </span>
                 <div className="grid grid-cols-1 min-[400px]:grid-cols-2 xl:grid-cols-1 gap-x-4 gap-y-1">
-                  {PHONES.map(([tel, label]) => (
-                    <a key={tel} href={`tel:${tel}`} className="font-semibold text-white/85 hover:text-[#FFD447] transition whitespace-nowrap">
+                  {info.phones.map((p) => [telHref(p), fmtPhone(p)]).map(([tel, label]) => (
+                    <a key={tel} href={tel} className="font-semibold text-white/85 hover:text-[#FFD447] transition whitespace-nowrap">
                       {label}
                     </a>
                   ))}
@@ -245,22 +228,22 @@ export function Footer() {
                 <span className="h-9 w-9 shrink-0 rounded-lg bg-white/10 text-[#FFD447] flex items-center justify-center">
                   <Mail className="h-4 w-4" />
                 </span>
-                <a href={`mailto:${HIND_GURU_SITE_DATA.contact.email}`} className="font-semibold text-white/85 hover:text-[#FFD447] transition break-all">
-                  {HIND_GURU_SITE_DATA.contact.email}
+                <a href={`mailto:${info.email}`} className="font-semibold text-white/85 hover:text-[#FFD447] transition break-all">
+                  {info.email}
                 </a>
               </li>
             </ul>
           </div>
 
           {/* Centres — own column on xl, chip row below on smaller screens */}
-          <div className="sm:col-span-2 lg:col-span-12 xl:col-span-1">
+          <div className="col-span-2 lg:col-span-12 xl:col-span-1">
             <FooterHeading>Our Centres</FooterHeading>
-            <ul className="flex flex-wrap gap-2 text-sm xl:flex-col xl:flex-nowrap xl:gap-3">
+            <ul className="grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap xl:flex-col xl:flex-nowrap xl:gap-3">
               {CENTRES.map((c) => (
                 <li key={c}>
                   <Link
                     href="/contact"
-                    className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80 hover:text-white hover:border-[#FFD447]/60 transition xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0 xl:text-sm xl:font-normal xl:text-white/70"
+                    className="group flex w-full sm:inline-flex sm:w-auto items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80 hover:text-white hover:border-[#FFD447]/60 transition xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0 xl:text-sm xl:font-normal xl:text-white/70"
                   >
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFD447] transition group-hover:-translate-y-0.5" />
                     {c}
@@ -271,54 +254,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Animated wordmark — a pencil writes "HIND GURU" on a loop (CSS: .hg-ft-*) */}
-        <div
-          ref={wordmarkRef}
-          aria-hidden="true"
-          className={`pointer-events-none select-none mx-auto w-full max-w-[1280px] px-4 sm:px-8 pt-2 pb-4 sm:pb-6 ${
-            wordmarkVisible ? "" : "hg-ft-paused"
-          }`}
-        >
-          <svg viewBox="0 -20 1400 275" overflow="visible" className="block h-auto w-full">
-            <defs>
-              <linearGradient id="hg-ft-ink" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0%" stopColor="#4ADE80" />
-                <stop offset="55%" stopColor="#FFFFFF" />
-                <stop offset="100%" stopColor="#FFD447" />
-              </linearGradient>
-            </defs>
-
-            <text
-              x="50"
-              y="215"
-              textLength="1300"
-              lengthAdjust="spacingAndGlyphs"
-              className="hg-ft-word"
-              fill="url(#hg-ft-ink)"
-            >
-              {(() => {
-                let n = 0;
-                return WORDMARK.map((ch, i) => {
-                  if (ch === null) return <tspan key={i}> </tspan>;
-                  const delay = (n++ * 0.32).toFixed(2);
-                  return (
-                    <tspan key={i} className="hg-ft-letter" style={{ animationDelay: `${delay}s` }}>
-                      {ch}
-                    </tspan>
-                  );
-                });
-              })()}
-            </text>
-
-            {/* drawn right → left, following the pencil on its way back */}
-            <path className="hg-ft-underline" d="M1335 240 C 1010 226, 430 256, 70 236" />
-
-            <g className="hg-ft-pencil">
-              <g className="hg-ft-pencil-bob">
-                <PencilGlyph scale={1.05} />
-              </g>
-            </g>
-          </svg>
+        {/* Big wordmark: outline text, a spotlight following the cursor reveals the fill (FooterSpotlightText) */}
+        <div className="mx-auto w-full max-w-[1400px] px-4 pb-4 pt-2 sm:px-8 sm:pb-6">
+          <FooterSpotlightText />
         </div>
 
         {/* Bottom legal bar — extra padding so the floating Guru AI button never covers it */}

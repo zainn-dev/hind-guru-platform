@@ -1,4 +1,5 @@
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
+import { trackLead } from "./track";
 
 export interface LeadInput {
   firstName: string;
@@ -30,5 +31,6 @@ export async function submitLead(input: LeadInput): Promise<{ enquiryId: string 
     err.status = res.status;
     throw err;
   }
+  trackLead(window.location.pathname, { course: input.courseInterest });
   return json.data;
 }

@@ -2,8 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Phone } from "lucide-react";
 import { Doodle } from "../components/illustrations/Doodles";
+import { getSiteInfo } from "../lib/server/siteContent";
+import { telHref } from "../lib/siteContent";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const info = await getSiteInfo();
   return (
     <div className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -34,7 +37,7 @@ export default function NotFound() {
             <Link href="/courses" className="btn-secondary">
               <BookOpen className="h-4 w-4" /> Explore Courses
             </Link>
-            <a href="tel:+919206961786" className="btn-secondary">
+            <a href={telHref(info.phones[0] ?? "")} className="btn-secondary">
               <Phone className="h-4 w-4" /> Call Us
             </a>
           </div>

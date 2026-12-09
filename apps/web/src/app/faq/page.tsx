@@ -5,35 +5,12 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "../../components/PageHero";
+import { useSiteContent } from "../../components/SiteContentProvider";
+import { telHref } from "../../lib/siteContent";
 
-const FAQS: Array<[string, string]> = [
-  [
-    "How do I apply for admission or scholarship?",
-    "Visit our Contact page, fill out the enquiry form, or call +91-9206961786. Students can earn up to 100% tuition scholarship through the Hind Guru Scholarship Test (HGST).",
-  ],
-  [
-    "Which boards and exams are covered?",
-    "NEET-UG, IIT-JEE (Mains & Advanced), Foundation (8th, 9th & 10th), AMU/JMI 11th Entrance, CUET-UG, CLAT, UPSC & Class 11–12 Boards.",
-  ],
-  [
-    "Is there a safe campus for girl students?",
-    "Yes. The Hind Guru Academy runs separate campuses for boys and girls, with a nurturing, disciplined and safe environment for every student.",
-  ],
-  [
-    "What is the HGST scholarship test?",
-    "The Hind Guru Scholarship Test (HGST) is our merit-based admission test. Depending on performance, students can receive a tuition scholarship of up to 100%.",
-  ],
-  [
-    "Are classes available online as well as offline?",
-    "Yes. Our classroom programs at Okhla are supported by live online classes, recorded lectures, study materials and an online test series.",
-  ],
-  [
-    "How do Guru AI, Guru Connect and Quick Meet work?",
-    "Guru AI provides instant 24/7 academic help, Guru Connect enables private student-to-faculty messaging without sharing phone numbers, and Guru Quick Meet lets you reserve 1-on-1 faculty doubt slots.",
-  ],
-];
 
 export default function FaqPage() {
+  const { faqs, info } = useSiteContent();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
@@ -47,11 +24,11 @@ export default function FaqPage() {
 
       <div className="container-page py-10 sm:py-14">
         <div className="mx-auto max-w-3xl space-y-3">
-          {FAQS.map(([q, a], idx) => {
+          {faqs.map(({ id, q, a }, idx) => {
             const isOpen = openIdx === idx;
             return (
               <div
-                key={q}
+                key={id}
                 className={`rounded-2xl border bg-white overflow-hidden transition ${
                   isOpen ? "border-[#2E9E44] shadow-[0_10px_24px_-14px_rgba(46,158,68,0.45)]" : "border-slate-200"
                 }`}
@@ -99,7 +76,7 @@ export default function FaqPage() {
               <Link href="/contact" className="btn-primary">
                 <MessageCircle className="h-4 w-4" /> Contact Us
               </Link>
-              <a href="tel:+919206961786" className="btn-secondary">
+              <a href={telHref(info.phones[0] ?? "")} className="btn-secondary">
                 <Phone className="h-4 w-4" /> Call Now
               </a>
             </div>

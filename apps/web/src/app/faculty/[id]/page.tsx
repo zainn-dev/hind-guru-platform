@@ -2,22 +2,27 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calendar, ChevronRight, Clock, GraduationCap, MessageSquare } from "lucide-react";
-import { FALLBACK_FACULTY } from "../../../lib/webClient";
+import { notFound } from "next/navigation";
+import { getFaculty } from "../../../lib/server/siteContent";
 
-function findFaculty(id: string) {
-  return FALLBACK_FACULTY.find((f) => f.id === id) || FALLBACK_FACULTY[0]!;
+export const revalidate = 300;
+
+async function findFaculty(id: string) {
+  return (await getFaculty()).find((f) => f.id === id) ?? null;
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
-  const f = findFaculty(params.id);
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const f = await findFaculty(params.id);
+  if (!f) return { title: "Faculty" };
   return {
     title: `${f.name} — ${f.subject} Faculty`,
     description: f.bio,
   };
 }
 
-export default function FacultyProfilePage({ params }: { params: { id: string } }) {
-  const faculty = findFaculty(params.id);
+export default async function FacultyProfilePage({ params }: { params: { id: string } }) {
+  const faculty = await findFaculty(params.id);
+  if (!faculty) notFound();
 
   return (
     <div className="container-page py-8 sm:py-10">

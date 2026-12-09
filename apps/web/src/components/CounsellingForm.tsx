@@ -2,16 +2,14 @@
 
 import React, { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2, Phone } from "lucide-react";
-import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { submitLead } from "../lib/leads";
+import { useContact } from "./SiteContentProvider";
 
 const CLASSES = ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12", "12th Pass", "Graduate"];
 const GOALS = ["NEET-UG", "IIT-JEE", "Foundation / Boards", "CUET & CLAT", "UPSC", "HGST Scholarship"];
 
 const EMPTY = { name: "", mobile: "", email: "", klass: "Class 12", goal: "NEET-UG" };
 
-const PRIMARY_PHONE = HIND_GURU_SITE_DATA.contact.phones[0]!;
-const WHATSAPP_NUMBER = PRIMARY_PHONE.replace(/\D/g, "");
 
 /**
  * Short "book a free counselling call" form, posted to /api/leads.
@@ -26,6 +24,8 @@ export function CounsellingForm({
   compact?: boolean;
   submitLabel?: string;
 }) {
+  const contact = useContact();
+  const PRIMARY_PHONE = contact.phone;
   const [form, setForm] = useState({ ...EMPTY, goal: defaultGoal ?? EMPTY.goal });
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -88,10 +88,10 @@ export function CounsellingForm({
         <h3 className="text-lg font-bold text-[#01202B]">We couldn&apos;t send that just now</h3>
         <p className="text-sm text-slate-600">Your details are ready — send them on WhatsApp or call the admissions desk directly.</p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`} target="_blank" rel="noreferrer" className="btn-primary">
+          <a href={`https://wa.me/${contact.whatsappDigits}?text=${text}`} target="_blank" rel="noreferrer" className="btn-primary">
             Send on WhatsApp <ArrowRight className="h-4 w-4" />
           </a>
-          <a href={`tel:${PRIMARY_PHONE}`} className="btn-secondary">
+          <a href={contact.tel} className="btn-secondary">
             <Phone className="h-4 w-4" /> {PRIMARY_PHONE}
           </a>
         </div>

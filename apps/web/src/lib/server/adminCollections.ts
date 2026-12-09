@@ -1,0 +1,96 @@
+import { createHash } from "node:crypto";
+import type { z } from "zod";
+import {
+  attendanceSchema,
+  hgstUpdateSchema,
+  leadUpdateSchema,
+  postSchema,
+  resultSchema,
+  reviewSchema,
+  studentSchema,
+  testSchema,
+} from "../schemas";
+import { hashPin } from "./auth";
+import { NextResponse } from "next/server";
+import { newId, store, StoreNotConfigured, type Collection, type Doc } from "./store";
+
+/**
+ * What the admin dashboard may do with each collection.
+ *  - `create`: schema for POST (and full-replace PUT) — omitted where records come from public forms.
+ *  - `patch`:  schema for partial PUT (leads / HGST: status, notes, score…).
+ */
+type Rule = {
+  prefix: string;
+  create?: z.ZodTypeAny;
+  patch?: z.ZodTypeAny;
+  /** Business checks + field preparation. Throw an Error with a message to reject. */
+  prepare?: (data: Record<string, unknown>, existing: Doc | null) => Promise<Record<string, unknown>>;
+  /** Fixed id (upsert) instead of a random one. */
+  idFor?: (data: Record<string, unknown>) => string;
+  /** Public pages show this collection, so refresh them after changes. */
+  publicContent?: boolean;
+};
+
+export class AdminInputError extends Error {}
+
+export const ADMIN_RULES: Partial<Record<Collection, Rule>> = {
+  leads: { prefix: "lead", patch: leadUpdateSchema },
+  hgst: { prefix: "hgst", patch: hgstUpdateSchema },
+  students: {
+    prefix: "stu",
+    create: studentSchema,
+    async prepare(data, existing) {
+      const all = await store.list("students");
+      if (all.some((s) => s.rollNo === data.rollNo && s.id !== existing?.id)) {
+        throw new AdminInputError(`Roll number ${data.rollNo} is already used.`);
+      }
+      const { pin, ...rest } = data as { pin?: string };
+      if (!existing && !pin) throw new AdminInputError("Set a PIN for the new student.");
+      return {
+        ...rest,
+        pinHash: pin ? hashPin(pin) : existing?.pinHash,
+        failedLogins: pin ? 0 : existing?.failedLogins,
+        lockedUntil: pin ? undefined : existing?.lockedUntil,
+      };
+    },
+  },
+  tests: { prefix: "test", create: testSchema },
+  attendance: {
+    prefix: "att",
+    create: attendanceSchema,
+    idFor: (d) => `att_${createHash("sha1").update(String(d.batch)).digest("hex").slice(0, 10)}_${d.date}`,
+  },
+  results: { prefix: "res", create: resultSchema, publicContent: true },
+  reviews: { prefix: "rev", create: reviewSchema, publicContent: true },
+  posts: {
+    prefix: "post",
+    create: postSchema,
+    publicContent: true,
+    async prepare(data, existing) {
+      const all = await store.list("posts");
+      if (all.some((p) => p.slug === data.slug && p.id !== existing?.id)) {
+        throw new AdminInputError("Another article already uses this slug.");
+      }
+      const publishedAt = data.published ? (existing?.publishedAt as string | undefined) ?? new Date().toISOString() : undefined;
+      return { ...data, publishedAt };
+    },
+  },
+};
+
+/** Never send secrets to the browser. */
+export function toClient(doc: Doc) {
+  if (!("pinHash" in doc) && !("failedLogins" in doc)) return doc;
+  const { pinHash, failedLogins: _f, ...rest } = doc as Doc & { pinHash?: string; failedLogins?: number };
+  return { ...rest, pinSet: Boolean(pinHash) };
+}
+
+export function newDocId(rule: Rule, data: Record<string, unknown>) {
+  return rule.idFor ? rule.idFor(data) : newId(rule.prefix);
+}
+
+export function adminError(e: unknown) {
+  if (e instanceof AdminInputError) return NextResponse.json({ success: false, message: e.message }, { status: 400 });
+  if (e instanceof StoreNotConfigured) return NextResponse.json({ success: false, message: e.message }, { status: 503 });
+  console.error("[admin]", e);
+  return NextResponse.json({ success: false, message: "Something went wrong. Please try again." }, { status: 500 });
+}

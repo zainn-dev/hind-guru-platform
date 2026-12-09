@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -152,14 +152,24 @@ export function StackedProfileDeck({
   const start = Math.min(initialSlide, Math.max(cards.length - 1, 0));
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [active, setActive] = useState(start);
+  // Phones: fan the back cards out less so they stay on screen.
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 480px)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   return (
     <div className={`spd-wrap ${inter.variable}`}>
       <Swiper
+        key={compact ? "compact" : "wide"}
         className="spd-swiper"
         modules={[EffectCards, Keyboard, A11y]}
         effect="cards"
-        cardsEffect={{ slideShadows: false, perSlideOffset: 9, perSlideRotate: 3 }}
+        cardsEffect={compact ? { slideShadows: false, perSlideOffset: 5, perSlideRotate: 1.5 } : { slideShadows: false, perSlideOffset: 9, perSlideRotate: 3 }}
         grabCursor
         centeredSlides
         initialSlide={start}

@@ -3,13 +3,17 @@ import type { Metadata } from "next";
 import { Building2, CheckCircle2, FileDown, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { PageHero } from "../../components/PageHero";
+import { getSiteInfo } from "../../lib/server/siteContent";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: "About The Hind Guru Academy — vision, mission, separate Boys & Girls campuses, Shams Hostel and our group of institutions.",
 };
 
-export default function AboutPage() {
+export const revalidate = 300;
+
+export default async function AboutPage() {
+  const info = await getSiteInfo();
   const { founder, campuses, hostel, branches, groupInstitutions, hgstScholarship } =
     HIND_GURU_SITE_DATA.prospectus2026;
 
@@ -22,7 +26,7 @@ export default function AboutPage() {
         description={HIND_GURU_SITE_DATA.about.summary}
         actions={
           <a
-            href="/docs/hind-guru-prospectus-2026.pdf"
+            href={info.prospectusUrl}
             download="The-Hind-Guru-Academy-Prospectus-2026.pdf"
             className="btn-primary"
           >

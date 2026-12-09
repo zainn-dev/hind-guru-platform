@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { GraduationCap, Maximize2, Send, X } from "lucide-react";
 import { webApi } from "../lib/webClient";
@@ -123,6 +124,7 @@ function buildSmartStudyReply(prompt: string, subject: string): string {
 }
 
 export function FloatingGuruAiWidget() {
+  const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [subject, setSubject] = useState("Physics");
   const [input, setInput] = useState("");
@@ -163,8 +165,11 @@ export function FloatingGuruAiWidget() {
     }
   }
 
+  // Keep the admin dashboard clear of the floating tutor button.
+  if (pathname.startsWith("/admin")) return null;
+
   return (
-    <div className="fixed bottom-[calc(1rem+var(--hg-bottom-bar,0px))] right-4 sm:bottom-[calc(1.5rem+var(--hg-bottom-bar,0px))] sm:right-6 z-50 flex flex-col items-end gap-3">
+    <div className="hg-float fixed bottom-[calc(1rem+var(--hg-bottom-bar,0px))] right-4 sm:bottom-[calc(1.5rem+var(--hg-bottom-bar,0px))] sm:right-6 z-50 flex flex-col items-end gap-3">
       <AnimatePresence>
         {!open && (
           <motion.button

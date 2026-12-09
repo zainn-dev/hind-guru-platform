@@ -14,3 +14,6 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Local dev data store for the web app (leads, students, marks)
+.data/

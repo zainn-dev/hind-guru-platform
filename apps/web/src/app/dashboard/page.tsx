@@ -1,200 +1,185 @@
-"use client";
+import { redirect } from "next/navigation";
+import { CalendarCheck, ClipboardList, Medal, TrendingUp } from "lucide-react";
+import type { AttendanceRecord, Student, TestRecord } from "../../lib/schemas";
+import { currentStudentId } from "../../lib/server/auth";
+import { store } from "../../lib/server/store";
+import { ScoreTrend } from "../../components/portal/ScoreTrend";
+import { studentReport } from "../../lib/report";
+import { LogoutButton } from "../../components/portal/LogoutButton";
+import { getSiteInfo } from "../../lib/server/siteContent";
 
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { Bell, BookOpen, Calendar, CheckCircle2, Flame, PlayCircle } from "lucide-react";
-import { FALLBACK_COURSES, FALLBACK_LIVE_CLASSES, getSavedSession, type StoredSession } from "../../lib/webClient";
+export const dynamic = "force-dynamic";
 
-const TABS = ["Overview", "My Courses", "Live & Recorded", "Tests & Results", "Notifications", "Orders"] as const;
+const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-export default function StudentDashboardPage() {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Overview");
-  const [session, setSession] = useState<StoredSession | null>(null);
-  const [completedLessons, setCompletedLessons] = useState<string[]>(["les-neet-1"]);
+export default async function StudentDashboardPage() {
+  const sid = currentStudentId();
+  if (!sid) redirect("/login");
+  const ADMISSIONS_PHONE = (await getSiteInfo()).phones[0] ?? "";
 
-  useEffect(() => {
-    setSession(getSavedSession());
-  }, []);
+  let student: Student | null;
+  let tests: TestRecord[];
+  let attendance: AttendanceRecord[];
+  try {
+    [student, tests, attendance] = await Promise.all([
+      store.get<Student>("students", sid),
+      store.list<TestRecord>("tests"),
+      store.list<AttendanceRecord>("attendance"),
+    ]);
+  } catch {
+    return (
+      <div className="container-page py-16 text-center">
+        <h1 className="text-2xl font-semibold">The portal is not available right now</h1>
+        <p className="mt-2 text-slate-600">Please try again in a few minutes, or call {ADMISSIONS_PHONE}.</p>
+      </div>
+    );
+  }
+  if (!student || !student.active) redirect("/login");
 
-  const toggleLesson = (id: string) => {
-    setCompletedLessons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  };
+  const { rows, taken, avgPct, latest, trend, days, presentCount, attPct, absentDates } = studentReport(student, tests, attendance);
+
+  const tiles = [
+    {
+      icon: CalendarCheck,
+      label: "Attendance",
+      value: attPct === null ? "—" : `${attPct}%`,
+      note: days.length ? `${presentCount} of ${days.length} class days` : "Not marked yet",
+    },
+    { icon: ClipboardList, label: "Tests taken", value: String(taken.length), note: `${rows.length} held for your batch` },
+    { icon: TrendingUp, label: "Average score", value: avgPct === null ? "—" : `${avgPct}%`, note: "Across all tests taken" },
+    {
+      icon: Medal,
+      label: "Latest rank",
+      value: latest ? `${latest.rank} / ${latest.of}` : "—",
+      note: latest ? latest.name : "After your first test",
+    },
+  ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* Sidebar */}
-      <aside className="lg:col-span-3 glass-card rounded-3xl p-5 space-y-4 h-fit">
-        <div className="rounded-2xl bg-[#2E9E44] text-white p-4 space-y-1">
-          <div className="text-[11px] font-bold text-[#FFD447]">STUDENT DASHBOARD</div>
-          <div className="font-extrabold text-base truncate">{session?.user.name || "Hind Guru Scholar"}</div>
-          <div className="text-xs text-white/75">{session?.user.email || "student@thehindguru.com"}</div>
+    <div className="bg-[#F8F8F8]">
+      <div className="container-page space-y-6 py-8 sm:py-10">
+        <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div>
+            <p className="text-sm font-semibold text-[#1E7330]">Student &amp; Parent Portal</p>
+            <h1 className="mt-1 text-2xl font-semibold text-[#01202B] sm:text-3xl">{student.name}</h1>
+            <p className="mt-1 text-sm text-slate-600">
+              Roll no. {student.rollNo} · {student.batch}
+            </p>
+          </div>
+          <LogoutButton />
         </div>
 
-        <nav className="space-y-1">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold transition ${
-                tab === t ? "bg-[#2E9E44] text-white" : "text-slate-700 hover:bg-[#2E9E44]/10"
-              }`}
-            >
-              {t}
-            </button>
+        <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {tiles.map((t) => (
+            <div key={t.label} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <dt className="flex items-center gap-2 text-[13px] text-slate-600">
+                <t.icon className="h-4 w-4 text-[#1E7330]" aria-hidden="true" /> {t.label}
+              </dt>
+              <dd className="mt-2 text-2xl font-semibold text-[#01202B] sm:text-[28px]">{t.value}</dd>
+              <dd className="mt-0.5 truncate text-[12px] text-slate-500">{t.note}</dd>
+            </div>
           ))}
-        </nav>
+        </dl>
 
-        <div className="pt-3 border-t border-slate-200 space-y-2 text-xs font-bold">
-          <Link href="/guru-ai" className="block rounded-xl bg-[#ECF8EE] px-3 py-2 text-[#1E7330]">
-            Open Guru AI Tutor
-          </Link>
-          <Link href="/guru-connect" className="block rounded-xl bg-[#ECF8EE] px-3 py-2 text-[#1E7330]">
-            💬 Guru Connect Inbox
-          </Link>
-          <Link href="/guru-quick-meet" className="block rounded-xl bg-[#FFD447]/35 px-3 py-2 text-[#1E7330]">
-            📹 Book Quick Meet
-          </Link>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className="lg:col-span-9 space-y-6">
-        {tab === "Overview" && (
-          <>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center">
-                  <Flame className="h-6 w-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-extrabold text-[#1E7330]">12 Days</div>
-                  <div className="text-xs text-slate-500 font-semibold">Learning Streak</div>
-                </div>
-              </div>
-              <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center">
-                  <BookOpen className="h-6 w-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-extrabold text-[#1E7330]">{completedLessons.length}/4</div>
-                  <div className="text-xs text-slate-500 font-semibold">Module Lessons Done</div>
-                </div>
-              </div>
-              <div className="glass-card rounded-3xl p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center">
-                  <CheckCircle2 className="h-6 w-6" />
-                </div>
-                <div>
-                  <div className="text-2xl font-extrabold text-[#1E7330]">88%</div>
-                  <div className="text-xs text-slate-500 font-semibold">Practice Test Accuracy</div>
-                </div>
-              </div>
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+          <h2 className="text-lg font-semibold text-[#01202B]">Test performance</h2>
+          {taken.length === 0 ? (
+            <p className="mt-3 text-sm text-slate-600">Your marks will appear here after your first test.</p>
+          ) : (
+            <div className="mt-4">
+              <ScoreTrend points={trend} />
             </div>
+          )}
 
-            <div className="glass-card rounded-3xl p-6 space-y-4">
-              <h2 className="text-lg font-extrabold text-[#01202B]">Continue Learning</h2>
-              <div className="rounded-2xl bg-[#2E9E44] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div className="text-xs font-bold text-[#FFD447]">NEET-UG ONE YEAR PROGRAM</div>
-                  <div className="text-lg font-extrabold">Breathing, Exchange of Gases & Cardiac Cycle</div>
-                  <div className="text-xs text-white/75 mt-1">Mr. Danish Kalim • 54 mins</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setTab("Live & Recorded")}
-                  className="shrink-0 rounded-xl bg-[#FFD447] px-5 py-2.5 text-xs font-extrabold text-[#1E7330]"
-                >
-                  Resume Lesson
-                </button>
-              </div>
-            </div>
-          </>
-        )}
-
-        {(tab === "My Courses" || tab === "Live & Recorded") && (
-          <div className="glass-card rounded-3xl p-6 space-y-5">
-            <h2 className="text-xl font-extrabold text-[#01202B]">Enrolled Course & Lesson Player</h2>
-            {FALLBACK_COURSES[0]!.modules.map((m) => (
-              <div key={m.id} className="space-y-2.5">
-                <div className="font-bold text-sm text-[#1E7330]">{m.title}</div>
-                {m.lessons.map((l) => {
-                  const done = completedLessons.includes(l.id);
-                  return (
-                    <div key={l.id} className="flex items-center justify-between rounded-2xl bg-white p-4 border border-slate-100">
-                      <div className="flex items-center gap-3">
-                        <PlayCircle className="h-5 w-5 text-[#1E7330]" />
-                        <div>
-                          <div className="font-bold text-sm text-[#01202B]">{l.title}</div>
-                          <div className="text-xs text-slate-500">{l.durationMinutes} mins • Recorded Lecture</div>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => toggleLesson(l.id)}
-                        className={`inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold ${
-                          done ? "bg-emerald-100 text-emerald-800" : "bg-[#2E9E44] text-white"
-                        }`}
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        {done ? "Completed" : "Mark Complete"}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-
-            <div className="pt-4 border-t border-slate-200 space-y-2">
-              <h3 className="font-bold text-sm text-[#1E7330]">Today’s Live Schedule</h3>
-              {FALLBACK_LIVE_CLASSES.map((c) => (
-                <div key={c.id} className="flex items-center justify-between rounded-xl bg-[#ECF8EE] p-3 text-xs">
-                  <span className="font-bold">{c.title}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#1E7330]">
-                    <Calendar className="h-3.5 w-3.5" /> {c.startsAt}
-                  </span>
-                </div>
+          {rows.length > 0 && (
+            <ul className="mt-6 divide-y divide-slate-100 sm:hidden">
+              {[...rows].reverse().map((r) => (
+                <li key={r.id} className="py-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="min-w-0 truncate text-[14px] font-medium text-[#01202B]">{r.name}</span>
+                    <span className="shrink-0 text-[14px] font-semibold tabular-nums text-[#01202B]">
+                      {r.marks === undefined ? "Not taken" : `${r.marks} / ${r.max}`}
+                    </span>
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12.5px] tabular-nums text-slate-600">
+                    <span>{fmtDate(r.date)}</span>
+                    {r.pct !== null && <span>Score {r.pct}%</span>}
+                    {r.rank !== null && <span>Rank {r.rank}/{r.of}</span>}
+                    {r.of > 0 && <span>Batch avg {r.avgPct}%</span>}
+                    {r.highest !== null && <span>Highest {r.highest}</span>}
+                  </div>
+                </li>
               ))}
-            </div>
-          </div>
-        )}
+            </ul>
+          )}
 
-        {tab === "Tests & Results" && (
-          <div className="glass-card rounded-3xl p-6 space-y-4">
-            <h2 className="text-xl font-extrabold text-[#01202B]">Pending Tests & Results</h2>
-            <p className="text-sm text-slate-600">Launch a timed NTA-pattern exam in the Hind Guru Exam Engine.</p>
-            <Link href="/test-series" className="inline-block rounded-xl bg-[#2E9E44] px-5 py-2.5 text-xs font-bold text-white">
-              Go to Test Series Engine
-            </Link>
-          </div>
-        )}
+          {rows.length > 0 && (
+            <div className="mt-6 hidden overflow-x-auto sm:block">
+              <table className="w-full min-w-[560px] text-left text-[13.5px]">
+                <thead>
+                  <tr className="border-b border-slate-200 text-[12px] uppercase tracking-wide text-slate-500">
+                    <th className="py-2 pr-3 font-medium">Test</th>
+                    <th className="py-2 pr-3 font-medium">Date</th>
+                    <th className="py-2 pr-3 text-right font-medium">Marks</th>
+                    <th className="py-2 pr-3 text-right font-medium">Score</th>
+                    <th className="py-2 pr-3 text-right font-medium">Rank</th>
+                    <th className="py-2 pr-3 text-right font-medium">Batch avg</th>
+                    <th className="py-2 text-right font-medium">Highest</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...rows].reverse().map((r) => (
+                    <tr key={r.id} className="border-b border-slate-100 last:border-0">
+                      <td className="py-2.5 pr-3 font-medium text-[#01202B]">{r.name}</td>
+                      <td className="whitespace-nowrap py-2.5 pr-3 text-slate-600">{fmtDate(r.date)}</td>
+                      <td className="py-2.5 pr-3 text-right tabular-nums">{r.marks === undefined ? "Not taken" : `${r.marks} / ${r.max}`}</td>
+                      <td className="py-2.5 pr-3 text-right font-semibold tabular-nums">{r.pct === null ? "—" : `${r.pct}%`}</td>
+                      <td className="py-2.5 pr-3 text-right tabular-nums">{r.rank === null ? "—" : `${r.rank} / ${r.of}`}</td>
+                      <td className="py-2.5 pr-3 text-right tabular-nums text-slate-600">{r.of ? `${r.avgPct}%` : "—"}</td>
+                      <td className="py-2.5 text-right tabular-nums text-slate-600">{r.highest ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
 
-        {tab === "Notifications" && (
-          <div className="glass-card rounded-3xl p-6 space-y-3">
-            <h2 className="text-xl font-extrabold text-[#01202B] flex items-center gap-2">
-              <Bell className="h-5 w-5 text-[#1E7330]" /> Notifications
-            </h2>
-            <div className="rounded-2xl bg-white p-4 text-sm">
-              <strong>Live Class Starting Soon:</strong> Mr. Danish Kalim — Human Reproduction (Today 5:30 PM IST)
-            </div>
-            <div className="rounded-2xl bg-white p-4 text-sm">
-              <strong>Guru Connect Reply:</strong> Mr. Razi Akhtar answered your Organic Chemistry doubt.
-            </div>
-          </div>
-        )}
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+          <h2 className="text-lg font-semibold text-[#01202B]">Attendance</h2>
+          {days.length === 0 ? (
+            <p className="mt-3 text-sm text-slate-600">Attendance will appear here once the academy starts marking it.</p>
+          ) : (
+            <>
+              <p className="mt-1 text-sm text-slate-600">
+                {absentDates.length === 0
+                  ? "Present on every class day so far."
+                  : `Absent on ${absentDates.length} day${absentDates.length > 1 ? "s" : ""}.`}{" "}
+                {days.length === 1 ? "Marked so far:" : `Last ${Math.min(days.length, 42)} class days, newest first:`}
+              </p>
+              <ul className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-[repeat(14,minmax(0,1fr))]">
+                {days.slice(0, 42).map((d) => (
+                  <li
+                    key={d.date}
+                    className={`rounded-lg border px-1 py-1.5 text-center ${
+                      d.present ? "border-[#BFE5C8] bg-[#ECF8EE] text-[#1E7330]" : "border-rose-200 bg-rose-50 text-rose-700"
+                    }`}
+                    title={`${fmtDate(d.date)} — ${d.present ? "Present" : "Absent"}`}
+                  >
+                    <div className="text-[11px] text-slate-600">
+                      {new Date(d.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                    </div>
+                    <div className="text-[13px] font-semibold">{d.present ? "P" : "A"}</div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
 
-        {tab === "Orders" && (
-          <div className="glass-card rounded-3xl p-6 space-y-3">
-            <h2 className="text-xl font-extrabold text-[#01202B]">Orders & Receipts</h2>
-            <div className="rounded-2xl bg-white p-4 flex items-center justify-between text-sm">
-              <div>
-                <div className="font-bold">NEET-UG One Year Classroom & Digital Program</div>
-                <div className="text-xs text-slate-500">Receipt: HGA-RCPT-2026-0001 • Active Batch</div>
-              </div>
-              <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold">PAID</span>
-            </div>
-          </div>
-        )}
+        <p className="text-center text-[12.5px] text-slate-500">
+          Something looks wrong? Call the academy at {ADMISSIONS_PHONE}.
+        </p>
       </div>
     </div>
   );

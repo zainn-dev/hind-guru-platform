@@ -6,7 +6,11 @@ import { Footer } from "../components/Footer";
 import { FloatingGuruAiWidget } from "../components/FloatingGuruAiWidget";
 import { Preloader } from "../components/Preloader";
 import { WhatsAppButton } from "../components/WhatsAppButton";
+import { Analytics } from "../components/Analytics";
+import { SmoothScroll } from "../components/SmoothScroll";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
+import { SiteContentProvider } from "../components/SiteContentProvider";
+import { getSiteContent } from "../lib/server/siteContent";
 
 /** Structured data so Google can show the academy's name, address, phone and socials. */
 const { contact } = HIND_GURU_SITE_DATA;
@@ -62,7 +66,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const content = await getSiteContent();
+  const orgJsonLd = { ...ORG_JSON_LD, telephone: content.info.phones[0], email: content.info.email };
   return (
     <html lang="en" className={poppins.variable}>
       <body className="min-h-screen flex flex-col bg-white text-[#01202B] antialiased selection:bg-[#2E9E44]/20 selection:text-[#01202B]">
@@ -76,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <SiteContentProvider value={content}>
         <Navbar />
         {/* 32px notice strip + 64px navbar = 96px fixed header */}
         <main id="main-content" className="flex-1 pt-24">
@@ -84,7 +91,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppButton />
         <FloatingGuruAiWidget />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
+        </SiteContentProvider>
+        <Analytics />
+        <SmoothScroll />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );

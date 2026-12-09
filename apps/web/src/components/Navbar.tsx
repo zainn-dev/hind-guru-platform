@@ -21,15 +21,15 @@ import {
   Sparkles,
   Trophy,
   UserCircle2,
+  Newspaper,
   Video,
   X,
   type LucideIcon,
 } from "lucide-react";
-import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { BrandLogo } from "./BrandLogo";
+import { useSiteContent } from "./SiteContentProvider";
+import { telHref } from "../lib/siteContent";
 import {
-  FALLBACK_COURSES,
-  FALLBACK_FACULTY,
   FALLBACK_TESTS,
   getSavedSession,
   saveSession,
@@ -51,6 +51,7 @@ const NAV: NavEntry[] = [
       { label: "About the Academy", href: "/about", sub: "Vision, campuses & hostel", icon: GraduationCap },
       { label: "Our Philosophy", href: "/philosophy", sub: "How we teach", icon: BookOpen },
       { label: "Results & Achievers", href: "/results", sub: "NEET, JEE & board toppers", icon: Trophy },
+      { label: "Blog", href: "/blog", sub: "Study plans & exam guidance", icon: Newspaper },
       { label: "Prospectus 2026", href: PROSPECTUS_PDF, sub: "Download PDF", icon: FileDown },
     ],
   },
@@ -134,6 +135,12 @@ function MenuLink({ item, onNavigate }: { item: MenuItem; onNavigate?: () => voi
 }
 
 export function Navbar() {
+  const { courses, faculty, info } = useSiteContent();
+  const nav = useMemo(
+    () =>
+      NAV.map((e) => (e.items ? { ...e, items: e.items.map((i) => (i.href === PROSPECTUS_PDF ? { ...i, href: info.prospectusUrl } : i)) } : e)),
+    [info.prospectusUrl],
+  );
   const router = useRouter();
   const pathname = usePathname() || "/";
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -171,6 +178,19 @@ export function Navbar() {
     setOpenMobileGroup(null);
   }, [pathname]);
 
+  // While the phone menu is open: freeze the page behind it and hide the floating buttons (.hg-float).
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!mobileOpen) return;
+    root.setAttribute("data-menu-open", "");
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.removeAttribute("data-menu-open");
+      root.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     if (searchOpen) setTimeout(() => inputRef.current?.focus(), 60);
   }, [searchOpen]);
@@ -179,20 +199,20 @@ export function Navbar() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) {
       return {
-        courses: FALLBACK_COURSES.slice(0, 4),
-        faculty: FALLBACK_FACULTY.slice(0, 4),
+        courses: courses.slice(0, 4),
+        faculty: faculty.slice(0, 4),
         tests: FALLBACK_TESTS.slice(0, 2),
         pages: QUICK_PAGES.slice(0, 4),
       };
     }
     return {
-      courses: FALLBACK_COURSES.filter(
+      courses: courses.filter(
         (c) =>
           c.title.toLowerCase().includes(q) ||
           c.subtitle.toLowerCase().includes(q) ||
           c.category.toLowerCase().includes(q)
       ).slice(0, 4),
-      faculty: FALLBACK_FACULTY.filter(
+      faculty: faculty.filter(
         (f) => f.name.toLowerCase().includes(q) || f.subject.toLowerCase().includes(q)
       ).slice(0, 4),
       tests: FALLBACK_TESTS.filter(
@@ -200,7 +220,7 @@ export function Navbar() {
       ).slice(0, 3),
       pages: QUICK_PAGES.filter((p) => p.title.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q)).slice(0, 4),
     };
-  }, [searchQuery]);
+  }, [searchQuery, courses, faculty]);
 
   const noResults =
     liveMatches.courses.length === 0 &&
@@ -253,18 +273,23 @@ export function Navbar() {
         <div className="h-8 bg-[#14532D] text-[12px] text-white/85">
           <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <p className="min-w-0 truncate">
-              <span className="font-semibold text-[#FFD447]">Admissions open 2026–27</span>
-              <span className="hidden sm:inline"> · NEET, IIT-JEE &amp; Foundation · Up to 100% tuition scholarship (HGST)</span>
+              {info.announcementTitle && <span className="font-semibold text-[#FFD447]">{info.announcementTitle}</span>}
+              {info.announcementText && (
+                <span className="hidden sm:inline">
+                  {info.announcementTitle ? " · " : ""}
+                  {info.announcementText}
+                </span>
+              )}
             </p>
             <div className="flex shrink-0 items-center gap-5">
-              <a href="tel:+919206961786" className="inline-flex items-center gap-1.5 hover:text-white transition">
-                <Phone className="h-3.5 w-3.5" /> +91 92069 61786
+              <a href={telHref(info.phones[0] ?? "")} className="inline-flex items-center gap-1.5 hover:text-white transition">
+                <Phone className="h-3.5 w-3.5" /> {info.phones[0]}
               </a>
               <a
-                href={`mailto:${HIND_GURU_SITE_DATA.contact.email}`}
+                href={`mailto:${info.email}`}
                 className="hidden lg:inline-flex items-center gap-1.5 hover:text-white transition"
               >
-                <Mail className="h-3.5 w-3.5" /> {HIND_GURU_SITE_DATA.contact.email}
+                <Mail className="h-3.5 w-3.5" /> {info.email}
               </a>
             </div>
           </div>
@@ -284,7 +309,7 @@ export function Navbar() {
 
               {/* Desktop menu */}
               <ul className="hidden xl:flex flex-1 items-center justify-center gap-1">
-                {NAV.map((entry) => {
+                {nav.map((entry) => {
                   const active = isActive(entry);
                   const linkCls = `relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[14px] font-medium transition ${
                     active ? "text-[#1E7330]" : "text-slate-600 hover:text-slate-900"
@@ -377,7 +402,7 @@ export function Navbar() {
                       Log in
                     </Link>
                     <Link
-                      href="/register"
+                      href="/scholarship#register"
                       className="whitespace-nowrap rounded-lg bg-[#2E9E44] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E7330] transition"
                     >
                       Apply Now
@@ -424,7 +449,7 @@ export function Navbar() {
                 >
                   <div className="max-h-[calc(100vh-112px)] overflow-y-auto pb-4 pt-2">
                     <ul className="divide-y divide-slate-100">
-                      {NAV.map((entry) => {
+                      {nav.map((entry) => {
                         const active = isActive(entry);
                         if (!entry.items) {
                           return (
@@ -488,7 +513,7 @@ export function Navbar() {
                         {session ? "Dashboard" : "Log in"}
                       </Link>
                       <Link
-                        href="/register"
+                        href="/scholarship#register"
                         onClick={closeMobile}
                         className="rounded-lg bg-[#2E9E44] py-2.5 text-center text-sm font-semibold text-white hover:bg-[#1E7330] transition"
                       >

@@ -1,0 +1,219 @@
+import { z } from "zod";
+
+/** Shapes shared by the admin dashboard, the API routes and the public forms. */
+
+export type Meta = { id: string; createdAt: string; updatedAt: string };
+
+const mobile = z
+  .string()
+  .trim()
+  .transform((v) => v.replace(/[\s-]/g, ""))
+  .refine((v) => /^(\+?91)?[6-9]\d{9}$/.test(v), "Enter a valid 10-digit mobile number");
+const optionalText = (max: number) => z.string().trim().max(max).optional().or(z.literal("").transform(() => undefined));
+
+/* ---------------- Leads ---------------- */
+
+export const LEAD_STATUSES = ["new", "called", "interested", "admitted", "not_interested"] as const;
+export type LeadStatus = (typeof LEAD_STATUSES)[number];
+export const LEAD_STATUS_LABEL: Record<LeadStatus, string> = {
+  new: "New",
+  called: "Called",
+  interested: "Interested",
+  admitted: "Admitted",
+  not_interested: "Not interested",
+};
+
+export type Lead = Meta & {
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobile: string;
+  courseInterest?: string;
+  message: string;
+  page?: string;
+  status: LeadStatus;
+  notes?: string;
+};
+
+export const leadUpdateSchema = z.object({
+  status: z.enum(LEAD_STATUSES).optional(),
+  notes: z.string().max(2000).optional(),
+});
+
+/* ---------------- HGST ---------------- */
+
+export const HGST_CLASSES = ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12", "12th Pass"] as const;
+export const HGST_STREAMS = ["NEET (Medical)", "IIT-JEE (Engineering)", "Foundation", "CUET / CLAT"] as const;
+export const HGST_CAMPUSES = ["Okhla - Girls Campus", "Okhla - Boys Campus", "Shamli (U.P.)"] as const;
+export const HGST_STATUSES = ["registered", "appeared", "absent", "result_declared"] as const;
+export type HgstStatus = (typeof HGST_STATUSES)[number];
+
+export const hgstRegistrationSchema = z.object({
+  name: z.string().trim().min(2, "Enter the student's full name").max(80),
+  parentName: z.string().trim().min(2, "Enter the parent's name").max(80),
+  mobile,
+  email: z.string().trim().email("Enter a valid email").max(120).optional().or(z.literal("").transform(() => undefined)),
+  classLevel: z.enum(HGST_CLASSES, { errorMap: () => ({ message: "Choose the current class" }) }),
+  stream: z.enum(HGST_STREAMS, { errorMap: () => ({ message: "Choose a course" }) }),
+  campus: z.enum(HGST_CAMPUSES, { errorMap: () => ({ message: "Choose a campus" }) }),
+  school: optionalText(120),
+});
+export type HgstRegistrationInput = z.infer<typeof hgstRegistrationSchema>;
+
+export type HgstRegistration = Meta &
+  HgstRegistrationInput & {
+    regNo: string;
+    status: HgstStatus;
+    score?: string;
+    scholarship?: string;
+    notes?: string;
+  };
+
+export const hgstUpdateSchema = z.object({
+  status: z.enum(HGST_STATUSES).optional(),
+  score: z.string().max(40).optional(),
+  scholarship: z.string().max(40).optional(),
+  notes: z.string().max(2000).optional(),
+});
+
+/* ---------------- Students, tests, attendance ---------------- */
+
+export type Student = Meta & {
+  rollNo: string;
+  name: string;
+  batch: string;
+  phone?: string;
+  parentName?: string;
+  parentPhone?: string;
+  active: boolean;
+};
+
+export const studentSchema = z.object({
+  rollNo: z.string().trim().min(1, "Roll number is required").max(30).transform((v) => v.toUpperCase()),
+  name: z.string().trim().min(2, "Name is required").max(80),
+  batch: z.string().trim().min(1, "Batch is required").max(60),
+  phone: optionalText(20),
+  parentName: optionalText(80),
+  parentPhone: optionalText(20),
+  active: z.boolean().default(true),
+  pin: z
+    .string()
+    .regex(/^\d{4,8}$/, "PIN must be 4–8 digits")
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
+});
+
+export type TestRecord = Meta & {
+  name: string;
+  date: string;
+  batch: string;
+  maxMarks: number;
+  scores: Record<string, number>;
+};
+
+export const testSchema = z.object({
+  name: z.string().trim().min(2, "Test name is required").max(80),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date"),
+  batch: z.string().trim().min(1, "Batch is required").max(60),
+  maxMarks: z.coerce.number().positive("Max marks must be above 0").max(10000),
+  scores: z.record(z.string(), z.coerce.number().min(-1000).max(10000)).default({}),
+});
+
+export type AttendanceRecord = Meta & { batch: string; date: string; absent: string[] };
+
+export const attendanceSchema = z.object({
+  batch: z.string().trim().min(1).max(60),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  absent: z.array(z.string()).default([]),
+});
+
+/* ---------------- Results wall, reviews, blog ---------------- */
+
+export const RESULT_EXAMS = ["NEET", "IIT-JEE", "Class 10", "Class 12", "Other"] as const;
+
+export type ResultEntry = Meta & {
+  name: string;
+  exam: (typeof RESULT_EXAMS)[number];
+  year: number;
+  score: string;
+  detail?: string;
+};
+
+export const resultSchema = z.object({
+  name: z.string().trim().min(2, "Name is required").max(80),
+  exam: z.enum(RESULT_EXAMS),
+  year: z.coerce.number().int().min(2000).max(2100),
+  score: z.string().trim().min(1, "Score / rank is required").max(40),
+  detail: optionalText(80),
+});
+
+export type Review = Meta & { author: string; role: "Parent" | "Student"; rating: number; text: string };
+
+export const reviewSchema = z.object({
+  author: z.string().trim().min(2, "Name is required").max(80),
+  role: z.enum(["Parent", "Student"]),
+  rating: z.coerce.number().int().min(1).max(5),
+  text: z.string().trim().min(10, "Write at least a sentence").max(1200),
+});
+
+export type Post = Meta & {
+  slug: string;
+  title: string;
+  excerpt: string;
+  body: string;
+  cover?: string;
+  published: boolean;
+  publishedAt?: string;
+};
+
+export const postSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug: lowercase letters, numbers and hyphens only")
+    .max(100),
+  title: z.string().trim().min(5, "Title is required").max(140),
+  excerpt: z.string().trim().min(10, "Write a one-line summary").max(300),
+  body: z.string().trim().min(50, "The article is too short").max(60000),
+  cover: z.string().trim().url("Cover must be a full image URL").optional().or(z.literal("").transform(() => undefined)),
+  published: z.boolean().default(false),
+});
+
+/* ---------------- Settings ---------------- */
+
+export type Settings = {
+  hgstRegistrationOpen: boolean;
+  /** ISO date-time of the exam, e.g. 2027-01-18T10:00 (India time). */
+  hgstExamDate?: string;
+  hgstLastDate?: string;
+  hgstVenue?: string;
+  hgstReportingTime?: string;
+  hgstNote?: string;
+  batches: string[];
+};
+
+export const settingsSchema = z.object({
+  hgstRegistrationOpen: z.boolean(),
+  hgstExamDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Pick the exam date and time")
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
+  hgstLastDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
+  hgstVenue: optionalText(200),
+  hgstReportingTime: optionalText(60),
+  hgstNote: optionalText(300),
+  batches: z.array(z.string().trim().min(1).max(60)).max(100),
+});
+
+export const DEFAULT_SETTINGS: Settings = { hgstRegistrationOpen: true, batches: [] };
+
+/** Exam date entered in India time → absolute instant. */
+export function istInstant(local: string) {
+  return new Date(`${local}:00+05:30`);
+}

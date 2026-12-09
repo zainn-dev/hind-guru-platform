@@ -29,6 +29,26 @@ const config: Config = {
         hindGreenDark: "#1E7330",
         hindIndigo: "#2E9E44",
         hindGold: "#FFD447",
+        // shadcn/ui tokens, mapped onto the Hind Guru palette (used by components/ui/*).
+        background: "#FFFFFF",
+        foreground: "#01202B",
+        card: { DEFAULT: "#FFFFFF", foreground: "#01202B" },
+        muted: { DEFAULT: "#ECF8EE", foreground: "#5F747D" },
+        border: "#D6ECDA",
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(calc(-100% - var(--gap)))" },
+        },
+        "marquee-vertical": {
+          from: { transform: "translateY(0)" },
+          to: { transform: "translateY(calc(-100% - var(--gap)))" },
+        },
+      },
+      animation: {
+        marquee: "marquee var(--duration) infinite linear",
+        "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
       },
     },
   },

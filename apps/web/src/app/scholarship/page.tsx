@@ -3,7 +3,14 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileText, Phone } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { PageHero } from "../../components/PageHero";
-import { CounsellingForm } from "../../components/CounsellingForm";
+import { HgstRegistrationForm } from "../../components/hgst/HgstRegistrationForm";
+import { Countdown } from "../../components/hgst/Countdown";
+import { getSettings } from "../../lib/server/data";
+import { getSiteInfo } from "../../lib/server/siteContent";
+import { telHref } from "../../lib/siteContent";
+import { istInstant } from "../../lib/schemas";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "HGST — Hind Guru Scholarship Test",
@@ -33,9 +40,11 @@ const FAQ = [
   },
 ];
 
-export default function ScholarshipPage() {
+export default async function ScholarshipPage() {
+  const settings = await getSettings();
+  const upcoming = settings.hgstExamDate && istInstant(settings.hgstExamDate).getTime() > Date.now();
   const { hgstScholarship } = HIND_GURU_SITE_DATA.prospectus2026;
-  const phone = HIND_GURU_SITE_DATA.contact.phones[0]!;
+  const phone = (await getSiteInfo()).phones[0] ?? "";
 
   return (
     <>
@@ -53,12 +62,27 @@ export default function ScholarshipPage() {
             <a href="#register" className="btn-primary">
               Register now <ArrowRight className="h-4 w-4" />
             </a>
-            <a href={`tel:${phone}`} className="btn-secondary">
+            <a href={telHref(phone)} className="btn-secondary">
               <Phone className="h-4 w-4" /> {phone}
             </a>
           </>
         }
       />
+
+      {upcoming && (
+        <section aria-label="Time left until HGST" className="border-b border-slate-200 bg-[#ECF8EE]">
+          <div className="container-page flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-[#1E7330]">Next HGST</p>
+              <p className="text-[17px] font-semibold text-[#01202B]">
+                {istInstant(settings.hgstExamDate!).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}
+              </p>
+              {settings.hgstVenue && <p className="text-[13.5px] text-slate-600">{settings.hgstVenue}</p>}
+            </div>
+            <Countdown examDate={settings.hgstExamDate!} />
+          </div>
+        </section>
+      )}
 
       {/* How it works */}
       <section className="section">
@@ -114,8 +138,9 @@ export default function ScholarshipPage() {
               Reserve your test slot
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-              Leave your details and our admissions team will call to confirm the test date, centre and syllabus for your
-              class.
+              Register online in a minute. You get a registration number straight away — use it with your mobile number to{" "}
+              <Link href="/scholarship/admit-card" className="font-medium text-[#1E7330] underline">download your admit card</Link> and,
+              later, to check your result.
             </p>
             <div className="mt-8 space-y-5 border-t border-slate-200 pt-6">
               {FAQ.map((f) => (
@@ -131,7 +156,7 @@ export default function ScholarshipPage() {
           </div>
           <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <h3 className="mb-6 text-lg font-bold text-[#01202B]">HGST registration</h3>
-            <CounsellingForm defaultGoal="HGST Scholarship" submitLabel="Register for HGST" />
+            <HgstRegistrationForm open={settings.hgstRegistrationOpen} />
           </div>
         </div>
       </section>

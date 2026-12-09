@@ -30,15 +30,14 @@ import {
 import { formatInr } from "@hind-guru/ui";
 import type { Course, ExamCategory } from "@hind-guru/types";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
-import { FALLBACK_COURSES, FALLBACK_FACULTY, getSavedSession, webApi } from "../../../lib/webClient";
+import { useSiteContent } from "../../../components/SiteContentProvider";
+import { telHref } from "../../../lib/siteContent";
 import { Mark } from "../../../components/Mark";
 import { TeacherCard } from "../../../components/TeacherCard";
 import { CourseCard } from "../../../components/CourseCard";
 import { CounsellingForm } from "../../../components/CounsellingForm";
 import { ResultsShowcase, type ResultsTab } from "../../../components/home/ResultsShowcase";
 
-const PROSPECTUS_PDF = "/docs/hind-guru-prospectus-2026.pdf";
-const PHONE = HIND_GURU_SITE_DATA.contact.phones[0]!;
 const P26 = HIND_GURU_SITE_DATA.prospectus2026;
 
 const CATEGORY: Record<
@@ -77,34 +76,17 @@ function H2({ children, className = "" }: { children: React.ReactNode; className
 export default function CourseDetailPage() {
   const params = useParams<{ slug: string }>();
   const router = useRouter();
-  const findLocal = (slug?: string) => FALLBACK_COURSES.find((c) => c.slug === slug || c.id === slug) || null;
-  const [course, setCourse] = useState<Course | null>(() => findLocal(params.slug));
-  const [lookupDone, setLookupDone] = useState(false);
-  const [openModule, setOpenModule] = useState<string | null>(() => findLocal(params.slug)?.modules[0]?.id ?? null);
+  const { courses, faculty, info } = useSiteContent();
+  const PHONE = info.phones[0] ?? "";
+  const PROSPECTUS_PDF = info.prospectusUrl;
+  const course = courses.find((c) => c.slug === params.slug || c.id === params.slug) ?? null;
+  const lookupDone = true;
+  const [openModule, setOpenModule] = useState<string | null>(() => course?.modules[0]?.id ?? null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [previewLesson, setPreviewLesson] = useState<string | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [checkoutStatus, setCheckoutStatus] = useState<string | null>(null);
   const [active, setActive] = useState<string>("overview");
-
-  useEffect(() => {
-    if (!params.slug) return;
-    let alive = true;
-    webApi.courses
-      .bySlug(params.slug)
-      .then((res) => {
-        if (!alive) return;
-        setCourse(res.data);
-        setOpenModule(res.data.modules[0]?.id || null);
-      })
-      .catch(() => {
-        /* keep the local copy (if any) */
-      })
-      .finally(() => alive && setLookupDone(true));
-    return () => {
-      alive = false;
-    };
-  }, [params.slug]);
 
   // Highlight the section tab that is currently in view.
   useEffect(() => {
@@ -143,12 +125,12 @@ export default function CourseDetailPage() {
   }
 
   const cat = CATEGORY[course.category] ?? CATEGORY.NEET;
-  const assigned = FALLBACK_FACULTY.filter((f) => course.facultyIds.includes(f.id));
-  const teachers = assigned.length ? assigned : FALLBACK_FACULTY.slice(0, 4);
+  const assigned = faculty.filter((f) => course.facultyIds.includes(f.id));
+  const teachers = assigned.length ? assigned : faculty.slice(0, 4);
   const batches = cat.batches.map((i) => P26.coursesOffered[i]).filter(Boolean) as (typeof P26.coursesOffered)[number][];
   const related = [
-    ...FALLBACK_COURSES.filter((c) => c.id !== course.id && c.category === course.category),
-    ...FALLBACK_COURSES.filter((c) => c.id !== course.id && c.category !== course.category),
+    ...courses.filter((c) => c.id !== course.id && c.category === course.category),
+    ...courses.filter((c) => c.id !== course.id && c.category !== course.category),
   ]
     .filter((c, i, arr) => arr.findIndex((x) => x.id === c.id) === i)
     .slice(0, 3);
@@ -194,22 +176,12 @@ export default function CourseDetailPage() {
     },
   ];
 
-  async function handleEnroll() {
-    const session = getSavedSession();
-    if (!session) {
-      router.push("/login");
-      return;
-    }
-    setCheckoutStatus("Processing your enrolment…");
-    try {
-      const orderRes = await webApi.payments.createOrder(course!.id);
-      await webApi.payments.verifyDemo(orderRes.data.id, "PAID");
-      setCheckoutStatus("Enrolment confirmed! Taking you to your dashboard…");
-      setTimeout(() => router.push("/dashboard"), 1200);
-    } catch {
-      setCheckoutStatus("Enrolment request saved. Our admissions team will call you to complete the process.");
-    }
+  /** Enrolment starts with a counselling call: take the student to this course's enquiry form. */
+  function handleEnroll() {
+    document.getElementById("counselling")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setCheckoutStatus("Fill the short form below — our admissions desk will call you to complete enrolment.");
   }
+
 
   return (
     <div>
@@ -281,7 +253,7 @@ export default function CourseDetailPage() {
                 <button type="button" onClick={() => setCheckoutOpen(true)} className="btn-primary mt-5 w-full">
                   Enrol now
                 </button>
-                <a href={`tel:${PHONE}`} className="btn-secondary mt-3 w-full">
+                <a href={telHref(PHONE)} className="btn-secondary mt-3 w-full">
                   <Phone className="h-4 w-4" /> Call {PHONE}
                 </a>
 
@@ -504,8 +476,8 @@ export default function CourseDetailPage() {
                     <p className="mt-0.5 text-[14px] text-slate-700">{b.detail}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 pl-14 sm:pl-0">
-                  <span className="whitespace-nowrap rounded-md bg-[#ECF8EE] px-2.5 py-1 text-[12px] font-medium text-[#1E7330]">{b.timing}</span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pl-14 sm:flex-nowrap sm:pl-0">
+                  <span className="rounded-md sm:whitespace-nowrap bg-[#ECF8EE] px-2.5 py-1 text-[12px] font-medium text-[#1E7330]">{b.timing}</span>
                   <a href="#counselling" className="whitespace-nowrap text-[14px] font-medium text-[#1E7330] hover:underline">
                     Enquire
                   </a>
@@ -639,7 +611,7 @@ export default function CourseDetailPage() {
             </p>
             <div className="mt-8 rounded-xl bg-white p-5">
               <div className="text-[13px] text-slate-500">Or call us directly</div>
-              <a href={`tel:${PHONE}`} className="mt-1 flex items-center gap-2.5 text-xl font-semibold text-[#01202B] hover:text-[#1E7330]">
+              <a href={telHref(PHONE)} className="mt-1 flex items-center gap-2.5 text-xl font-semibold text-[#01202B] hover:text-[#1E7330]">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ECF8EE] text-[#2E9E44]">
                   <Phone className="h-4 w-4" />
                 </span>
@@ -678,7 +650,7 @@ export default function CourseDetailPage() {
           </div>
         </div>
         <div className="flex shrink-0 gap-2">
-          <a href={`tel:${PHONE}`} aria-label={`Call ${PHONE}`} className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-[#1E7330]">
+          <a href={telHref(PHONE)} aria-label={`Call ${PHONE}`} className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-[#1E7330]">
             <Phone className="h-5 w-5" />
           </a>
           <button

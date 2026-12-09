@@ -3,21 +3,11 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
+import { fromDb, splitScore, wallEntries, type ClientResultEntry } from "../../lib/results";
 
 type Topper = { name: string; score: string; exam: string; tab: "NEET" | "IIT-JEE" | "Class 10" };
 
 const R = HIND_GURU_SITE_DATA.prospectus2026.results2026;
-
-/** Split "706 (VMMC New Delhi)" into a big number and a small note. */
-function splitScore(raw: string) {
-  const bullet = raw.indexOf("•");
-  const paren = raw.indexOf("(");
-  if (paren > 0 && (bullet < 0 || paren < bullet)) {
-    return { big: raw.slice(0, paren).trim(), small: raw.slice(paren + 1).replace(/\)$/, "").trim() };
-  }
-  if (bullet > 0) return { big: raw.slice(0, bullet).trim(), small: raw.slice(bullet + 1).trim() };
-  return { big: raw, small: "" };
-}
 
 const TOPPERS: Topper[] = [
   ...R.neet2024.slice(0, 4).map((t) => ({ name: t.name, score: t.score, exam: t.exam, tab: "NEET" as const })),
@@ -37,9 +27,28 @@ const TONES: Record<Topper["tab"], { bg: string; fg: string }> = {
 
 export type ResultsTab = (typeof TABS)[number];
 
-export function ResultsShowcase({ initialTab = "All" }: { initialTab?: ResultsTab }) {
+const CURATED_ALL = [0, 8, 12, 1, 4, 13, 9, 2].map((i) => TOPPERS[i]!);
+
+/** Admin-added results (newest year first) go in front of the prospectus toppers. */
+function withExtra(extra: ClientResultEntry[]): Topper[] {
+  const unique = new Set(wallEntries(extra).map((e) => e.key));
+  return fromDb(extra)
+    .filter((e) => unique.has(e.key))
+    .filter((e): e is typeof e & { exam: Topper["tab"] } => e.exam === "NEET" || e.exam === "IIT-JEE" || e.exam === "Class 10")
+    .sort((a, b) => b.year - a.year)
+    .map((e) => ({ name: e.name, score: e.detail ? `${e.score} (${e.detail})` : e.score, exam: e.label, tab: e.exam }));
+}
+
+export function ResultsShowcase({ initialTab = "All", extra = [] }: { initialTab?: ResultsTab; extra?: ClientResultEntry[] }) {
   const [tab, setTab] = useState<ResultsTab>(initialTab);
-  const list = (tab === "All" ? [TOPPERS[0]!, TOPPERS[8]!, TOPPERS[12]!, TOPPERS[1]!, TOPPERS[4]!, TOPPERS[13]!, TOPPERS[9]!, TOPPERS[2]!] : TOPPERS.filter((t) => t.tab === tab)).slice(0, 8);
+  const added = withExtra(extra);
+  const seen = new Set<string>();
+  const list = (tab === "All" ? [...added.slice(0, 4), ...CURATED_ALL] : [...added, ...TOPPERS].filter((t) => t.tab === tab))
+    .filter((t) => {
+      const k = `${t.tab}-${t.name}-${t.exam}`;
+      return !seen.has(k) && !!seen.add(k);
+    })
+    .slice(0, 8);
 
   return (
     <div>

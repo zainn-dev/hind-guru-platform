@@ -1,29 +1,26 @@
 import { NextResponse } from "next/server";
 import { contactEnquirySchema } from "@hind-guru/validation";
+import type { Lead } from "../../../lib/schemas";
+import { newId, stamp, store } from "../../../lib/server/store";
 
 /**
  * Counselling / contact enquiries from the website.
  *
- * Where a lead goes, in order:
- *  1. LEAD_WEBHOOK_URL (server env var) — any endpoint that accepts a JSON POST, e.g. a Google Apps
- *     Script web app that appends a row to a Google Sheet:
+ * A lead is saved in the database (DATABASE_URL) and shows up in Admin → Leads. Optionally it is also
+ * POSTed as JSON to LEAD_WEBHOOK_URL — e.g. a Google Apps Script web app that appends a row to a sheet:
  *
- *       function doPost(e) {
- *         const d = JSON.parse(e.postData.contents);
- *         SpreadsheetApp.getActiveSheet().appendRow([
- *           d.createdAt, d.firstName + " " + d.lastName, d.mobile, d.email, d.courseInterest, d.message, d.page,
- *         ]);
- *         return ContentService.createTextOutput("ok");
- *       }
+ *   function doPost(e) {
+ *     const d = JSON.parse(e.postData.contents);
+ *     SpreadsheetApp.getActiveSheet().appendRow([
+ *       d.createdAt, d.firstName + " " + d.lastName, d.mobile, d.email, d.courseInterest, d.message, d.page,
+ *     ]);
+ *     return ContentService.createTextOutput("ok");
+ *   }
  *
- *  2. The Hind Guru API (NEXT_PUBLIC_API_URL, or localhost:4000 during development).
- *
- * If neither is reachable the route answers 503 and the form offers WhatsApp / call instead,
- * so a student is never told "received" when nothing was saved.
+ * The request succeeds if at least one of the two worked. Otherwise it answers 503 and the form offers
+ * WhatsApp / call instead, so a student is never told "received" when nothing was saved.
  */
 export const dynamic = "force-dynamic";
-
-const DEV_API = process.env.NODE_ENV === "production" ? undefined : "http://localhost:4000/api/v1";
 
 export async function POST(req: Request) {
   let body: unknown;
@@ -38,40 +35,32 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: false, message: parsed.error.issues[0]?.message ?? "Invalid enquiry" }, { status: 400 });
   }
 
-  const lead = {
-    id: `enq-${crypto.randomUUID().slice(0, 8)}`,
+  const lead = stamp(newId("lead"), {
     ...parsed.data,
     page: req.headers.get("referer") ?? "",
-    createdAt: new Date().toISOString(),
-  };
+    status: "new",
+  }) as Lead;
 
-  const webhook = process.env.LEAD_WEBHOOK_URL;
-  const api = process.env.NEXT_PUBLIC_API_URL || DEV_API;
+  const [saved, sent] = await Promise.all([
+    store.put("leads", lead).then(
+      () => true,
+      (e) => {
+        console.error("[leads] save failed", e);
+        return false;
+      },
+    ),
+    process.env.LEAD_WEBHOOK_URL
+      ? fetch(process.env.LEAD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(lead),
+        }).then(
+          (r) => r.ok,
+          () => false,
+        )
+      : Promise.resolve(false),
+  ]);
 
-  if (webhook) {
-    try {
-      const r = await fetch(webhook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(lead) });
-      if (r.ok) return NextResponse.json({ success: true, data: { enquiryId: lead.id } }, { status: 201 });
-    } catch {
-      /* fall through to the API */
-    }
-  }
-
-  if (api) {
-    try {
-      const r = await fetch(`${api.replace(/\/$/, "")}/contact`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
-      if (r.ok) {
-        const j = (await r.json().catch(() => null)) as { data?: { enquiryId?: string } } | null;
-        return NextResponse.json({ success: true, data: { enquiryId: j?.data?.enquiryId ?? lead.id } }, { status: 201 });
-      }
-    } catch {
-      /* not reachable */
-    }
-  }
-
+  if (saved || sent) return NextResponse.json({ success: true, data: { enquiryId: lead.id } }, { status: 201 });
   return NextResponse.json({ success: false, message: "Enquiries cannot be saved right now" }, { status: 503 });
 }

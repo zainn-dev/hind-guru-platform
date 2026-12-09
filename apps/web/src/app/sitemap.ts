@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
+import { listPublishedPosts } from "../lib/server/data";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const BASE = "https://thehindguru.com";
+
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "",
     "/courses",
@@ -10,19 +15,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/study-materials",
     "/gallery",
     "/scholarship",
+    "/scholarship/admit-card",
     "/guru-ai",
     "/guru-connect",
     "/guru-quick-meet",
     "/results",
+    "/blog",
     "/about",
     "/philosophy",
     "/contact",
     "/faq",
     "/login",
-    "/register",
   ];
-  return routes.map((route) => ({
-    url: `https://thehindguru.com${route}`,
-    lastModified: new Date(),
-  }));
+  const posts = await listPublishedPosts();
+  return [
+    ...routes.map((route) => ({ url: `${BASE}${route}`, lastModified: new Date() })),
+    ...posts.map((p) => ({ url: `${BASE}/blog/${p.slug}`, lastModified: new Date(p.updatedAt) })),
+  ];
 }

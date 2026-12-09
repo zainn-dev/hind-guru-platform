@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { FALLBACK_COURSES } from "../../../lib/webClient";
+import { getCourses } from "../../../lib/server/siteContent";
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const course = FALLBACK_COURSES.find((c) => c.slug === params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const course = (await getCourses()).find((c) => c.slug === params.slug);
   if (!course) return { title: "Course" };
   return {
     title: { absolute: `${course.title} | The Hind Guru Academy` },

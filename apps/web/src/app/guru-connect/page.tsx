@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import { Paperclip, Send, ShieldCheck } from "lucide-react";
-import { FALLBACK_FACULTY, getSavedSession, webApi } from "../../lib/webClient";
+import { getSavedSession, webApi } from "../../lib/webClient";
+import { useSiteContent } from "../../components/SiteContentProvider";
 
 export default function GuruConnectPage() {
-  const [selectedFacultyId, setSelectedFacultyId] = useState(FALLBACK_FACULTY[2]!.id);
+  const { faculty: FACULTY } = useSiteContent();
+  const [selectedFacultyId, setSelectedFacultyId] = useState((FACULTY[2] ?? FACULTY[0])?.id ?? "");
   const [messages, setMessages] = useState([
     {
       id: "m1",
@@ -23,7 +25,7 @@ export default function GuruConnectPage() {
   const [input, setInput] = useState("");
   const [attachment, setAttachment] = useState("");
 
-  const activeFaculty = FALLBACK_FACULTY.find((f) => f.id === selectedFacultyId) || FALLBACK_FACULTY[0]!;
+  const activeFaculty = FACULTY.find((f) => f.id === selectedFacultyId) || FACULTY[0]!;
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -55,7 +57,7 @@ export default function GuruConnectPage() {
           </span>
         </div>
         <div className="space-y-2 max-h-[460px] overflow-y-auto">
-          {FALLBACK_FACULTY.map((f) => (
+          {FACULTY.map((f) => (
             <button
               key={f.id}
               type="button"
@@ -108,17 +110,17 @@ export default function GuruConnectPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={`Message ${activeFaculty.name} about your doubt...`}
-              className="flex-1 rounded-xl border border-[#2E9E44]/25 bg-white px-4 py-2.5 text-sm"
+              className="min-w-0 flex-1 rounded-xl border border-[#2E9E44]/25 bg-white px-3 sm:px-4 py-2.5 text-sm"
             />
             <button
               type="button"
               onClick={() => setAttachment("doubt-screenshot.png")}
               title="Attach sample file"
-              className="rounded-xl border border-[#2E9E44]/25 bg-white px-3 text-[#1E7330]"
+              className="shrink-0 rounded-xl border border-[#2E9E44]/25 bg-white px-3 text-[#1E7330]"
             >
               <Paperclip className="h-4 w-4" />
             </button>
-            <button type="submit" className="rounded-xl bg-[#2E9E44] px-5 text-white font-bold">
+            <button type="submit" aria-label="Send" className="shrink-0 rounded-xl bg-[#2E9E44] px-4 sm:px-5 text-white font-bold">
               <Send className="h-4 w-4" />
             </button>
           </div>

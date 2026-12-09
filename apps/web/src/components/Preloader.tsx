@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { PencilGlyph } from "./illustrations/Pencil";
+import { PreloaderTree } from "./illustrations/PreloaderTree";
 
 /**
  * Brand intro shown on every full page load.
@@ -24,7 +25,7 @@ const LETTERS = (() => {
   });
 })();
 
-const MIN_VISIBLE_MS = 3800; // full write + tagline
+const MIN_VISIBLE_MS = 4300; // full write + tagline + the tree growing and dropping its first leaves
 const MAX_WAIT_MS = 6000; // never block the site longer than this
 
 export function Preloader() {
@@ -99,6 +100,7 @@ export function Preloader() {
         }
       }}
     >
+      <PreloaderTree />
       <div className="hg-pre-inner">
         <p className="hg-pre-eyebrow">Welcome to</p>
 

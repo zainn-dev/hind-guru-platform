@@ -4,15 +4,17 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowRight, Eye, EyeOff, Lock, Mail } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Hash, Lock } from "lucide-react";
 import { AuthShowcasePanel } from "../../components/AuthShowcasePanel";
-import { findLocalRegisteredUser, saveSession, webApi } from "../../lib/webClient";
+import { useContact } from "../../components/SiteContentProvider";
 
+/** Student & parent portal login: roll number + PIN given by the academy at admission. */
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const { phone: ADMISSIONS_PHONE, tel } = useContact();
+  const [rollNo, setRollNo] = useState("");
+  const [pin, setPin] = useState("");
+  const [showPin, setShowPin] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -21,152 +23,121 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await webApi.auth.login({ email: email.trim(), password });
-      saveSession({
-        user: res.data.user,
-        accessToken: res.data.tokens.accessToken,
-        refreshToken: res.data.tokens.refreshToken,
+      const res = await fetch("/api/student/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ rollNo: rollNo.trim(), pin: pin.trim() }),
       });
-      const dest =
-        res.data.user.role === "ADMIN" || res.data.user.role === "SUPER_ADMIN"
-          ? "/admin"
-          : res.data.user.role === "FACULTY"
-          ? "/faculty-portal"
-          : "/dashboard";
-      router.push(dest);
-    } catch (err) {
-      // Check locally registered accounts if API backend is not reachable
-      const localUser = findLocalRegisteredUser(email, password);
-      if (localUser) {
-        saveSession({
-          user: localUser,
-          accessToken: "local-session-token",
-          refreshToken: "local-refresh-token",
-        });
-        router.push("/dashboard");
+      const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+      if (!res.ok || !json?.success) {
+        setError(json?.message ?? "Login failed. Please try again.");
         return;
       }
-
-      if (err instanceof Error && !err.message.toLowerCase().includes("fetch")) {
-        setError(err.message);
-      } else {
-        setError("Account not found or incorrect password. New student? Create your account below.");
-      }
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      setError("Could not reach the server. Check your internet connection.");
     } finally {
       setLoading(false);
     }
   }
 
+  const input =
+    "w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm text-[#01202B] focus:border-[#2E9E44] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/20";
+
   return (
     <div className="container-page !max-w-6xl py-8 sm:py-12 lg:min-h-[calc(100vh-96px)] flex items-center">
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-        {/* Left: animated 2D illustration panel */}
         <div className="lg:col-span-7 order-2 lg:order-1">
           <AuthShowcasePanel mode="login" />
         </div>
 
-        {/* Right: Compact Right-Aligned Sign-In Card */}
         <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center items-center">
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card rounded-2xl p-5 sm:p-7 w-full max-w-[420px] space-y-4 shadow-[0_24px_60px_-14px_rgba(46,158,68,0.18)]"
+            className="w-full max-w-[420px] space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_16px_40px_-12px_rgba(1,32,43,0.14)] sm:p-7"
           >
-            {/* Mode Switcher */}
-            <div className="grid grid-cols-2 rounded-2xl bg-[#2E9E44]/[0.08] p-1 border border-[#2E9E44]/10">
-              <div className="rounded-xl bg-[#2E9E44] py-2 text-center text-xs font-extrabold text-white shadow-sm">
-                Sign In
-              </div>
-              <Link
-                href="/register"
-                className="rounded-xl py-2 text-center text-xs font-extrabold text-[#1E7330] hover:bg-white/60 transition"
-              >
-                Create Account
-              </Link>
-            </div>
-
             <div className="space-y-1">
-              <h1 className="text-2xl font-extrabold text-[#01202B] tracking-tight">
-                Sign in to Portal
-              </h1>
-              <p className="text-xs text-[#667085]">
-                Enter your registered email and password to continue.
+              <p className="text-sm font-semibold text-[#1E7330]">Student &amp; Parent Portal</p>
+              <h1 className="text-2xl font-semibold text-[#01202B]">Log in</h1>
+              <p className="text-[13px] text-slate-600">
+                See attendance, test marks and batch rank. Parents use their child&apos;s roll number and PIN.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="login-email" className="block text-xs font-bold text-[#1E7330]">
-                  Email Address
+                <label htmlFor="login-roll" className="block text-[13px] font-medium text-[#01202B]">
+                  Roll number
                 </label>
                 <div className="relative">
-                  <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Hash className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
-                    id="login-email"
-                    type="email"
+                    id="login-roll"
                     required
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#01202B] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
+                    autoComplete="username"
+                    autoCapitalize="characters"
+                    placeholder="e.g. HG2027-104"
+                    value={rollNo}
+                    onChange={(e) => setRollNo(e.target.value)}
+                    className={`${input} pl-10 pr-4 uppercase placeholder:normal-case`}
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label htmlFor="login-password" className="block text-xs font-bold text-[#1E7330]">
-                    Password
-                  </label>
-                  <Link href="/forgot-password" className="text-[11px] font-bold text-[#1E7330] hover:underline">
-                    Forgot Password?
-                  </Link>
-                </div>
+                <label htmlFor="login-pin" className="block text-[13px] font-medium text-[#01202B]">
+                  PIN
+                </label>
                 <div className="relative">
-                  <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
-                    id="login-password"
-                    type={showPassword ? "text" : "password"}
+                    id="login-pin"
+                    type={showPin ? "text" : "password"}
                     required
+                    inputMode="numeric"
                     autoComplete="current-password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#2E9E44]/20 bg-white pl-10 pr-11 py-2.5 text-sm text-[#01202B] focus:outline-none focus:ring-2 focus:ring-[#2E9E44]/25"
+                    placeholder="4–8 digit PIN"
+                    value={pin}
+                    onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 8))}
+                    className={`${input} pl-10 pr-11`}
                   />
                   <button
                     type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1E7330] p-1"
+                    onClick={() => setShowPin((v) => !v)}
+                    aria-label={showPin ? "Hide PIN" : "Show PIN"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#1E7330]"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
 
               {error && (
-                <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[13px] font-medium text-rose-700">
                   {error}
                 </div>
               )}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2E9E44] py-3.5 text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(46,158,68,0.28)] hover:bg-[#1E7330] transition disabled:opacity-70"
-              >
-                <span>{loading ? "Signing in..." : "Sign In"}</span>
-                <ArrowRight className="h-4 w-4 text-[#FFD447]" />
+              <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-70">
+                {loading ? "Logging in…" : "Log in"} <ArrowRight className="h-4 w-4" />
               </button>
             </form>
 
-            <div className="pt-3 border-t border-[#2E9E44]/10 text-center text-xs text-slate-600 font-medium">
-              New to The Hind Guru Academy?{" "}
-              <Link href="/register" className="font-extrabold text-[#1E7330] hover:underline">
-                Create Student Account →
+            <p className="text-[12.5px] leading-relaxed text-slate-600">
+              Roll number and PIN are given by the academy at admission. Forgot your PIN? Call{" "}
+              <a href={tel} className="font-medium text-[#1E7330] underline">
+                {ADMISSIONS_PHONE}
+              </a>
+              .
+            </p>
+
+            <div className="border-t border-slate-200 pt-4 text-center text-[13px] text-slate-600">
+              Not a Hind Guru student yet?{" "}
+              <Link href="/scholarship#register" className="font-semibold text-[#1E7330] hover:underline">
+                Register for HGST →
               </Link>
             </div>
           </motion.div>

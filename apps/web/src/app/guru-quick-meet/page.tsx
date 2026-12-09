@@ -2,12 +2,15 @@
 
 import React, { useState } from "react";
 import { Calendar, Clock, Video } from "lucide-react";
-import { FALLBACK_FACULTY, getSavedSession, webApi } from "../../lib/webClient";
+import { getSavedSession, webApi } from "../../lib/webClient";
+import { useSiteContent } from "../../components/SiteContentProvider";
 
 const TIME_SLOTS = ["10:30", "12:00", "15:00", "16:30", "18:00"];
 
 export default function GuruQuickMeetPage() {
-  const [facultyId, setFacultyId] = useState(FALLBACK_FACULTY[1]!.id);
+  const { faculty: FACULTY } = useSiteContent();
+  const demoFaculty = FACULTY[1] ?? FACULTY[0];
+  const [facultyId, setFacultyId] = useState(demoFaculty?.id ?? "");
   const [slotDate, setSlotDate] = useState("2026-12-12");
   const [slotTime, setSlotTime] = useState("16:30");
   const [topic, setTopic] = useState("");
@@ -15,8 +18,8 @@ export default function GuruQuickMeetPage() {
   const [bookings, setBookings] = useState([
     {
       id: "qm-demo-1",
-      facultyId: FALLBACK_FACULTY[1]!.id,
-      facultyName: FALLBACK_FACULTY[1]!.name,
+      facultyId: demoFaculty?.id ?? "",
+      facultyName: demoFaculty?.name ?? "Faculty",
       slotDate: "2026-12-06",
       slotTime: "16:00",
       topic: "Rotational inertia & rolling without slipping",
@@ -36,7 +39,7 @@ export default function GuruQuickMeetPage() {
       return;
     }
 
-    const faculty = FALLBACK_FACULTY.find((f) => f.id === facultyId)!;
+    const faculty = FACULTY.find((f) => f.id === facultyId)!;
     if (getSavedSession()) {
       try {
         const res = await webApi.quickMeet.book({
@@ -90,7 +93,7 @@ export default function GuruQuickMeetPage() {
               onChange={(e) => setFacultyId(e.target.value)}
               className="w-full rounded-xl border border-[#2E9E44]/20 bg-white px-4 py-2.5 text-sm font-semibold"
             >
-              {FALLBACK_FACULTY.map((f) => (
+              {FACULTY.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.name} ({f.subject})
                 </option>
@@ -165,8 +168,8 @@ export default function GuruQuickMeetPage() {
               </span>
             </div>
             <p className="text-sm text-slate-700">{b.topic}</p>
-            <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" /> {b.slotDate}
                 </span>
