@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, FileCheck2 } from "lucide-react";
+import { ArrowRight, Atom, BookOpen, Clock, FileCheck2, Landmark, Scale, Stethoscope, type LucideIcon } from "lucide-react";
 import type { Course } from "@hind-guru/types";
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -11,13 +11,29 @@ const CATEGORY_LABEL: Record<string, string> = {
   UPSC: "UPSC",
 };
 
-export function CourseCard({ course }: { course: Course }) {
+const CATEGORY_ICON: Record<string, LucideIcon> = {
+  NEET: Stethoscope,
+  IIT_JEE: Atom,
+  FOUNDATION: BookOpen,
+  CUET_CLAT: Scale,
+  UPSC: Landmark,
+};
+
+/** `showPhoto={false}` swaps the faculty photo for the course-category icon (used on the home page). */
+export function CourseCard({ course, showPhoto = true }: { course: Course; showPhoto?: boolean }) {
+  const Icon = CATEGORY_ICON[course.category] ?? BookOpen;
   return (
     <article className="card-3d group rounded-3xl p-6 flex h-full flex-col">
       <div className="flex items-start gap-4">
-        <div className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-2xl overflow-hidden shrink-0 border border-slate-200 bg-[#ECF8EE]">
-          <img src={course.thumbnailUrl} alt="" className="h-full w-full object-cover" loading="lazy" />
-        </div>
+        {showPhoto ? (
+          <div className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-2xl overflow-hidden shrink-0 border border-slate-200 bg-[#ECF8EE]">
+            <img src={course.thumbnailUrl} alt="" className="h-full w-full object-cover" loading="lazy" />
+          </div>
+        ) : (
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#2E9E44] to-[#14532D] text-white shadow-[0_10px_20px_-10px_rgba(20,83,45,0.7)]">
+            <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
+          </div>
+        )}
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-full bg-[#FFD447] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#14532D]">

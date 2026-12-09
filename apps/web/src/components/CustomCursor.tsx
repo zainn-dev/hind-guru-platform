@@ -93,8 +93,13 @@ export function CustomCursor() {
       ring.classList.remove("is-visible");
     };
     // after scrolling (wheel / smooth scroll) a different element sits under the pointer
+    let scrollRaf = 0;
     const onScroll = () => {
-      if (seen) setState(document.elementFromPoint(mx, my));
+      if (!seen || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        setState(document.elementFromPoint(mx, my));
+      });
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -104,6 +109,7 @@ export function CustomCursor() {
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(scrollRaf);
       root.classList.remove("hg-cursor-on");
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);

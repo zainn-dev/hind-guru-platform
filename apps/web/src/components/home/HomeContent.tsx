@@ -24,7 +24,7 @@ import { PopularCourses } from "./PopularCourses";
 import { CourseFinder } from "./CourseFinder";
 import { HomeHero } from "./HomeHero";
 import { DailyQuiz } from "./DailyQuiz";
-import { ResultsShowcase } from "./ResultsShowcase";
+import { ResultsSpotlight } from "./ResultsSpotlight";
 import type { ClientResultEntry } from "../../lib/results";
 import { CounsellingForm } from "../CounsellingForm";
 import { Mark } from "../Mark";
@@ -288,31 +288,7 @@ export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
       </section>
 
       {/* ================= RESULTS ================= */}
-      <section className="section bg-[#F8F8F8]">
-        <div className="container-page">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <H2>
-                Inspired students. Inspired <Mark>results</Mark>
-              </H2>
-              <p className="mt-4 text-[15px] leading-relaxed text-slate-700">
-                Our results reflect the passion, hard work and effort of our students and teachers.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/courses" className="btn-primary">
-                Explore courses
-              </Link>
-              <Link href="/results" className="btn-secondary">
-                View our results
-              </Link>
-            </div>
-          </div>
-          <div className="mt-8">
-            <ResultsShowcase extra={resultsExtra} />
-          </div>
-        </div>
-      </section>
+      <ResultsSpotlight extra={resultsExtra} />
 
       {/* ================= TEACHERS ================= */}
       <section className="section">

@@ -2,8 +2,9 @@ import React from "react";
 
 /**
  * "Tree of life" for the preloader, standing behind the Hind Guru wordmark: a twisted trunk grows
- * out of the ground line, branches draw themselves upward, leaves pop open along them, roots spread
- * below the ground, then leaves keep falling and drifting across the screen.
+ * out of the ground line, branches draw themselves upward, a lush layered crown blooms open from the
+ * trunk outward with yellow blossoms on top, roots spread below the ground, then leaves keep falling
+ * and drifting across the screen.
  * Pure SVG + CSS (`.hg-tree*` / `.hg-leaf*` in globals.css) so it plays before React hydrates.
  * Everything is generated from a seeded random so server and browser render the same markup.
  * viewBox is 400 × 500 — `.hg-pre` sizes it with --th (height) and --tw (= 0.8 × height).
@@ -117,21 +118,80 @@ const CANOPY = (() => {
   return { branches, leaves };
 })();
 
+/**
+ * The lush crown: overlapping foliage clumps in three layers (deep shade at the back, brand green
+ * in the middle, sunlit highlights in front), filling a wide dome. They pop open from the trunk
+ * outward once the branches have grown, then a few brand-yellow blossoms open on top.
+ */
+type Blob = { x: number; y: number; r: number; delay: number };
+const CROWN = { cx: 200, cy: 128, rx: 172, ry: 104 };
+const FOLIAGE = (() => {
+  const rand = seeded(7);
+  const layers: Blob[][] = [[], [], []];
+  const delayFor = (x: number, y: number) => {
+    const d = Math.hypot(x - TRUNK_TOP.x, y - TRUNK_TOP.y);
+    return +(1.05 + (d / 190) * 0.95 + rand() * 0.18).toFixed(2);
+  };
+  const add = (layer: number, x: number, y: number, r: number) =>
+    layers[layer]!.push({ x: r1(x), y: r1(y), r: r1(r), delay: +(delayFor(x, y) + layer * 0.12).toFixed(2) });
+  // inside the dome? (flattened underside so the trunk and the wordmark stay clear)
+  const inside = (x: number, y: number, k = 1) => {
+    const nx = (x - CROWN.cx) / (CROWN.rx * k);
+    const ny = (y - CROWN.cy) / (CROWN.ry * k * (y > CROWN.cy ? 0.62 : 1));
+    return nx * nx + ny * ny <= 1;
+  };
+  // outline of the dome, so the edge reads as a scalloped canopy
+  for (let i = 0; i <= 22; i++) {
+    const th = Math.PI * (0.96 + (i / 22) * 1.08);
+    const below = Math.sin(th) > 0;
+    const x = CROWN.cx + Math.cos(th) * CROWN.rx * 0.86;
+    const y = CROWN.cy + Math.sin(th) * CROWN.ry * (below ? 0.5 : 0.86);
+    add(0, x, y, 30 + rand() * 12);
+  }
+  for (let i = 0; i < 9; i++) add(0, CROWN.cx + (i / 8 - 0.5) * CROWN.rx * 1.5, CROWN.cy + CROWN.ry * 0.42 + rand() * 6, 26 + rand() * 8);
+  // body
+  let tries = 0;
+  while (layers[1]!.length < 30 && tries++ < 600) {
+    const x = CROWN.cx + (rand() * 2 - 1) * CROWN.rx;
+    const y = CROWN.cy + (rand() * 2 - 1) * CROWN.ry;
+    if (inside(x, y, 0.9)) add(1, x, y, 22 + rand() * 14);
+  }
+  // sunlit highlights, mostly towards the top-left (the light comes from there)
+  tries = 0;
+  while (layers[2]!.length < 18 && tries++ < 600) {
+    const x = CROWN.cx + (rand() * 2 - 1.15) * CROWN.rx * 0.85;
+    const y = CROWN.cy + (rand() * 2 - 1.25) * CROWN.ry * 0.8;
+    if (inside(x, y, 0.82)) add(2, x, y, 12 + rand() * 10);
+  }
+  const blossoms = Array.from({ length: 14 }, () => {
+    let x = 0, y = 0;
+    for (let k = 0; k < 50; k++) {
+      x = CROWN.cx + (rand() * 2 - 1) * CROWN.rx;
+      y = CROWN.cy + (rand() * 2 - 1) * CROWN.ry;
+      if (inside(x, y, 0.85)) break;
+    }
+    return { x: r1(x), y: r1(y), s: +(0.8 + rand() * 0.5).toFixed(2), delay: +(2.35 + rand() * 0.7).toFixed(2) };
+  });
+  return { layers, blossoms };
+})();
+
+const FOLIAGE_FILL = ["url(#hg-fol-0)", "url(#hg-fol-1)", "url(#hg-fol-2)"];
+
 const ROOTS = (() => {
   const rand = seeded(29);
   const roots: Seg[] = [];
   const grow = (x: number, y: number, ang: number, len: number, w: number, depth: number, start: number) => {
     const seg = bentSegment(x, y, ang, len, (rand() - 0.5) * len * 0.5);
     roots.push({ d: seg.d, w: r1(w), delay: +start.toFixed(2) });
-    if (depth === 3) return;
-    const n = rand() < 0.5 ? 3 : 2;
+    if (depth === 2) return;
+    const n = rand() < 0.4 ? 3 : 2;
     for (let c = 0; c < n; c++) {
       let a = ang + 0.55 * (c - (n - 1) / 2) + (rand() - 0.5) * 0.3;
       a += (Math.PI / 2 - a) * 0.15; // keep heading down
       grow(seg.ex, seg.ey, a, len * (0.68 + rand() * 0.12), Math.max(w * 0.58, 0.8), depth + 1, start + 0.22);
     }
   };
-  const MAIN = 6;
+  const MAIN = 5;
   for (let i = 0; i < MAIN; i++) {
     const f = i / (MAIN - 1);
     const ang = (28 + f * 124 + (rand() - 0.5) * 10) * (Math.PI / 180);
@@ -205,6 +265,20 @@ export function PreloaderTree() {
               <stop offset="0%" stopColor="#FFD447" stopOpacity="0.38" />
               <stop offset="100%" stopColor="#FFD447" stopOpacity="0" />
             </radialGradient>
+            {/* foliage clumps: lit from the top-left */}
+            <radialGradient id="hg-fol-0" cx="0.38" cy="0.32" r="0.75">
+              <stop offset="0%" stopColor="#2E9E44" />
+              <stop offset="100%" stopColor="#14532D" />
+            </radialGradient>
+            <radialGradient id="hg-fol-1" cx="0.36" cy="0.3" r="0.75">
+              <stop offset="0%" stopColor="#4CB25C" />
+              <stop offset="70%" stopColor="#2E9E44" />
+              <stop offset="100%" stopColor="#1E7330" />
+            </radialGradient>
+            <radialGradient id="hg-fol-2" cx="0.35" cy="0.3" r="0.8">
+              <stop offset="0%" stopColor="#8FD889" />
+              <stop offset="100%" stopColor="#5CC46E" />
+            </radialGradient>
             <linearGradient id="hg-bark" x1="0" x2="1">
               <stop offset="0%" stopColor={BARK} />
               <stop offset="55%" stopColor={BARK_MID} />
@@ -235,12 +309,31 @@ export function PreloaderTree() {
           </g>
 
           <g className="hg-tree-crown">
+            {FOLIAGE.layers[0]!.map((b, i) => (
+              <circle key={i} className="hg-tree-blob" cx={b.x} cy={b.y} r={b.r} fill={FOLIAGE_FILL[0]} style={{ animationDelay: `${b.delay}s` }} />
+            ))}
             {CANOPY.branches.map((b, i) => (
               <path key={i} className="hg-tree-branch" d={b.d} strokeWidth={b.w} pathLength={1} style={{ animationDelay: `${b.delay}s` }} />
+            ))}
+            {FOLIAGE.layers[1]!.map((b, i) => (
+              <circle key={i} className="hg-tree-blob" cx={b.x} cy={b.y} r={b.r} fill={FOLIAGE_FILL[1]} style={{ animationDelay: `${b.delay}s` }} />
             ))}
             {CANOPY.leaves.map((l, i) => (
               <g key={i} transform={`translate(${l.x} ${l.y}) rotate(${l.rot}) scale(${l.s})`}>
                 <path className="hg-tree-leaf" d={LEAF_D} fill={l.color} style={{ animationDelay: `${l.delay}s` }} />
+              </g>
+            ))}
+            {FOLIAGE.layers[2]!.map((b, i) => (
+              <circle key={i} className="hg-tree-blob is-light" cx={b.x} cy={b.y} r={b.r} fill={FOLIAGE_FILL[2]} style={{ animationDelay: `${b.delay}s` }} />
+            ))}
+            {FOLIAGE.blossoms.map((b, i) => (
+              <g key={i} transform={`translate(${b.x} ${b.y}) scale(${b.s})`}>
+                <g className="hg-tree-blossom" style={{ animationDelay: `${b.delay}s` }}>
+                  {[0, 72, 144, 216, 288].map((a) => (
+                    <ellipse key={a} cx="0" cy="-3.6" rx="2.6" ry="3.6" fill="#FFD447" transform={`rotate(${a})`} />
+                  ))}
+                  <circle r="1.9" fill="#F59E0B" />
+                </g>
               </g>
             ))}
           </g>

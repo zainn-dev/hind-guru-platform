@@ -81,8 +81,9 @@ export function ResultsShowcase({ initialTab = "All", extra = [] }: { initialTab
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.25 }}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-[0_18px_36px_-20px_rgba(20,83,45,0.45)]"
               >
+                <div aria-hidden="true" className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${tone.fg}, ${tone.fg}55)` }} />
                 <div className="flex items-center gap-3 px-4 pt-4">
                   <span
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-semibold"
@@ -96,7 +97,7 @@ export function ResultsShowcase({ initialTab = "All", extra = [] }: { initialTab
                   </div>
                 </div>
                 <div className="mt-4 border-t border-dashed border-slate-200 px-4 py-3">
-                  <div className="text-[22px] font-semibold leading-tight" style={{ color: tone.fg }}>
+                  <div className="text-[24px] font-bold leading-tight tracking-tight" style={{ color: tone.fg }}>
                     {big}
                   </div>
                   <div className="mt-0.5 min-h-[18px] truncate text-[12px] text-slate-500">{small}</div>

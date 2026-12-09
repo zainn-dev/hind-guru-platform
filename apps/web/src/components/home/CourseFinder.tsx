@@ -130,7 +130,7 @@ export function CourseFinder() {
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.25 }}
             >
-              <CourseCard course={course} />
+              <CourseCard course={course} showPhoto={false} />
             </motion.div>
           ))}
         </AnimatePresence>
