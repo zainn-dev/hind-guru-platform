@@ -76,7 +76,7 @@ function CountUp({ to, decimals = 0, prefix = "", suffix = "", suffixClass = "" 
  */
 export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }) {
   return (
-    <section aria-labelledby="results-h" className="relative overflow-hidden bg-[#0B2E17] py-12 text-white sm:py-14 lg:py-14">
+    <section aria-labelledby="results-h" className="relative overflow-hidden bg-[#0B2E17] py-12 text-white sm:py-14 lg:py-10">
       {/* glows */}
       <div
         aria-hidden="true"
@@ -95,10 +95,10 @@ export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }
       <div className="container-page relative">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD447]/40 bg-[#FFD447]/10 px-3 py-1 text-[12px] font-semibold uppercase tracking-wider text-[#FFD447]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD447]/40 bg-[#FFD447]/10 px-3 py-1 text-[12px] font-semibold uppercase lg:py-0.5 lg:text-[11px] tracking-wider text-[#FFD447]">
               <Trophy className="h-3.5 w-3.5" aria-hidden="true" /> Results 2024–26
             </span>
-            <h2 id="results-h" className="mt-3 text-[26px] font-semibold leading-[1.2] sm:mt-4 sm:text-[32px] lg:text-[36px]">
+            <h2 id="results-h" className="mt-3 text-[26px] font-semibold leading-[1.2] sm:mt-4 sm:text-[32px] lg:mt-2.5 lg:text-[32px]">
               Inspired students. Inspired{" "}
               <span className="relative whitespace-nowrap text-[#FFD447]">
                 results
@@ -107,7 +107,7 @@ export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }
                 </svg>
               </span>
             </h2>
-            <p className="mt-3 text-[14px] leading-relaxed text-white/75 sm:mt-3 sm:text-[15px]">
+            <p className="mt-3 text-[14px] leading-relaxed text-white/75 sm:mt-3 sm:text-[15px] lg:mt-2 lg:text-[14px]">
               Our results reflect the passion, hard work and effort of our students and teachers.
             </p>
           </div>
@@ -128,7 +128,7 @@ export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }
         </div>
 
         {/* headline results */}
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-3 md:items-stretch md:gap-4">
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-3 md:items-stretch md:gap-4 lg:mt-6">
           {STARS.map((s, i) => {
             const Icon = s.icon;
             return (
@@ -138,9 +138,9 @@ export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.55, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className={`group relative overflow-hidden rounded-2xl p-4 sm:rounded-3xl sm:p-5 lg:px-6 ${
+                className={`group relative overflow-hidden rounded-2xl p-4 sm:rounded-3xl sm:p-5 lg:rounded-2xl lg:px-5 lg:py-4 ${
                   s.featured
-                    ? "order-first col-span-2 bg-gradient-to-br from-[#FFD447] via-[#F7C531] to-[#E9A800] text-[#14532D] shadow-[0_30px_60px_-25px_rgba(255,212,71,0.75)] ring-1 ring-[#FFE58A] md:order-none md:col-span-1 md:-my-2 md:py-6"
+                    ? "order-first col-span-2 bg-gradient-to-br from-[#FFD447] via-[#F7C531] to-[#E9A800] text-[#14532D] shadow-[0_30px_60px_-25px_rgba(255,212,71,0.75)] ring-1 ring-[#FFE58A] md:order-none md:col-span-1 md:-my-2 md:py-6 lg:-my-1 lg:py-5"
                     : "border border-white/12 bg-white/[0.06]"
                 }`}
               >
@@ -158,22 +158,24 @@ export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }
                     {s.label}
                   </span>
                   <span
-                    className={`h-9 w-9 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10 sm:rounded-2xl ${s.featured ? "grid bg-[#14532D] text-[#FFD447]" : "hidden bg-[#FFD447]/15 text-[#FFD447] sm:grid"}`}
+                    className={`h-9 w-9 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10 sm:rounded-2xl lg:h-8 lg:w-8 lg:rounded-xl ${s.featured ? "grid bg-[#14532D] text-[#FFD447]" : "hidden bg-[#FFD447]/15 text-[#FFD447] sm:grid"}`}
                   >
-                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5 lg:h-4 lg:w-4" aria-hidden="true" />
                   </span>
                 </div>
+                <div className="lg:mt-3 lg:flex lg:items-center lg:gap-5">
                 <div
-                  className={`mt-3 font-bold leading-none tracking-tight sm:mt-4 ${s.featured ? "text-[44px] sm:text-[52px]" : "text-[30px] sm:text-[42px]"}`}
+                  className={`mt-3 shrink-0 font-bold leading-none tracking-tight sm:mt-4 lg:mt-0 ${s.featured ? "text-[44px] sm:text-[52px] lg:text-[46px]" : "text-[30px] sm:text-[42px] lg:text-[38px]"}`}
                 >
                   <CountUp to={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} suffixClass={s.featured ? "text-[#14532D]/60" : "text-white/60"} />
                 </div>
-                <div className={`mt-3 border-t pt-3 sm:mt-4 sm:pt-3 ${s.featured ? "border-[#14532D]/20" : "border-white/10"}`}>
-                  <div className={`truncate text-[14px] font-semibold sm:text-[16px] ${s.featured ? "text-[#14532D]" : "text-white"}`}>{s.name}</div>
-                  <div className={`mt-0.5 text-[11.5px] leading-snug sm:text-[13px] ${s.featured ? "text-[#14532D]/75" : "text-white/60"}`}>
+                <div className={`mt-3 min-w-0 border-t pt-3 sm:mt-4 sm:pt-3 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 ${s.featured ? "border-[#14532D]/20" : "border-white/10"}`}>
+                  <div className={`truncate text-[14px] font-semibold sm:text-[16px] lg:text-[15px] ${s.featured ? "text-[#14532D]" : "text-white"}`}>{s.name}</div>
+                  <div className={`mt-0.5 text-[11.5px] leading-snug sm:text-[13px] lg:text-[12px] ${s.featured ? "text-[#14532D]/75" : "text-white/60"}`}>
                     {s.exam}
                     {s.detail ? ` · ${s.detail}` : ""}
                   </div>
+                </div>
                 </div>
               </motion.div>
             );
@@ -181,7 +183,7 @@ export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }
         </div>
 
         {/* full wall */}
-        <div className="mt-7 rounded-2xl bg-white p-3 text-[#01202B] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:mt-8 sm:rounded-3xl sm:p-5">
+        <div className="mt-7 rounded-2xl bg-white p-3 text-[#01202B] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:mt-8 sm:rounded-3xl sm:p-5 lg:mt-6 lg:rounded-2xl lg:p-4">
           <ResultsShowcase extra={extra} compact />
         </div>
       </div>

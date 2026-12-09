@@ -60,7 +60,7 @@ export function ResultsShowcase({ initialTab = "All", extra = [], compact = fals
             type="button"
             onClick={() => setTab(t)}
             aria-pressed={t === tab}
-            className={`shrink-0 rounded-md border ${compact ? "px-4 py-1.5" : "px-5 py-2"} text-sm transition ${
+            className={`shrink-0 rounded-md border ${compact ? "px-4 py-1.5 lg:py-1" : "px-5 py-2"} text-sm transition ${
               t === tab ? "border-[#01202B] bg-[#01202B] font-medium text-white" : "border-slate-200 bg-white text-[#01202B] hover:border-slate-400"
             }`}
           >
@@ -69,7 +69,7 @@ export function ResultsShowcase({ initialTab = "All", extra = [], compact = fals
         ))}
       </div>
 
-      <motion.div layout className={`${compact ? "mt-4" : "mt-6"} grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4`}>
+      <motion.div layout className={`${compact ? "mt-4 lg:mt-3 lg:gap-3" : "mt-6"} grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4`}>
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((t, i) => {
             const { big, small } = splitScore(t.score);
@@ -86,7 +86,7 @@ export function ResultsShowcase({ initialTab = "All", extra = [], compact = fals
               >
                 <div aria-hidden="true" className={`${compact ? "h-1" : "h-1.5"} w-full`} style={{ background: `linear-gradient(90deg, ${tone.fg}, ${tone.fg}55)` }} />
                 {compact && (
-                  <div className="hidden items-center gap-3 px-3.5 py-3 md:flex">
+                  <div className="hidden items-center gap-3 px-3.5 py-2.5 md:flex">
                     <span
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold"
                       style={{ backgroundColor: tone.bg, color: tone.fg }}
