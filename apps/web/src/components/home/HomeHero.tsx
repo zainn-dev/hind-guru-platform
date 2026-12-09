@@ -82,7 +82,7 @@ const TOPPER_HREF = new Map(TOPPER_CARDS.map((t) => [t.id, t.href]));
 
 /** Home hero: "Learn. Practice. Achieve." on the left, the swipeable topper deck on the right. */
 export function HomeHero() {
-  const { brand, stats } = HIND_GURU_SITE_DATA;
+  const { brand } = HIND_GURU_SITE_DATA;
   const { prospectusUrl } = useContact();
   return (
     <section className="relative overflow-x-clip bg-white pb-6 pt-8 sm:pt-10 lg:pb-8">
@@ -113,14 +113,6 @@ export function HomeHero() {
             </a>
           </div>
 
-          <dl className="mt-9 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-[#F8F8F8] px-3 py-3.5">
-                <dd className="text-[20px] font-semibold text-[#1E7330]">{s.value}</dd>
-                <dt className="mt-0.5 text-[12px] leading-snug text-slate-500">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
         </motion.div>
 
         <motion.div

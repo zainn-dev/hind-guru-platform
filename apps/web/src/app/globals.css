@@ -651,7 +651,7 @@ html.hg-cursor-on [contenteditable=true] { cursor: text !important; }
 
 /* Phones: the tree is wider than the screen, so its crown frames the wordmark */
 @media (max-width: 640px) {
-  .hg-pre { --th: min(88vh, 150vw); --ty: 0.36; }
+  .hg-pre { --th: min(80vh, 124vw); --ty: 0.71; }
 }
 
 /* ============================================================

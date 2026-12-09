@@ -82,6 +82,8 @@ export function FacultyShuffleGrid({ faculty }: { faculty: FacultyProfile[] }) {
   const played = useRef(false);
   const [busy, setBusy] = useState(false);
   const [finePointer, setFinePointer] = useState(false);
+  // Phones (one column, very tall grid): no deck shuffle, each card just rises in as it scrolls into view.
+  const [compact, setCompact] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -194,6 +196,23 @@ export function FacultyShuffleGrid({ faculty }: { faculty: FacultyProfile[] }) {
       showAll();
       return;
     }
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      setCompact(true);
+      const els = cardRefs.current.filter((el): el is HTMLDivElement => !!el);
+      for (const el of els) el.style.transform = "translateY(28px)";
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            reveal.unobserve(e.target);
+            animate(e.target as HTMLElement, { opacity: [0, 1], y: [28, 0] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] });
+          }
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      );
+      els.forEach((el) => reveal.observe(el));
+      return () => reveal.disconnect();
+    }
     let cancelled = false;
     const io = new IntersectionObserver(
       async (entries) => {
@@ -219,7 +238,7 @@ export function FacultyShuffleGrid({ faculty }: { faculty: FacultyProfile[] }) {
           <h2 className="text-2xl font-extrabold text-[#01202B]">Academic Faculty Directory ({faculty.length})</h2>
           <span className="text-xs font-semibold text-slate-500">Verified Academic Department Staff Records</span>
         </div>
-        {!reduce && (
+        {!reduce && !compact && (
           <button
             type="button"
             onClick={() => play()}

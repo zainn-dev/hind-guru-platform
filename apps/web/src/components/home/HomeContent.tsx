@@ -38,6 +38,14 @@ import { telHref } from "../../lib/siteContent";
 const PROSPECTUS_HREF = "#prospectus";
 
 
+/** Accent per stat card in "Results. At every level" (NEET, JEE, boards, scholarship). */
+const IMPACT_ACCENTS: Array<{ icon: LucideIcon; bar: string; soft: string; ink: string }> = [
+  { icon: Trophy, bar: "linear-gradient(90deg,#2E9E44,#7BD389)", soft: "#E6F6EA", ink: "#1E7330" },
+  { icon: GraduationCap, bar: "linear-gradient(90deg,#FFD447,#F2A900)", soft: "#FFF6D6", ink: "#A16B00" },
+  { icon: BookOpenCheck, bar: "linear-gradient(90deg,#2F6FE4,#7FA8F5)", soft: "#E3ECFF", ink: "#2F5FC4" },
+  { icon: Sparkles, bar: "linear-gradient(90deg,#8B5CF6,#C4A7FF)", soft: "#EFE8FF", ink: "#6D3FE0" },
+];
+
 /** The three big "Explore courses" cards (Vedantu: Competitive Exams / School Tuition / Kids). */
 const EXPLORE: Array<{
   range: string;
@@ -45,7 +53,7 @@ const EXPLORE: Array<{
   title: string;
   chips: Array<[string, string]>;
   href: string;
-  photo: string;
+  icon: LucideIcon;
   tint: string;
 }> = [
   {
@@ -60,7 +68,7 @@ const EXPLORE: Array<{
       ["UPSC", "/courses?category=UPSC"],
     ],
     href: "/courses",
-    photo: "/images/faculty/dr-md-misbahuddin-azhar.png",
+    icon: Trophy,
     tint: "#DDE7FF",
   },
   {
@@ -74,7 +82,7 @@ const EXPLORE: Array<{
       ["School Integrated", "/about"],
     ],
     href: "/courses?category=FOUNDATION",
-    photo: "/images/faculty/fozia-tabasum.png",
+    icon: GraduationCap,
     tint: "#ECE5FF",
   },
   {
@@ -88,7 +96,7 @@ const EXPLORE: Array<{
       ["HGST Scholarship", "/scholarship"],
     ],
     href: "/test-series",
-    photo: "/images/faculty/ravish-khan.png",
+    icon: BookOpenCheck,
     tint: "#FFF0D4",
   },
 ];
@@ -144,19 +152,19 @@ export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
                 key={c.title}
                 className="relative flex min-h-[400px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_2px_10px_rgba(1,32,43,0.05)]"
               >
-                {/* tinted shape + teacher portrait */}
+                {/* tinted shape + category icon */}
                 <div
                   aria-hidden="true"
                   className="absolute -right-10 bottom-0 h-[78%] w-[62%] rounded-tl-[120px]"
                   style={{ backgroundColor: c.tint }}
                 />
-                <img
-                  src={c.photo}
-                  alt=""
+                <span
                   aria-hidden="true"
-                  className="absolute bottom-6 right-4 h-36 w-36 rounded-full object-cover sm:h-40 sm:w-40"
-                  loading="lazy"
-                />
+                  className="absolute bottom-8 right-6 grid h-28 w-28 place-items-center rounded-[32px] bg-white/70 shadow-[0_12px_30px_-14px_rgba(1,32,43,0.35)] ring-1 ring-white sm:h-32 sm:w-32"
+                  style={{ color: c.rangeColor }}
+                >
+                  <c.icon className="h-12 w-12 sm:h-14 sm:w-14" strokeWidth={1.6} />
+                </span>
 
                 <div className="relative">
                   <div className="text-[15px] font-medium" style={{ color: c.rangeColor }}>
@@ -406,15 +414,35 @@ export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
             Results. At <Mark>every level</Mark>
           </H2>
           <p className="mt-3 text-[15px] text-slate-700">From Class 10 boards to NEET and JEE Advanced.</p>
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-            {HIND_GURU_SITE_DATA.stats.map((s) => (
-              <div key={s.label}>
-                <dd className="text-[34px] font-semibold leading-none text-[#01202B] sm:text-[44px]">{s.value}</dd>
-                <dt className="mt-3 text-[15px] text-[#01202B]">{s.label}</dt>
-                <dd className="mt-0.5 text-[13px] text-slate-500">{s.note}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {HIND_GURU_SITE_DATA.stats.map((s, i) => {
+              const a = IMPACT_ACCENTS[i % IMPACT_ACCENTS.length]!;
+              const Icon = a.icon;
+              return (
+                <motion.div
+                  key={s.label}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.45, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_2px_10px_rgba(1,32,43,0.05)] transition hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgba(20,83,45,0.35)] sm:p-6"
+                >
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ background: a.bar }} />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-60 transition group-hover:scale-125"
+                    style={{ backgroundColor: a.soft }}
+                  />
+                  <span className="relative grid h-10 w-10 place-items-center rounded-xl sm:h-11 sm:w-11" style={{ backgroundColor: a.soft, color: a.ink }}>
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="relative mt-4 text-[26px] font-bold leading-none tracking-tight text-[#01202B] sm:text-[36px]">{s.value}</div>
+                  <div className="relative mt-2 text-[13px] font-semibold text-[#01202B] sm:text-[15px]">{s.label}</div>
+                  <div className="relative mt-0.5 text-[12px] text-slate-500 sm:text-[13px]">{s.note}</div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

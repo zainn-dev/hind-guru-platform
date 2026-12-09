@@ -39,7 +39,8 @@ function withExtra(extra: ClientResultEntry[]): Topper[] {
     .map((e) => ({ name: e.name, score: e.detail ? `${e.score} (${e.detail})` : e.score, exam: e.label, tab: e.exam }));
 }
 
-export function ResultsShowcase({ initialTab = "All", extra = [] }: { initialTab?: ResultsTab; extra?: ClientResultEntry[] }) {
+/** `compact`: phones show only the first 4 toppers (the rest appear from sm up). */
+export function ResultsShowcase({ initialTab = "All", extra = [], compact = false }: { initialTab?: ResultsTab; extra?: ClientResultEntry[]; compact?: boolean }) {
   const [tab, setTab] = useState<ResultsTab>(initialTab);
   const added = withExtra(extra);
   const seen = new Set<string>();
@@ -70,7 +71,7 @@ export function ResultsShowcase({ initialTab = "All", extra = [] }: { initialTab
 
       <motion.div layout className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((t) => {
+          {list.map((t, i) => {
             const { big, small } = splitScore(t.score);
             const tone = TONES[t.tab];
             return (
@@ -81,7 +82,7 @@ export function ResultsShowcase({ initialTab = "All", extra = [] }: { initialTab
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.25 }}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-[0_18px_36px_-20px_rgba(20,83,45,0.45)]"
+                className={`${compact && i >= 4 ? "hidden sm:block " : ""}group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-[0_18px_36px_-20px_rgba(20,83,45,0.45)]`}
               >
                 <div aria-hidden="true" className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${tone.fg}, ${tone.fg}55)` }} />
                 <div className="flex items-center gap-3 px-4 pt-4">
