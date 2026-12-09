@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import type { Review } from "../../lib/schemas";
 import type { GoogleReviews } from "../../lib/server/data";
 import TestimonialMarquee, { type MarqueeReview } from "../ui/marquee-01";
@@ -13,14 +14,20 @@ function Stars({ n, size = "h-4 w-4" }: { n: number; size?: string }) {
   );
 }
 
-type Card = { key: string; author: string; tag: string; rating: number; text: string; photo?: string };
+type Card = { key: string; author: string; tag: string; rating?: number; text: string; photo?: string };
 
 /**
  * Parent & student reviews as a two-row scrolling marquee: live Google reviews when connected,
- * otherwise the ones added in the admin. Hidden when there are none.
+ * otherwise the ones added in the admin, always followed by our toppers' own words
+ * (HIND_GURU_SITE_DATA.testimonials) so the section is never empty.
  */
+const STUDENT_CARDS: Card[] = HIND_GURU_SITE_DATA.testimonials.map((t) => {
+  const [name, ...rest] = t.studentName.split(" (");
+  return { key: t.id, author: name ?? t.studentName, tag: rest.join(" (").replace(/\)$/, "") || "Student", text: t.quote };
+});
+
 export function ReviewsSection({ google, manual }: { google: GoogleReviews | null; manual: Review[] }) {
-  const cards: Card[] =
+  const live: Card[] =
     google && google.reviews.length > 0
       ? google.reviews.slice(0, 12).map((r, i) => ({ key: `g${i}`, author: r.author, tag: r.when, rating: r.rating, text: r.text, photo: r.photo }))
       : manual
@@ -28,7 +35,7 @@ export function ReviewsSection({ google, manual }: { google: GoogleReviews | nul
           .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
           .slice(0, 12)
           .map((r) => ({ key: r.id, author: r.author, tag: r.role, rating: r.rating, text: r.text }));
-  if (cards.length === 0) return null;
+  const cards = [...live, ...STUDENT_CARDS];
   const marquee: MarqueeReview[] = cards.map((c) => ({ key: c.key, name: c.author, username: c.tag, body: c.text, rating: c.rating, profile: c.photo }));
 
   return (

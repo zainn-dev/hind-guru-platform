@@ -445,28 +445,6 @@ export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {HIND_GURU_SITE_DATA.testimonials.slice(0, 3).map((t) => {
-              const [name, ...rest] = t.studentName.split(" (");
-              return (
-                <figure key={t.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
-                  <blockquote className="flex-1 text-sm leading-relaxed text-slate-700">{t.quote}</blockquote>
-                  <figcaption className="mt-5 flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ECF8EE] font-semibold text-[#1E7330]">
-                      {t.studentName[0]}
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-2 text-sm font-medium text-[#01202B]">
-                        {name}
-                        <span className="rounded bg-[#2E9E44] px-1.5 py-px text-[10px] font-medium text-white">Student</span>
-                      </div>
-                      {rest.length > 0 && <div className="text-[12px] text-slate-500">{rest.join(" (").replace(/\)$/, "")}</div>}
-                    </div>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
         </div>
       </section>
 
