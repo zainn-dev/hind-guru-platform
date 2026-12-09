@@ -186,6 +186,47 @@
   }
 }
 
+/* Phones/tablets: no hover fan. A neat stack (cards peeking out below, each a bit smaller);
+   the top card follows the finger (--dx/--rot set from JS) and the next one grows into place. */
+@media (hover: none), (pointer: coarse) {
+  .fd__hand {
+    height: calc(var(--h) + 40px);
+  }
+  .fd__card,
+  .fd[data-open] .fd__card,
+  .fd[data-open] .fd__card[data-over] {
+    top: 4px;
+    transform-origin: 50% 100%;
+    transform: translateY(calc(min(var(--i), 2) * 14px)) scale(calc(1 - min(var(--i), 2) * 0.06));
+    transition: transform 0.45s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease;
+  }
+  .fd__card[data-deep] {
+    opacity: 0;
+  }
+  .fd__card[data-next],
+  .fd[data-open] .fd__card[data-next] {
+    transform: translateY(calc(14px * (1 - var(--p, 0)))) scale(calc(0.94 + 0.06 * var(--p, 0)));
+  }
+  .fd__card[data-top],
+  .fd[data-open] .fd__card[data-top],
+  .fd[data-open] .fd__card[data-top][data-over] {
+    transform: translateX(var(--dx, 0px)) rotate(var(--rot, 0deg));
+    transition: transform 0.32s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease;
+  }
+  .fd__hand[data-drag] .fd__card {
+    transition: none;
+  }
+  /* "previous": the bottom card slides in from the left and lands on top */
+  .fd .fd__card[data-lift],
+  .fd[data-open] .fd__card[data-lift] {
+    transform: translateX(-118%) rotate(-10deg);
+  }
+  .fd:not([data-open]) .fd__card:not([data-top]) .fd__body,
+  .fd:not([data-open]) .fd__card:not([data-top]) .fd__art > * {
+    opacity: 1;
+  }
+}
+
 .fd[data-motion="reduced"] .fd__card {
   transition: none;
 }
