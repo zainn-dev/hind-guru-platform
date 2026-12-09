@@ -14,7 +14,8 @@ import { useEffect, useRef } from "react";
  * - `color`  fill colour revealed by the spotlight (default brand yellow)
  * - `radius` spotlight radius in px once the mouse is inside the footer
  * - `ease`   follow speed per frame (0.08 = smooth lag, 1 = sticks to the cursor)
- * - `grow`   how fast the radius grows/shrinks per frame on enter/leave
+ * - `grow`   how fast the radius grows per frame when the cursor comes in
+ * - `fade`   how fast the fill drains away per frame after the cursor leaves (lower = slower)
  */
 
 type Props = {
@@ -23,6 +24,7 @@ type Props = {
   radius?: number;
   ease?: number;
   grow?: number;
+  fade?: number;
   className?: string;
 };
 
@@ -38,6 +40,7 @@ export function FooterSpotlightText({
   radius = 250,
   ease = 0.08,
   grow = 0.12,
+  fade = 0.02,
   className = "",
 }: Props) {
   const fillRef = useRef<HTMLDivElement>(null);
@@ -77,13 +80,14 @@ export function FooterSpotlightText({
     const tick = () => {
       const instant = reduced.matches;
       const k = instant ? 1 : ease;
-      const g = instant ? 1 : grow;
+      const g = instant ? 1 : inside ? grow : fade;
       x += (tx - x) * k;
       y += (ty - y) * k;
       r += (tr - r) * g;
       if (!inside && r < 0.5) r = 0;
       apply();
       const settled = Math.abs(tx - x) < 0.2 && Math.abs(ty - y) < 0.2 && Math.abs(tr - r) < 0.3;
+      if (settled && !inside) r = 0;
       raf = settled ? 0 : requestAnimationFrame(tick);
     };
     const run = () => {
@@ -128,7 +132,7 @@ export function FooterSpotlightText({
       window.removeEventListener("scroll", onReflow);
       window.removeEventListener("resize", onReflow);
     };
-  }, [radius, ease, grow]);
+  }, [radius, ease, grow, fade]);
 
   const word = (
     <text x={VB_W / 2} y={BASELINE} textAnchor="middle" textLength={VB_W - 8} lengthAdjust="spacingAndGlyphs" className="hg-spot-text">

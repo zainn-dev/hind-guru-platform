@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
+import { DEMO_TESTIMONIALS } from "../../content/testimonials";
 import type { Review } from "../../lib/schemas";
 import type { GoogleReviews } from "../../lib/server/data";
 import TestimonialMarquee, { type MarqueeReview } from "../ui/marquee-01";
@@ -26,6 +27,8 @@ const STUDENT_CARDS: Card[] = HIND_GURU_SITE_DATA.testimonials.map((t) => {
   return { key: t.id, author: name ?? t.studentName, tag: rest.join(" (").replace(/\)$/, "") || "Student", text: t.quote };
 });
 
+const DEMO_CARDS: Card[] = DEMO_TESTIMONIALS.map((t) => ({ key: t.id, author: t.name, tag: t.role, rating: t.rating, text: t.text }));
+
 export function ReviewsSection({ google, manual }: { google: GoogleReviews | null; manual: Review[] }) {
   const live: Card[] =
     google && google.reviews.length > 0
@@ -35,7 +38,9 @@ export function ReviewsSection({ google, manual }: { google: GoogleReviews | nul
           .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
           .slice(0, 12)
           .map((r) => ({ key: r.id, author: r.author, tag: r.role, rating: r.rating, text: r.text }));
-  const cards = [...live, ...STUDENT_CARDS];
+  // students and demo reviews alternate so both marquee rows get a mix
+  const mixed = STUDENT_CARDS.flatMap((c, i) => [c, ...(DEMO_CARDS[i] ? [DEMO_CARDS[i]] : [])]).concat(DEMO_CARDS.slice(STUDENT_CARDS.length));
+  const cards = [...live, ...mixed];
   const marquee: MarqueeReview[] = cards.map((c) => ({ key: c.key, name: c.author, username: c.tag, body: c.text, rating: c.rating, profile: c.photo }));
 
   return (

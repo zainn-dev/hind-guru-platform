@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUp,
+  BellRing,
   CheckCircle2,
   Facebook,
   FileDown,
@@ -140,7 +141,7 @@ export function Footer() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 max-w-sm">
-              <div className="text-xs font-bold text-white mb-2.5">📬 Admission &amp; HGST scholarship alerts</div>
+              <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-white"><BellRing className="h-4 w-4 text-[#FFD447]" aria-hidden="true" /> Admission &amp; HGST scholarship alerts</div>
               {subscribed ? (
                 <div className="flex items-center gap-2 rounded-xl bg-[#2E9E44]/25 border border-[#2E9E44]/40 px-3.5 py-2.5 text-xs font-bold text-white">
                   <CheckCircle2 className="h-4 w-4 text-[#FFD447]" /> Subscribed! We’ll notify you about new batches.

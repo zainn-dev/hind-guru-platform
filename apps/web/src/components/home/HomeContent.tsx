@@ -15,7 +15,6 @@ import {
   Hourglass,
   Library,
   Phone,
-  Quote,
   Sparkles,
   Trophy,
   type LucideIcon,
@@ -119,7 +118,6 @@ export type HomeSlots = {
 /** Home page body. Server-loaded sections arrive as slots from app/page.tsx. */
 export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const { founder } = HIND_GURU_SITE_DATA.prospectus2026;
   const { faculty, faqs, info } = useSiteContent();
   const PHONE = info.phones[0] ?? "";
 
@@ -419,32 +417,6 @@ export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ================= STORIES ================= */}
-      <section className="section bg-[#F6F9FA]">
-        <div className="container-page">
-          <H2>
-            Stories that <Mark>inspire</Mark>
-          </H2>
-
-          {/* Founder card — the big story card */}
-          <div className="mt-8 grid grid-cols-1 items-center gap-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 md:grid-cols-2 md:gap-10">
-            <img
-              src="https://thehindguru.com/images/about/about.jpg"
-              alt={founder.name}
-              loading="lazy"
-              className="aspect-[4/3] w-full rounded-xl bg-[#F3F5F4] object-cover"
-            />
-            <div className="px-2 pb-4 text-center md:px-6 md:pb-0">
-              <Quote className="mx-auto h-8 w-8 fill-[#2E9E44] text-[#2E9E44]" />
-              <p className="mt-4 text-[15px] leading-[1.9] text-slate-700 sm:text-[17px]">{founder.message}</p>
-              <div className="mt-6 font-semibold text-[#01202B]">{founder.name}</div>
-              <div className="text-[13px] text-slate-500">{founder.title}</div>
-            </div>
-          </div>
-
         </div>
       </section>
 

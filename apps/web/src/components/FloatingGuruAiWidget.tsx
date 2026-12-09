@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { GraduationCap, Maximize2, Send, X } from "lucide-react";
+import { GraduationCap, Hand, Maximize2, Send, X } from "lucide-react";
 import { webApi } from "../lib/webClient";
 
 /**
@@ -133,7 +133,7 @@ export function FloatingGuruAiWidget() {
     {
       id: "w-init",
       role: "assistant",
-      content: "Hii! 👋 I'm Guru AI. Ask me any NEET, IIT-JEE, CUET, CLAT or Board exam question!",
+      content: "Hi! I'm Guru AI. Ask me any NEET, IIT-JEE, CUET, CLAT or Board exam question!",
     },
   ]);
 
@@ -181,7 +181,7 @@ export function FloatingGuruAiWidget() {
             onClick={() => setOpen(true)}
             className="hidden lg:block rounded-full rounded-br-md bg-white text-[#01202B] px-4 py-2 text-xs font-semibold shadow-[0_10px_30px_-6px_rgba(15,23,42,0.25)] border border-slate-200"
           >
-            <span className="font-extrabold text-[#1E7330]">Hi! 👋</span> Need help with NEET / JEE?
+            <span className="inline-flex items-center gap-1 font-extrabold text-[#1E7330]">Hi! <Hand className="h-3.5 w-3.5 -rotate-12 text-[#F2BE1A]" aria-hidden="true" /></span> Need help with NEET / JEE?
           </motion.button>
         )}
       </AnimatePresence>
