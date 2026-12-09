@@ -1,0 +1,225 @@
+/* RootTreeLoader — tree with roots that grows, leafs out and sheds in the wind. */
+.rtl {
+  /* stage width: fits the tree + wordmark + progress UI on any screen */
+  --sw: min(460px, 92vw, calc((100vh - 190px) / 1.26));
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  color: #3d5a24;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #f3f7ea 55%, #e2ebd2 100%);
+  transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+@supports (height: 100svh) {
+  .rtl {
+    --sw: min(460px, 92vw, calc((100svh - 190px) / 1.26));
+  }
+}
+.rtl--exit {
+  opacity: 0;
+  transform: scale(1.04);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.rtl-scene {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rtl-stage {
+  position: relative;
+  width: var(--sw);
+  aspect-ratio: 400 / 490;
+}
+.rtl-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rtl-crown {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 67.347%; /* (300 + 30) / 490: the ground point */
+  will-change: transform;
+}
+
+/* slowly turning sun rays + warm halo behind the crown */
+.rtl-rays,
+.rtl-halo {
+  position: absolute;
+  left: 50%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.rtl-rays {
+  top: 27%;
+  width: 150%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 232, 140, 0.4) 0deg 5deg, transparent 5deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%);
+  mask: radial-gradient(circle, #000 10%, transparent 62%);
+  animation: rtl-fade 2s ease 0.6s both, rtl-spin 60s linear infinite;
+}
+.rtl-halo {
+  top: 26%;
+  width: 95%;
+  background: radial-gradient(circle, #fff6c9 0%, rgba(255, 246, 201, 0.6) 35%, rgba(255, 246, 201, 0) 70%);
+  animation: rtl-fade 1.6s ease 1s both;
+}
+@keyframes rtl-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rtl-spin {
+  to { rotate: 360deg; }
+}
+
+.rtl-shadow {
+  fill: url(#rtl-shadow-g);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rtl-grow-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+@keyframes rtl-grow-in {
+  from { transform: scale(0); }
+  to { transform: none; }
+}
+
+/* every trunk/branch/root segment draws itself in */
+.rtl-seg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.02;
+  animation: rtl-draw var(--t, 0.8s) cubic-bezier(0.45, 0.05, 0.35, 1) var(--d, 0s) forwards;
+}
+@keyframes rtl-draw {
+  to { stroke-dashoffset: 0; }
+}
+.rtl-ground {
+  stroke: #7c6a3c;
+  stroke-width: 1.6px;
+  opacity: 0.55;
+}
+
+/* leaves: pop in when their branch arrives */
+.rtl-leaf {
+  scale: 0;
+  /* no per-leaf flutter loop: any leaf animating would re-raster the whole crown every frame.
+     The crown sways as one layer and the falling leaves flutter on the canvas. */
+  animation: rtl-pop 0.7s cubic-bezier(0.34, 1.8, 0.64, 1) var(--d, 0s) both;
+}
+@keyframes rtl-pop {
+  0% { scale: 0; filter: brightness(1.9); }
+  55% { filter: brightness(1.4); }
+  100% { scale: 1; filter: none; }
+}
+
+/* the site's pencil wordmark, tucked in by the root tips */
+.rtl-brand {
+  position: relative;
+  width: min(400px, 86vw);
+  margin-top: calc(var(--sw) * -0.2);
+  text-align: center;
+  pointer-events: none;
+}
+
+.rtl-ui {
+  margin-top: 12px;
+  width: min(300px, 76vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.rtl-label {
+  height: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rtl-label > span > span {
+  display: inline-block;
+  animation: rtl-letter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rtl-letter {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.rtl-bar {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(61, 90, 36, 0.14);
+}
+.rtl-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6b3a1a, #5f9e3a, #8fcb5e, #5f9e3a, #6b3a1a);
+  background-size: 200% 100%;
+  box-shadow: 0 0 10px rgba(95, 158, 58, 0.55);
+  animation: rtl-shimmer 1.6s linear infinite;
+}
+@keyframes rtl-shimmer {
+  to { background-position: -200% 0; }
+}
+.rtl-sprout {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 18px;
+  height: 20px;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  animation: rtl-bob 1.1s ease-in-out infinite alternate;
+}
+.rtl-sprout svg {
+  display: block;
+}
+@keyframes rtl-bob {
+  from { rotate: -8deg; }
+  to { rotate: 8deg; }
+}
+.rtl-pct {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.rtl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rtl,
+  .rtl * {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
