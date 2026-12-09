@@ -49,4 +49,32 @@ export const DEMO_TESTIMONIALS: DemoTestimonial[] = [
     rating: 5,
     text: "I got a tuition scholarship through HGST, which made coaching possible for my family. Very grateful to the academy.",
   },
+  {
+    id: "demo-7",
+    name: "Nazia Siddiqui",
+    role: "Parent · Okhla (Girls) campus",
+    rating: 5,
+    text: "A separate girls' campus with women staff made us comfortable sending our daughter. She has become far more confident in class.",
+  },
+  {
+    id: "demo-8",
+    name: "Arjun Mehta",
+    role: "Student · JEE Advanced",
+    rating: 5,
+    text: "Physics finally clicked for me here. The teachers solve tough problems step by step until the whole batch understands.",
+  },
+  {
+    id: "demo-9",
+    name: "Zoya Rahman",
+    role: "Student · NEET 2-Year Program",
+    rating: 5,
+    text: "Biology notes and daily practice sheets kept me consistent. Mentors track every test and tell you exactly what to revise.",
+  },
+  {
+    id: "demo-10",
+    name: "Shahid Ansari",
+    role: "Parent · Shamli branch",
+    rating: 4,
+    text: "Good teaching and honest feedback on my son's progress. The SMS updates on attendance and test marks are very helpful.",
+  },
 ];

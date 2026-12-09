@@ -476,7 +476,7 @@ export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="section">
+      <section className="section !pb-6 sm:!pb-8">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <H2 className="text-center">
             Frequently asked <Mark>questions</Mark>

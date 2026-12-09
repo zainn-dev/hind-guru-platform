@@ -88,7 +88,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative mt-10 sm:mt-14">
+    <footer className="relative mt-4 sm:mt-6">
       {/* ── Admission CTA card (overlaps the dark footer) ── */}
       <div className={`${WIDE} relative z-10`}>
         <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white px-6 py-8 sm:px-10 sm:py-10 shadow-[0_24px_48px_-28px_rgba(15,23,42,0.35)]">
@@ -115,7 +115,7 @@ export function Footer() {
       </div>
 
       {/* ── Dark footer body ── */}
-      <div className="relative -mt-24 overflow-hidden bg-[#0B2E17] pt-36 text-white">
+      <div className="relative -mt-24 overflow-hidden bg-[#0B2E17] pt-32 text-white">
         <div className={`${WIDE} relative grid grid-cols-2 lg:grid-cols-12 xl:grid-cols-[1.35fr_0.8fr_0.95fr_1.3fr_0.85fr] gap-x-5 gap-y-9 sm:gap-10 lg:gap-8 xl:gap-10 pb-2`}>
           {/* Brand */}
           <div className="col-span-2 lg:col-span-4 xl:col-span-1 space-y-5">
