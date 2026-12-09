@@ -427,6 +427,7 @@ html.hg-cursor-on [contenteditable=true] { cursor: text !important; }
 .rtl-brand .hg-pre-pencil-bob { animation-delay: 0.5s; }
 .rtl-brand .hg-pre-underline { animation-delay: 2.5s; }
 .rtl-brand .hg-pre-academy { animation-delay: 2.55s; }
+.rtl-caption .hg-pre-tag { margin-top: 0; font-size: clamp(15px, 2.4vw, 19px); }
 
 
 /* ============================================================

@@ -14,7 +14,8 @@ const WORD = "Hind Guru";
 const START = 0.5; // s — first letter starts (roots are already growing)
 const STAGGER = 0.18; // s — gap between letters
 const DRAW = 0.8; // s — time to trace one letter
-const DURATION_MS = 6000; // 0 → 100%, then the finale gust blows the leaves away (~2.7s)
+const DURATION_MS = 3800; // 0 → 100% (tree fully grown)
+const FINALE_MS = 1400; // gust blows the leaves away, then a 0.8s fade → ~6s in total
 
 const LETTERS = (() => {
   let n = 0;
@@ -43,6 +44,14 @@ export function Preloader() {
     <RootTreeLoader
       id="hg-preloader"
       duration={DURATION_MS}
+      finaleMs={FINALE_MS}
+      caption={
+        <p className="hg-pre-tag">
+          <span style={{ animationDelay: "1.6s" }}>Learn.</span>
+          <span style={{ animationDelay: "1.85s" }}>Practice.</span>
+          <span style={{ animationDelay: "2.1s" }}>Achieve.</span>
+        </p>
+      }
       seed={7}
       onExitStart={() => {
         document.documentElement.style.overflow = "";

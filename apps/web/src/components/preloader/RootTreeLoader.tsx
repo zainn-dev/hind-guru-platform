@@ -81,7 +81,7 @@ export function buildTree(seed: number): Tree {
     const bend = R(-0.22, 0.22) * len;
     const cx = (x + ex) / 2 + Math.cos(a) * bend;
     const cy = (y + ey) / 2 + Math.sin(a) * bend;
-    const dur = 0.32 + len / 110;
+    const dur = 0.26 + len / 130;
     branches.push({ d: `M${f1(x)} ${f1(y)}Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey)}`, w: f2(w), delay: f2(t0), dur: f2(dur) });
 
     if (depth >= MAXD - 1) {
@@ -106,7 +106,7 @@ export function buildTree(seed: number): Tree {
       grow(ex, ey, (a + spread + R(-0.15, 0.15)) * 0.95, len * R(0.68, 0.83), w * 0.62, depth + 1, tEnd - 0.04);
     }
   };
-  [-1.05, -0.55, -0.15, 0.2, 0.6, 1.05].forEach((a, i) => grow(200, 192, a, R(52, 64), 5.6, 0, 1 + i * 0.04));
+  [-1.05, -0.55, -0.15, 0.2, 0.6, 1.05].forEach((a, i) => grow(200, 192, a, R(52, 64), 5.6, 0, 0.75 + i * 0.03));
 
   // Roots: wiry zig-zag chains pulled toward straight down, thinning fast, few side roots.
   const chain = (x: number, y: number, a: number, len: number, w: number, depth: number, t0: number, segs: number) => {
@@ -152,6 +152,10 @@ type Props = {
   onExitStart?: () => void;
   /** Click / any key jumps straight to the exit. */
   skippable?: boolean;
+  /** Seconds-long finale gust before the fade-out starts (ms). */
+  finaleMs?: number;
+  /** Shown instead of the stage labels ("Planting roots" …), e.g. a brand tagline. */
+  caption?: React.ReactNode;
   id?: string;
   children?: React.ReactNode;
 };
@@ -165,7 +169,7 @@ type Mote = { x: number; y: number; vy: number; ph: number; sz: number; tw: numb
 const groundY = (x: number) => 300 + 3 * (1 - ((x - 200) / 130) ** 2);
 const segStyle = (s: Seg) => ({ "--d": `${s.delay}s`, "--t": `${s.dur}s` }) as React.CSSProperties;
 
-export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete, onExitStart, skippable = true, id, children }: Props) {
+export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete, onExitStart, skippable = true, finaleMs = 1900, caption, id, children }: Props) {
   const tree = useMemo(() => buildTree(seed), [seed]);
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -253,7 +257,7 @@ export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete
 
     let wind = 6;
     let gust = 0;
-    let nextGust = 5 + Math.random();
+    let nextGust = 3.6 + Math.random();
     let acc = 0;
     let sway = 0;
     let finaleAt = -1;
@@ -359,11 +363,11 @@ export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete
         if (reduce) startExit();
       }
       const finale = finaleAt >= 0;
-      if (finale && t - finaleAt >= 1.9) startExit();
+      if (finale && t - finaleAt >= finaleMs / 1000) startExit();
       if (reduce) return;
 
       // wind, gusts, sway
-      if (!finale && t > 4.5 && t >= nextGust) {
+      if (!finale && t > 3.4 && t >= nextGust) {
         gust = Math.max(gust, R(70, 140));
         nextGust = t + R(5, 6);
       }
@@ -376,7 +380,7 @@ export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete
       crown.style.transform = `rotate(${deg.toFixed(3)}deg)`;
 
       // shed & regrow
-      if (finale || t > 4.2) {
+      if (finale || t > 3.2) {
         acc += (finale ? 220 : 3.2 + gust * 0.1) * dt;
         while (acc >= 1) {
           acc -= 1;
@@ -485,7 +489,7 @@ export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete
       root.removeEventListener("click", skip);
       window.removeEventListener("keydown", skip);
     };
-  }, [tree, duration, skippable]);
+  }, [tree, duration, skippable, finaleMs]);
 
   return (
     <div
@@ -572,6 +576,9 @@ export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete
         {children ? <div className="rtl-brand">{children}</div> : null}
 
         <div className="rtl-ui">
+          {caption ? (
+            <div className="rtl-caption">{caption}</div>
+          ) : (
           <div className="rtl-label">
             <span key={label}>
               {label.split("").map((ch, i) => (
@@ -581,6 +588,7 @@ export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete
               ))}
             </span>
           </div>
+          )}
           <div className="rtl-bar">
             <div ref={fillRef} className="rtl-bar-fill" />
             <span ref={sproutRef} className="rtl-sprout" aria-hidden="true">

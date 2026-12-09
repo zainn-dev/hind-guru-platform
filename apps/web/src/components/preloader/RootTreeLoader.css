@@ -162,6 +162,10 @@
   from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: none; }
 }
+.rtl-caption {
+  min-height: 18px;
+  text-align: center;
+}
 .rtl-bar {
   position: relative;
   width: 100%;
