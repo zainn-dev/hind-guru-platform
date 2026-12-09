@@ -62,6 +62,10 @@ export interface AmourSunrisePreloaderProps {
   fontFamily?: string
   /** Root height. A definite length, never a percentage. */
   height?: string
+  /** How long the finished poster (heart) holds before lifting. Defaults to 2800ms. */
+  holdMs?: number
+  /** Fired when the gate starts lifting (the page underneath starts to show). */
+  onLift?: () => void
   /** Fired once, after the gate has lifted. */
   onComplete?: () => void
   /** Extra root class names. */
@@ -541,6 +545,8 @@ export default function AmourSunrisePreloader({
   counter = true,
   fontFamily = SERIF_STACK,
   height = "100svh",
+  holdMs = HOLD_MS,
+  onLift,
   onComplete,
   className = "",
 }: AmourSunrisePreloaderProps) {
@@ -562,6 +568,8 @@ export default function AmourSunrisePreloader({
   progressRef.current = progress
   const onCompleteRef = React.useRef(onComplete)
   onCompleteRef.current = onComplete
+  const onLiftRef = React.useRef(onLift)
+  onLiftRef.current = onLift
 
   const colors = { ...DEFAULT_PALETTE, ...palette }
   const chars = React.useMemo(() => Array.from(word.trim() || " "), [word])
@@ -704,17 +712,18 @@ export default function AmourSunrisePreloader({
       return () => clearTimeout(t)
     }
     if (phase === "hold") {
-      const t = setTimeout(() => setPhase(loop ? "set" : "lift"), HOLD_MS)
+      const t = setTimeout(() => setPhase(loop ? "set" : "lift"), holdMs)
       return () => clearTimeout(t)
     }
     if (phase === "lift") {
+      onLiftRef.current?.()
       const t = setTimeout(() => {
         setPhase("done")
         onCompleteRef.current?.()
       }, LIFT_MS)
       return () => clearTimeout(t)
     }
-  }, [phase, loop])
+  }, [phase, loop, holdMs])
 
   // ---- springs: every letter sways on its own, boings when poked ----------------------
   const kick = React.useCallback((i: number, strength: number) => {

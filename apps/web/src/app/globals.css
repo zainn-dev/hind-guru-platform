@@ -232,6 +232,11 @@ select:focus-visible,
    0.1 eyebrow • 0.3–2.4 letters traced + inked • 0.1–2.7 pencil
    2.3 highlighter swoosh • 2.35 ACADEMY • 2.6–3.0 tagline words
    ============================================================ */
+/* Site preloader (components/Preloader.tsx, Amour Sunrise): as it lifts, let the page show through */
+.hg-amr.is-exit { pointer-events: none; }
+.hg-amr.is-exit .amr-root { background: transparent; transition: background-color 0.4s ease 1.05s; }
+
+
 .hg-pre {
   position: fixed;
   inset: 0;
