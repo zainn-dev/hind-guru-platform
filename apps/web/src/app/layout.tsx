@@ -8,6 +8,7 @@ import { Preloader } from "../components/Preloader";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { Analytics } from "../components/Analytics";
 import { SmoothScroll } from "../components/SmoothScroll";
+import { CustomCursor } from "../components/CustomCursor";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { SiteContentProvider } from "../components/SiteContentProvider";
 import { getSiteContent } from "../lib/server/siteContent";
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </SiteContentProvider>
         <Analytics />
         <SmoothScroll />
+        <CustomCursor />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
       </body>
     </html>
