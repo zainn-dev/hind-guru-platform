@@ -30,11 +30,14 @@ export default async function FacultyDirectoryPage() {
         {/* Founder & Academic Coordinator Leadership Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="rounded-2xl border border-slate-200 bg-[#F8FAF8] p-6 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-[#2E9E44] px-3 py-1 text-[11px] font-extrabold text-white">
+            {/* label above, badge on its own line on narrow screens: neither may break mid-phrase */}
+            <div className="flex flex-col items-start gap-2 sm:flex-row-reverse sm:items-center sm:justify-between">
+              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.14em] text-[#1E7330]">
+                Founder&apos;s Desk
+              </span>
+              <span className="whitespace-nowrap rounded-full bg-[#2E9E44] px-3 py-1 text-[11px] font-extrabold text-white">
                 {founder.title}
               </span>
-              <span className="text-xs font-bold text-[#1E7330]">Founder&apos;s Desk</span>
             </div>
             <h2 className="text-2xl font-extrabold text-[#01202B]">{founder.name}</h2>
             <div className="flex flex-wrap gap-1.5">
