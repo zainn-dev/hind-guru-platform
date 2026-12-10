@@ -1,27 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 /**
- * "Continue with Google". Renders nothing until the server says Google sign-in is configured
- * (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET set), so the page never shows a button that fails.
+ * "Continue with Google". Always shown; until GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are set,
+ * /api/auth/google/start sends the visitor back to /login with a "being set up" message.
  */
 export function GoogleSignInButton({ label = "Continue with Google", next = "/dashboard" }: { label?: string; next?: string }) {
-  const [enabled, setEnabled] = useState(false);
   const [going, setGoing] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/auth/google/status", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d: { enabled?: boolean }) => alive && setEnabled(Boolean(d.enabled)))
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  if (!enabled) return null;
 
   return (
     <div className="space-y-4">

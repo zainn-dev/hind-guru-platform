@@ -14,7 +14,7 @@ const GOOGLE_ERRORS: Record<string, string> = {
   google_expired: "The Google sign-in took too long. Please try again.",
   google_failed: "Could not sign in with Google. Please try again.",
   google_unavailable: "Login is not available right now. Please try again in a few minutes.",
-  google_off: "Google sign-in is not available yet. Use your roll number and PIN.",
+  google_off: "Google sign-in is being set up and will be available soon. Please use your roll number and PIN for now.",
 };
 
 /** Student & parent portal login: roll number + PIN given by the academy at admission. */
