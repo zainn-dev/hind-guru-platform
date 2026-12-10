@@ -39,8 +39,8 @@ function verify<T extends { exp: number }>(token: string | undefined): T | null 
   }
 }
 
-function setCookie(name: string, value: string, maxAgeSec: number) {
-  cookies().set(name, value, { httpOnly: true, secure: PROD, sameSite: "lax", path: "/", maxAge: maxAgeSec });
+async function setCookie(name: string, value: string, maxAgeSec: number) {
+  (await cookies()).set(name, value, { httpOnly: true, secure: PROD, sameSite: "lax", path: "/", maxAge: maxAgeSec });
 }
 
 /* ---------------- Admin ---------------- */
@@ -66,33 +66,33 @@ export function checkAdminPassword(password: string) {
   return timingSafeEqual(a, b);
 }
 
-export function startAdminSession() {
+export async function startAdminSession() {
   const days = 7;
-  setCookie(ADMIN_COOKIE, sign({ role: "admin", k: adminKey(), exp: Date.now() + days * 864e5 }), days * 86400);
+  await setCookie(ADMIN_COOKIE, sign({ role: "admin", k: adminKey(), exp: Date.now() + days * 864e5 }), days * 86400);
 }
 
-export function isAdmin() {
-  const s = verify<{ role: string; k?: string; exp: number }>(cookies().get(ADMIN_COOKIE)?.value);
+export async function isAdmin() {
+  const s = verify<{ role: string; k?: string; exp: number }>((await cookies()).get(ADMIN_COOKIE)?.value);
   return s?.role === "admin" && Boolean(adminPassword()) && s.k === adminKey();
 }
 
-export function endAdminSession() {
-  cookies().delete(ADMIN_COOKIE);
+export async function endAdminSession() {
+  (await cookies()).delete(ADMIN_COOKIE);
 }
 
 /* ---------------- Student / parent ---------------- */
 
-export function startStudentSession(studentId: string) {
+export async function startStudentSession(studentId: string) {
   const days = 30;
-  setCookie(STUDENT_COOKIE, sign({ sid: studentId, exp: Date.now() + days * 864e5 }), days * 86400);
+  await setCookie(STUDENT_COOKIE, sign({ sid: studentId, exp: Date.now() + days * 864e5 }), days * 86400);
 }
 
-export function currentStudentId() {
-  return verify<{ sid: string; exp: number }>(cookies().get(STUDENT_COOKIE)?.value)?.sid ?? null;
+export async function currentStudentId() {
+  return verify<{ sid: string; exp: number }>((await cookies()).get(STUDENT_COOKIE)?.value)?.sid ?? null;
 }
 
-export function endStudentSession() {
-  cookies().delete(STUDENT_COOKIE);
+export async function endStudentSession() {
+  (await cookies()).delete(STUDENT_COOKIE);
 }
 
 /* ---------------- PINs ---------------- */

@@ -46,6 +46,6 @@ export async function POST(req: Request) {
   if (student.failedLogins || student.lockedUntil) {
     await store.put("students", { ...student, failedLogins: 0, lockedUntil: undefined });
   }
-  startStudentSession(student.id);
+  await startStudentSession(student.id);
   return NextResponse.json({ success: true });
 }

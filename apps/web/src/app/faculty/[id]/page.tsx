@@ -11,8 +11,8 @@ async function findFaculty(id: string) {
   return (await getFaculty()).find((f) => f.id === id) ?? null;
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const f = await findFaculty(params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const f = await findFaculty((await params).id);
   if (!f) return { title: "Faculty" };
   return {
     title: `${f.name} — ${f.subject} Faculty`,
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-export default async function FacultyProfilePage({ params }: { params: { id: string } }) {
-  const faculty = await findFaculty(params.id);
+export default async function FacultyProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  const faculty = await findFaculty((await params).id);
   if (!faculty) notFound();
 
   return (

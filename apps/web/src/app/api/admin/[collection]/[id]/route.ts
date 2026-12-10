@@ -6,11 +6,12 @@ import { stamp, store, type Collection } from "../../../../../lib/server/store";
 
 export const dynamic = "force-dynamic";
 
-type Ctx = { params: { collection: string; id: string } };
+type Ctx = { params: Promise<{ collection: string; id: string }> };
 
 /** Leads / HGST: partial update. Everything else: full replace with the create schema. */
-export async function PUT(req: Request, { params }: Ctx) {
-  if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
+export async function PUT(req: Request, ctx: Ctx) {
+  const params = await ctx.params;
+  if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
   const rule = Object.hasOwn(ADMIN_RULES, c) ? ADMIN_RULES[c] : undefined;
   const schema = rule?.patch ?? rule?.create;
@@ -39,8 +40,9 @@ export async function PUT(req: Request, { params }: Ctx) {
   }
 }
 
-export async function DELETE(_req: Request, { params }: Ctx) {
-  if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
+export async function DELETE(_req: Request, ctx: Ctx) {
+  const params = await ctx.params;
+  if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
   const rule = Object.hasOwn(ADMIN_RULES, c) ? ADMIN_RULES[c] : undefined;
   if (!rule) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });

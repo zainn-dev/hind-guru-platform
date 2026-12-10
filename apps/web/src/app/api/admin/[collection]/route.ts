@@ -6,11 +6,12 @@ import { stamp, store, type Collection } from "../../../../lib/server/store";
 
 export const dynamic = "force-dynamic";
 
-type Ctx = { params: { collection: string } };
+type Ctx = { params: Promise<{ collection: string }> };
 
 
-export async function GET(_req: Request, { params }: Ctx) {
-  if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
+export async function GET(_req: Request, ctx: Ctx) {
+  const params = await ctx.params;
+  if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
   if (!Object.hasOwn(ADMIN_RULES, c)) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
   try {
@@ -21,8 +22,9 @@ export async function GET(_req: Request, { params }: Ctx) {
   }
 }
 
-export async function POST(req: Request, { params }: Ctx) {
-  if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
+export async function POST(req: Request, ctx: Ctx) {
+  const params = await ctx.params;
+  if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
   const rule = Object.hasOwn(ADMIN_RULES, c) ? ADMIN_RULES[c] : undefined;
   if (!rule?.create) return NextResponse.json({ success: false, message: "Records here cannot be added by hand." }, { status: 405 });

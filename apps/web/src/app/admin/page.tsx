@@ -7,7 +7,7 @@ import { storeConfigured } from "../../lib/server/store";
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  if (!isAdmin()) return <AdminLogin available={adminLoginAvailable()} />;
+  if (!(await isAdmin())) return <AdminLogin available={adminLoginAvailable()} />;
   return (
     <AdminApp
       initialSettings={await getSettings()}

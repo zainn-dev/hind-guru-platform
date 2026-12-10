@@ -20,6 +20,6 @@ export async function POST(req: Request) {
     await new Promise((r) => setTimeout(r, 600));
     return NextResponse.json({ success: false, message: "Wrong password." }, { status: 401 });
   }
-  startAdminSession();
+  await startAdminSession();
   return NextResponse.json({ success: true });
 }

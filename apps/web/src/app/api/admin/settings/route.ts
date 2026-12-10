@@ -8,12 +8,12 @@ import { stamp, store, storeConfigured } from "../../../../lib/server/store";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
+  if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   return NextResponse.json({ success: true, data: await getSettings(), databaseConnected: storeConfigured() });
 }
 
 export async function PUT(req: Request) {
-  if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
+  if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const parsed = settingsSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ success: false, message: parsed.error.issues[0]?.message ?? "Check the form" }, { status: 400 });

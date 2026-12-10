@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 export default async function StudentDashboardPage() {
-  const sid = currentStudentId();
+  const sid = await currentStudentId();
   if (!sid) redirect("/login");
   const ADMISSIONS_PHONE = (await getSiteInfo()).phones[0] ?? "";
 

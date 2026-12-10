@@ -12,8 +12,8 @@ export async function generateStaticParams() {
   return (await listPublishedPosts()).map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = await getPublishedPost(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const post = await getPublishedPost((await params).slug);
   if (!post) return { title: "Article not found" };
   return {
     title: post.title,
@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = await getPublishedPost(params.slug);
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const post = await getPublishedPost((await params).slug);
   if (!post) notFound();
   const others = (await listPublishedPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
   const date = post.publishedAt ?? post.createdAt;

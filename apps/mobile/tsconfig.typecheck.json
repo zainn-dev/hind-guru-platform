@@ -1,0 +1,12 @@
+{
+  // Type-check only (Expo reads tsconfig.json, never this file). Points `react` at this app's
+  // React 18 types: the repo root holds React 19 types for the Next.js web app.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
+  }
+}

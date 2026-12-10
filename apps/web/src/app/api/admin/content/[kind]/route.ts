@@ -10,7 +10,7 @@ import { stamp, store } from "../../../../../lib/server/store";
 
 export const dynamic = "force-dynamic";
 
-type Ctx = { params: { kind: string } };
+type Ctx = { params: Promise<{ kind: string }> };
 
 const denied = () => NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
 const bad = (message: string) => NextResponse.json({ success: false, message }, { status: 400 });
@@ -25,8 +25,8 @@ const putSchema = z.object({
 
 /** Every entry for this section: built-in ones (edited or not, hidden or not) plus ones added in the admin. */
 export async function GET(_req: Request, { params }: Ctx) {
-  if (!isAdmin()) return denied();
-  const kind = kindOf(params.kind);
+  if (!(await isAdmin())) return denied();
+  const kind = kindOf((await params).kind);
   if (!kind) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
   try {
     return NextResponse.json({ success: true, data: await managedEntries(kind) });
@@ -37,8 +37,8 @@ export async function GET(_req: Request, { params }: Ctx) {
 
 /** Create (no key), edit, move or hide/show an entry. */
 export async function PUT(req: Request, { params }: Ctx) {
-  if (!isAdmin()) return denied();
-  const kind = kindOf(params.kind);
+  if (!(await isAdmin())) return denied();
+  const kind = kindOf((await params).kind);
   if (!kind) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
   const body = putSchema.safeParse(await req.json().catch(() => null));
   if (!body.success) return bad("Check the form");
@@ -86,8 +86,8 @@ export async function PUT(req: Request, { params }: Ctx) {
 
 /** Remove the admin's changes: a built-in item goes back to the original, an added item is deleted. */
 export async function DELETE(req: Request, { params }: Ctx) {
-  if (!isAdmin()) return denied();
-  const kind = kindOf(params.kind);
+  if (!(await isAdmin())) return denied();
+  const kind = kindOf((await params).kind);
   if (!kind) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
   const key = new URL(req.url).searchParams.get("key");
   if (!key) return bad("Missing item");
