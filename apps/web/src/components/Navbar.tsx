@@ -195,6 +195,18 @@ export function Navbar() {
     if (searchOpen) setTimeout(() => inputRef.current?.focus(), 60);
   }, [searchOpen]);
 
+  // While the search dialog is open: freeze the page behind it, so scrolling past the end of
+  // the results list never scrolls the website underneath.
+  useEffect(() => {
+    if (!searchOpen) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    return () => {
+      // always unlock (restoring a stale "hidden", e.g. from the preloader, would leave the page stuck)
+      root.style.overflow = "";
+    };
+  }, [searchOpen]);
+
   const liveMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) {
@@ -552,7 +564,7 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => setSearchOpen(false)}
-            className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-900/50 px-4 pt-16 sm:pt-24"
+            className="fixed inset-0 z-[70] flex items-start justify-center overscroll-none bg-slate-900/50 px-4 pt-16 sm:pt-24"
           >
             <motion.div
               role="dialog"
@@ -609,7 +621,7 @@ export function Navbar() {
                 ))}
               </div>
 
-              <div className="max-h-[58vh] space-y-5 overflow-y-auto p-3 sm:p-4">
+              <div data-lenis-prevent className="max-h-[58vh] space-y-5 overflow-y-auto overscroll-contain p-3 sm:p-4">
                 {liveMatches.courses.length > 0 && (
                   <div>
                     <div className="px-2 pb-1.5 text-xs font-medium text-slate-400">Courses</div>
