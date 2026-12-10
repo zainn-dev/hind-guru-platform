@@ -9,7 +9,8 @@ const md = new Marked({
     html({ text }) {
       return escape(text);
     },
-    link({ href, text }) {
+    link({ href, tokens }) {
+      const text = this.parser.parseInline(tokens);
       const safe = /^(https?:|mailto:|tel:|\/|#)/i.test(href) ? href : "#";
       const external = /^https?:/i.test(safe) && !/^https?:\/\/(www\.)?thehindguru\.com/i.test(safe);
       return `<a href="${escape(safe)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${text}</a>`;

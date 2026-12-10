@@ -12,7 +12,7 @@ type Ctx = { params: { collection: string } };
 export async function GET(_req: Request, { params }: Ctx) {
   if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
-  if (!ADMIN_RULES[c]) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
+  if (!Object.hasOwn(ADMIN_RULES, c)) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
   try {
     const docs = await store.list(c);
     return NextResponse.json({ success: true, data: docs.map(toClient) });
@@ -24,7 +24,7 @@ export async function GET(_req: Request, { params }: Ctx) {
 export async function POST(req: Request, { params }: Ctx) {
   if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
-  const rule = ADMIN_RULES[c];
+  const rule = Object.hasOwn(ADMIN_RULES, c) ? ADMIN_RULES[c] : undefined;
   if (!rule?.create) return NextResponse.json({ success: false, message: "Records here cannot be added by hand." }, { status: 405 });
 
   const parsed = rule.create.safeParse(await req.json().catch(() => null));

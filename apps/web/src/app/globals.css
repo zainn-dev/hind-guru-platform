@@ -276,20 +276,6 @@ html.hg-cursor-on [contenteditable=true] { cursor: text !important; }
 .hg-cursor-dot.is-text::before,
 .hg-cursor-ring.is-text::before { opacity: 0; }
 
-/* Site preloader (components/Preloader.tsx, Amour Sunrise): as it lifts, let the page show through */
-.hg-amr.is-exit { pointer-events: none; }
-.hg-amr.is-exit .amr-root { background: transparent; transition: background-color 0.4s ease 1.05s; }
-
-
-.hg-pre-eyebrow {
-  font-family: var(--font-poppins), system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: #64748B;
-  animation: hg-fade-up 0.6s ease 0.1s both;
-}
 
 .hg-pre-svg {
   display: block;
@@ -385,38 +371,6 @@ html.hg-cursor-on [contenteditable=true] { cursor: text !important; }
 }
 @keyframes hg-pop {
   from { opacity: 0; transform: translateY(14px) scale(0.9); }
-  to   { opacity: 1; transform: none; }
-}
-
-.hg-pre-bar {
-  margin: 1.75rem auto 0;
-  width: min(260px, 70%);
-  height: 4px;
-  border-radius: 9999px;
-  background-color: #E2E8F0;
-  overflow: hidden;
-}
-.hg-pre-bar span {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #2E9E44, #FFD447);
-  animation: hg-bar 4.1s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-@keyframes hg-bar {
-  to { width: 100%; }
-}
-.hg-pre-hint {
-  margin-top: 0.75rem;
-  font-family: var(--font-poppins), system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  color: #94A3B8;
-  animation: hg-fade-up 0.6s ease 0.4s both;
-}
-@keyframes hg-fade-up {
-  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -554,14 +508,6 @@ html.hg-cursor-on [contenteditable=true] { cursor: text !important; }
   }
   .hg-pre * {
     animation-delay: 0s !important;
-  }
-  .hg-leaves,
-  .hg-wind {
-    display: none;
-  }
-  .hg-tree-crown,
-  .hg-tree-glow {
-    animation: none !important;
   }
   [class*="dd-"] {
     animation: none !important;

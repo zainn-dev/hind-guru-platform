@@ -49,8 +49,17 @@ export function adminLoginAvailable() {
   return Boolean(secret()) && Boolean(process.env.ADMIN_PASSWORD || !PROD);
 }
 
+function adminPassword() {
+  return process.env.ADMIN_PASSWORD || (PROD ? "" : "admin");
+}
+
+/** Short fingerprint of the admin password, kept inside the admin cookie. */
+function adminKey() {
+  return createHmac("sha256", secret()).update(`admin:${adminPassword()}`).digest("base64url").slice(0, 22);
+}
+
 export function checkAdminPassword(password: string) {
-  const real = process.env.ADMIN_PASSWORD || (PROD ? "" : "admin");
+  const real = adminPassword();
   if (!real || !secret()) return false;
   const a = createHash("sha256").update(password).digest();
   const b = createHash("sha256").update(real).digest();
@@ -59,11 +68,12 @@ export function checkAdminPassword(password: string) {
 
 export function startAdminSession() {
   const days = 7;
-  setCookie(ADMIN_COOKIE, sign({ role: "admin", exp: Date.now() + days * 864e5 }), days * 86400);
+  setCookie(ADMIN_COOKIE, sign({ role: "admin", k: adminKey(), exp: Date.now() + days * 864e5 }), days * 86400);
 }
 
 export function isAdmin() {
-  return verify<{ role: string; exp: number }>(cookies().get(ADMIN_COOKIE)?.value)?.role === "admin";
+  const s = verify<{ role: string; k?: string; exp: number }>(cookies().get(ADMIN_COOKIE)?.value);
+  return s?.role === "admin" && Boolean(adminPassword()) && s.k === adminKey();
 }
 
 export function endAdminSession() {

@@ -12,7 +12,7 @@ type Ctx = { params: { collection: string; id: string } };
 export async function PUT(req: Request, { params }: Ctx) {
   if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
-  const rule = ADMIN_RULES[c];
+  const rule = Object.hasOwn(ADMIN_RULES, c) ? ADMIN_RULES[c] : undefined;
   const schema = rule?.patch ?? rule?.create;
   if (!rule || !schema) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
 
@@ -42,7 +42,7 @@ export async function PUT(req: Request, { params }: Ctx) {
 export async function DELETE(_req: Request, { params }: Ctx) {
   if (!isAdmin()) return NextResponse.json({ success: false, message: "Please log in again." }, { status: 401 });
   const c = params.collection as Collection;
-  const rule = ADMIN_RULES[c];
+  const rule = Object.hasOwn(ADMIN_RULES, c) ? ADMIN_RULES[c] : undefined;
   if (!rule) return NextResponse.json({ success: false, message: "Unknown section" }, { status: 404 });
   try {
     await store.remove(c, params.id);
