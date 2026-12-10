@@ -156,6 +156,8 @@ type Props = {
   finaleMs?: number;
   /** Shown instead of the stage labels ("Planting roots" …), e.g. a brand tagline. */
   caption?: React.ReactNode;
+  /** Ruled notebook-page background (lines, red margin, punched holes). */
+  notebook?: boolean;
   id?: string;
   children?: React.ReactNode;
 };
@@ -169,7 +171,7 @@ type Mote = { x: number; y: number; vy: number; ph: number; sz: number; tw: numb
 const groundY = (x: number) => 300 + 3 * (1 - ((x - 200) / 130) ** 2);
 const segStyle = (s: Seg) => ({ "--d": `${s.delay}s`, "--t": `${s.dur}s` }) as React.CSSProperties;
 
-export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete, onExitStart, skippable = true, finaleMs = 1900, caption, id, children }: Props) {
+export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete, onExitStart, skippable = true, finaleMs = 1900, caption, notebook = false, id, children }: Props) {
   const tree = useMemo(() => buildTree(seed), [seed]);
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -495,11 +497,12 @@ export function RootTreeLoader({ progress, duration = 9000, seed = 7, onComplete
     <div
       ref={rootRef}
       id={id}
-      className={`rtl${exiting ? " rtl--exit is-exit" : ""}`}
+      className={`rtl${notebook ? " rtl--notebook" : ""}${exiting ? " rtl--exit is-exit" : ""}`}
       role="status"
       aria-live="polite"
       aria-label="Loading"
     >
+      {notebook ? <div className="rtl-paper" aria-hidden="true" /> : null}
       <div className="rtl-scene">
         <div ref={stageRef} className="rtl-stage">
           <div className="rtl-rays" aria-hidden="true" />
