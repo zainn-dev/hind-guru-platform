@@ -21,7 +21,7 @@ import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { useSiteContent } from "./SiteContentProvider";
 import { fmtPhone, telHref } from "../lib/siteContent";
 import { BrandLogo } from "./BrandLogo";
-import { FooterSpotlightText } from "./FooterSpotlightText";
+import { FooterHandwriting } from "./FooterHandwriting";
 
 
 const QUICK_LINKS: Array<[string, string]> = [
@@ -255,9 +255,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Big wordmark: outline text, a spotlight following the cursor reveals the fill (FooterSpotlightText) */}
+        {/* Big wordmark, written by a pencil in a loop (FooterHandwriting) */}
         <div className="mx-auto w-full max-w-[1400px] px-4 pb-4 pt-2 sm:px-8 sm:pb-6">
-          <FooterSpotlightText />
+          <FooterHandwriting />
         </div>
 
         {/* Bottom legal bar — extra padding so the floating Guru AI button never covers it */}
