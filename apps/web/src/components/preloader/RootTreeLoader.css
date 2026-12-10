@@ -393,3 +393,30 @@
   45% { transform: scale(1.045); }
   100% { transform: none; }
 }
+
+/* ---------- NotebookLoader: logo only, no tree ---------- */
+.nbl .rtl-scene {
+  margin-top: -2vh;
+}
+.nbl .rtl-brand {
+  margin-top: 0;
+  /* stays clear of the red margin line on both sides */
+  width: min(580px, calc(100vw - 2 * var(--nb-margin) - 12px));
+}
+.nbl .rtl-ui {
+  margin-top: clamp(22px, 4vh, 40px);
+  width: min(300px, calc(100vw - 2 * var(--nb-margin) - 48px));
+}
+/* soft warm glow behind the logo, like light on the page */
+.nbl-glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(820px, 130vw);
+  aspect-ratio: 1.6;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 236, 160, 0.55), rgba(255, 236, 160, 0.2) 55%, rgba(255, 236, 160, 0));
+  animation: rtl-fade 1.4s ease 0.2s both;
+}

@@ -2,15 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { PencilGlyph } from "./illustrations/Pencil";
-import { RootTreeLoader } from "./preloader/RootTreeLoader";
+import { NotebookLoader } from "./preloader/NotebookLoader";
 
 /**
- * Brand intro shown on every full page load, on a ruled notebook page: the RootTreeLoader tree
- * grows, leafs out and sheds in the wind, while a pencil writes the logo lockup
- * "THE HIND GURU ®  — ACADEMY —" under its roots (the tree above it completes the logo).
+ * Brand intro shown on every full page load, on a ruled notebook page: a pencil writes the logo
+ * lockup "THE HIND GURU ®  — ACADEMY —", then the tagline and a progress bar. No tree.
  * Click / any key skips it. Everything is CSS-driven, so it starts at first paint, before hydration.
  *
- * The previous version (plain background, handwritten "Hind Guru") is kept in
+ * The earlier tree version (plain background, handwritten "Hind Guru") is kept in
  * ./preloader/PreloaderClassic.tsx.
  */
 
@@ -18,8 +17,8 @@ const WORD = "THE HIND GURU";
 const START = 0.4; // s — first letter starts (roots are already growing)
 const STAGGER = 0.165; // s — gap between letters
 const DRAW = 0.6; // s — time to trace one letter
-const DURATION_MS = 3800; // 0 → 100% (tree fully grown)
-const FINALE_MS = 1400; // gust blows the leaves away, then a 0.8s fade → ~6s in total
+const DURATION_MS = 3600; // 0 → 100% (the logo is written and stamped by ~3.5s)
+const HOLD_MS = 500; // pause at 100%, then a 0.8s fade → ~4.9s in total
 
 const LETTERS = (() => {
   let n = 0;
@@ -45,11 +44,10 @@ export function Preloader() {
   if (done) return null;
 
   return (
-    <RootTreeLoader
+    <NotebookLoader
       id="hg-preloader"
-      notebook
       duration={DURATION_MS}
-      finaleMs={FINALE_MS}
+      holdMs={HOLD_MS}
       caption={
         <p className="hg-pre-tag">
           <span style={{ animationDelay: "1.6s" }}>Learn.</span>
@@ -57,7 +55,6 @@ export function Preloader() {
           <span style={{ animationDelay: "2.1s" }}>Achieve.</span>
         </p>
       }
-      seed={7}
       onExitStart={() => {
         document.documentElement.style.overflow = "";
       }}
@@ -121,6 +118,6 @@ export function Preloader() {
           </div>
         </div>
       </div>
-    </RootTreeLoader>
+    </NotebookLoader>
   );
 }
