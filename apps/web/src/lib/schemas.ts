@@ -53,9 +53,9 @@ export const hgstRegistrationSchema = z.object({
   parentName: z.string().trim().min(2, "Enter the parent's name").max(80),
   mobile,
   email: z.string().trim().email("Enter a valid email").max(120).optional().or(z.literal("").transform(() => undefined)),
-  classLevel: z.enum(HGST_CLASSES, { errorMap: () => ({ message: "Choose the current class" }) }),
-  stream: z.enum(HGST_STREAMS, { errorMap: () => ({ message: "Choose a course" }) }),
-  campus: z.enum(HGST_CAMPUSES, { errorMap: () => ({ message: "Choose a campus" }) }),
+  classLevel: z.enum(HGST_CLASSES, { error: "Choose the current class" }),
+  stream: z.enum(HGST_STREAMS, { error: "Choose a course" }),
+  campus: z.enum(HGST_CAMPUSES, { error: "Choose a campus" }),
   school: optionalText(120),
 });
 export type HgstRegistrationInput = z.infer<typeof hgstRegistrationSchema>;

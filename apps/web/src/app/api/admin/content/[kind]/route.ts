@@ -18,7 +18,7 @@ const kindOf = (k: string) => (MANAGED_KINDS as readonly string[]).includes(k) ?
 
 const putSchema = z.object({
   key: z.string().max(100).optional(),
-  item: z.record(z.unknown()).optional(),
+  item: z.record(z.string(), z.unknown()).optional(),
   order: z.coerce.number().min(-1e6).max(1e6).optional(),
   hidden: z.boolean().optional(),
 });
