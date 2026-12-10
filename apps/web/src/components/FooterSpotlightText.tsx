@@ -146,6 +146,24 @@ export function FooterSpotlightText({
       <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className="hg-spot-outline" role="img" aria-label={text}>
         {word}
       </svg>
+      {/* always-on "written by pencil" loop: the letters are traced left to right, filled, then fade and start over */}
+      <div className="hg-write" aria-hidden="true" style={{ color }}>
+        <svg viewBox={`0 0 ${VB_W} ${VB_H}`}>{word}</svg>
+        <span className="hg-pencil">
+          <span className="hg-pencil-tip">
+            <svg viewBox="0 0 64 64">
+              <g transform="rotate(45 32 32)">
+                <rect x="24" y="2" width="16" height="9" rx="3" fill="#F28B9B" />
+                <rect x="24" y="10" width="16" height="5" fill="#C9D1D6" />
+                <rect x="24" y="15" width="16" height="31" fill="#FFD447" />
+                <rect x="29.5" y="15" width="5" height="31" fill="#F2B705" />
+                <path d="M24 46 L40 46 L32 62 Z" fill="#F5D7A8" />
+                <path d="M29.2 55.6 L34.8 55.6 L32 62 Z" fill="#22303A" />
+              </g>
+            </svg>
+          </span>
+        </span>
+      </div>
       {/* filled layer, revealed only inside the spotlight */}
       <div ref={fillRef} className="hg-spot-fill" aria-hidden="true" style={{ color }}>
         <svg viewBox={`0 0 ${VB_W} ${VB_H}`}>{word}</svg>

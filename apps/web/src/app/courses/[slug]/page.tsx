@@ -642,7 +642,7 @@ export default function CourseDetailPage() {
       )}
 
       {/* ================= MOBILE STICKY BAR ================= */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex h-[68px] items-center justify-between gap-3 border-t border-slate-200 bg-white px-4 shadow-[0_-4px_16px_rgba(1,32,43,0.06)] lg:hidden">
+      <div className="hg-course-bar fixed inset-x-0 bottom-0 z-40 flex h-[68px] items-center justify-between gap-3 border-t border-slate-200 bg-white px-4 shadow-[0_-4px_16px_rgba(1,32,43,0.06)] lg:hidden">
         <div className="min-w-0">
           <div className="truncate text-[12px] text-slate-500">{cat.label} · {course.durationLabel}</div>
           <div className="truncate text-[15px] font-semibold text-[#01202B]">

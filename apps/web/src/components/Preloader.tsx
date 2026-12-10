@@ -35,6 +35,11 @@ export function Preloader() {
 
   useEffect(() => {
     const root = document.documentElement;
+    // Installed app: the phone already shows a splash screen with the icon, so skip the intro.
+    if (root.classList.contains("hg-app")) {
+      setDone(true);
+      return;
+    }
     root.style.overflow = "hidden";
     return () => {
       root.style.overflow = "";

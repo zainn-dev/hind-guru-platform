@@ -8,6 +8,7 @@ import { Preloader } from "../components/Preloader";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { Analytics } from "../components/Analytics";
 import { SmoothScroll } from "../components/SmoothScroll";
+import { AppTabBar } from "../components/AppTabBar";
 import { CustomCursor } from "../components/CustomCursor";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { SiteContentProvider } from "../components/SiteContentProvider";
@@ -37,6 +38,13 @@ const ORG_JSON_LD = {
 };
 
 /** One family for everything, same as vedantu.com: Poppins 400 body, 500/600 UI & headings. */
+/**
+ * Installed-app mode (PWA / Play Store TWA): runs before first paint and adds `hg-app` to <html> when the
+ * site was opened from the home-screen icon (display-mode standalone, iOS navigator.standalone, the
+ * TWA referrer, or ?source=pwa|twa from the manifest). Remembered for the tab's session.
+ */
+const APP_MODE_SCRIPT = `(function(){try{var s=sessionStorage,q=new URLSearchParams(location.search).get("source");if(s.getItem("hg-app")==="1"||q==="pwa"||q==="twa"||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||document.referrer.indexOf("android-app://")===0){s.setItem("hg-app","1");document.documentElement.classList.add("hg-app")}}catch(e){}})()`;
+
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
@@ -52,6 +60,12 @@ export const metadata: Metadata = {
   },
   description:
     "The Hind Guru Academy (Okhla, Jamia Nagar, New Delhi & Shamli) — Admissions Open 2026–27 for NEET-UG, IIT-JEE, Foundation 8th–12th & CBSE Schooling with up to 100% HGST Scholarship.",
+  applicationName: "The Hind Guru Academy",
+  appleWebApp: { capable: true, title: "Hind Guru", statusBarStyle: "default" },
+  icons: {
+    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
   openGraph: {
     type: "website",
     siteName: "The Hind Guru Academy",
@@ -71,8 +85,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const content = await getSiteContent();
   const orgJsonLd = { ...ORG_JSON_LD, telephone: content.info.phones[0], email: content.info.email };
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={poppins.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-white text-[#01202B] antialiased selection:bg-[#2E9E44]/20 selection:text-[#01202B]">
+        <script dangerouslySetInnerHTML={{ __html: APP_MODE_SCRIPT }} />
         <noscript>
           <style>{`#hg-preloader{display:none!important}`}</style>
         </noscript>
@@ -92,6 +107,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         <WhatsAppButton />
         <FloatingGuruAiWidget />
+        <AppTabBar />
         </SiteContentProvider>
         <Analytics />
         <SmoothScroll />

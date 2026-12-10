@@ -88,26 +88,26 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative mt-4 sm:mt-6">
+    <footer className="hg-footer relative mt-2 sm:mt-6">
       {/* ── Admission CTA card (overlaps the dark footer) ── */}
       <div className={`${WIDE} relative z-10`}>
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white px-6 py-8 sm:px-10 sm:py-10 shadow-[0_24px_48px_-28px_rgba(15,23,42,0.35)]">
-          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 py-6 sm:px-10 sm:py-10 shadow-[0_24px_48px_-28px_rgba(15,23,42,0.35)]">
+          <div className="relative flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <span className="eyebrow">Admissions Open 2026–27</span>
-              <h2 className="mt-2 text-2xl sm:text-[30px] font-bold leading-tight text-[#01202B]">
+              <h2 className="mt-2 text-[22px] sm:text-[30px] font-bold leading-tight text-[#01202B]">
                 Start your NEET / IIT-JEE journey with <span className="whitespace-nowrap text-[#2E9E44]">Hind Guru</span>
               </h2>
-              <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              <p className="mt-2 sm:mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                 Class 8th–12th &amp; 12th pass · Separate boys &amp; girls campuses · Up to 100% HGST tuition scholarship.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/scholarship#register" className="btn-primary">
-                Apply Now <ArrowRight className="h-4 w-4" />
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+              <Link href="/scholarship#register" className="btn-primary !px-2 sm:!px-6 justify-center whitespace-nowrap text-[14px] sm:text-[15px]">
+                Apply Now <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
-              <a href={telHref(info.phones[0] ?? "")} className="btn-secondary">
-                <Phone className="h-4 w-4" /> Call Counsellor
+              <a href={telHref(info.phones[0] ?? "")} className="btn-secondary !px-2 sm:!px-6 justify-center whitespace-nowrap text-[14px] sm:text-[15px]">
+                <Phone className="h-4 w-4 shrink-0" /> Call Counsellor
               </a>
             </div>
           </div>
@@ -115,7 +115,7 @@ export function Footer() {
       </div>
 
       {/* ── Dark footer body ── */}
-      <div className="relative -mt-24 overflow-hidden bg-[#0B2E17] pt-32 text-white">
+      <div className="relative -mt-24 overflow-hidden bg-[#0B2E17] pt-28 sm:pt-32 text-white">
         <div className={`${WIDE} relative grid grid-cols-2 lg:grid-cols-12 xl:grid-cols-[1.35fr_0.8fr_0.95fr_1.3fr_0.85fr] gap-x-5 gap-y-9 sm:gap-10 lg:gap-8 xl:gap-10 pb-2`}>
           {/* Brand */}
           <div className="col-span-2 lg:col-span-4 xl:col-span-1 space-y-5">

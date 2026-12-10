@@ -282,7 +282,7 @@ export function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 w-full">
         {/* Announcement strip */}
-        <div className="h-8 bg-[#14532D] text-[12px] text-white/85">
+        <div className="hg-strip h-8 bg-[#14532D] text-[12px] text-white/85">
           <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <p className="min-w-0 truncate">
               {info.announcementTitle && <span className="font-semibold text-[#FFD447]">{info.announcementTitle}</span>}
