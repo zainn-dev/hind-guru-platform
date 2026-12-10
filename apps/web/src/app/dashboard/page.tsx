@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { CalendarCheck, ClipboardList, Medal, TrendingUp } from "lucide-react";
 import type { AttendanceRecord, Student, TestRecord } from "../../lib/schemas";
-import { currentStudentId } from "../../lib/server/auth";
+import { currentMember, currentStudentId } from "../../lib/server/auth";
 import { store } from "../../lib/server/store";
 import { ScoreTrend } from "../../components/portal/ScoreTrend";
 import { studentReport } from "../../lib/report";
@@ -14,7 +14,7 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "n
 
 export default async function StudentDashboardPage() {
   const sid = await currentStudentId();
-  if (!sid) redirect("/login");
+  if (!sid) redirect((await currentMember()) ? "/account" : "/login");
   const ADMISSIONS_PHONE = (await getSiteInfo()).phones[0] ?? "";
 
   let student: Student | null;

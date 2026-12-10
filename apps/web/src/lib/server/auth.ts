@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 /**
  * Signed-cookie sessions.
  *  - Admin: one shared password in ADMIN_PASSWORD (server env var).
- *  - Student / parent: roll number + PIN created by the admin.
+ *  - Student / parent: roll number + PIN created by the admin, or "Continue with Google" with a Gmail
+ *    the admin linked to the student. Other Google accounts get a member session (/account).
  * SESSION_SECRET (a long random string) signs the cookies. In development a fixed secret and the
  * admin password "admin" are used when the variables are missing; in production logins are refused.
  */
@@ -129,4 +130,55 @@ export function recordFailure(key: string) {
 
 export function clientIp(req: Request) {
   return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+}
+
+/* ---------------- Google sign-in ---------------- */
+
+const MEMBER_COOKIE = "hg_member";
+const OAUTH_COOKIE = "hg_oauth";
+
+/** "Continue with Google" shows only when GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and SESSION_SECRET are set. */
+export function googleLoginAvailable() {
+  return Boolean(secret() && process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+}
+
+/** Only same-site paths are allowed as the post-login destination. */
+export function safeNext(next: string | null | undefined, fallback = "/dashboard") {
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : fallback;
+}
+
+/** Saves state + PKCE verifier in a short-lived signed cookie and returns what goes into the Google URL. */
+export async function startOAuthFlow(next: string) {
+  const state = randomBytes(16).toString("base64url");
+  const verifier = randomBytes(32).toString("base64url");
+  await setCookie(OAUTH_COOKIE, sign({ state, verifier, next, exp: Date.now() + 10 * 60_000 }), 600);
+  return { state, challenge: createHash("sha256").update(verifier).digest("base64url") };
+}
+
+/** Reads and clears the OAuth cookie; null when the state does not match (CSRF) or it expired. */
+export async function takeOAuthFlow(state: string) {
+  const jar = await cookies();
+  const data = verify<{ state: string; verifier: string; next: string; exp: number }>(jar.get(OAUTH_COOKIE)?.value);
+  jar.delete(OAUTH_COOKIE);
+  if (!data || !state) return null;
+  const a = Buffer.from(data.state);
+  const b = Buffer.from(state);
+  return a.length === b.length && timingSafeEqual(a, b) ? data : null;
+}
+
+/** A visitor signed in with Google whose Gmail is not linked to a student roll number (yet). */
+export type Member = { mid: string; email: string; name: string; picture?: string };
+
+export async function startMemberSession(m: Member) {
+  const days = 30;
+  await setCookie(MEMBER_COOKIE, sign({ ...m, exp: Date.now() + days * 864e5 }), days * 86400);
+}
+
+export async function currentMember(): Promise<Member | null> {
+  const s = verify<Member & { exp: number }>((await cookies()).get(MEMBER_COOKIE)?.value);
+  return s ? { mid: s.mid, email: s.email, name: s.name, picture: s.picture } : null;
+}
+
+export async function endMemberSession() {
+  (await cookies()).delete(MEMBER_COOKIE);
 }

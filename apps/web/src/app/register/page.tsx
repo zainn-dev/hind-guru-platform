@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Eye, EyeOff, GraduationCap, Lock, Mail, Phone, User as UserIcon } from "lucide-react";
 import type { ExamCategory, User } from "@hind-guru/types";
 import { AuthShowcasePanel } from "../../components/AuthShowcasePanel";
+import { GoogleSignInButton } from "../../components/GoogleSignInButton";
 import { saveLocalRegisteredUser, saveSession, webApi } from "../../lib/webClient";
 
 const EXAM_OPTIONS: Array<{ value: ExamCategory; label: string }> = [
@@ -114,6 +115,8 @@ export default function RegisterPage() {
                 Register for courses, mock test series & scholarship screening.
               </p>
             </div>
+
+            <GoogleSignInButton label="Sign up with Google" />
 
             <form onSubmit={handleSubmit} className="space-y-2.5">
               <div className="space-y-1">

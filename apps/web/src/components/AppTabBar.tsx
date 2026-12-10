@@ -22,7 +22,7 @@ const TABS: Tab[] = [
     href: "/dashboard",
     label: "Profile",
     icon: UserRound,
-    match: (p) => p.startsWith("/dashboard") || p.startsWith("/login") || p.startsWith("/register"),
+    match: (p) => p.startsWith("/dashboard") || p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/register"),
   },
 ];
 

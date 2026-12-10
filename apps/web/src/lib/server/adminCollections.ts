@@ -44,6 +44,9 @@ export const ADMIN_RULES: Partial<Record<Collection, Rule>> = {
       if (all.some((s) => s.rollNo === data.rollNo && s.id !== existing?.id)) {
         throw new AdminInputError(`Roll number ${data.rollNo} is already used.`);
       }
+      const emails = (data.googleEmails as string[] | undefined) ?? [];
+      const taken = all.find((s) => s.id !== existing?.id && (s.googleEmails as string[] | undefined)?.some((e) => emails.includes(e)));
+      if (taken) throw new AdminInputError(`That Google email is already linked to ${taken.rollNo}.`);
       const { pin, ...rest } = data as { pin?: string };
       if (!existing && !pin) throw new AdminInputError("Set a PIN for the new student.");
       return {

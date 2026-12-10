@@ -85,6 +85,8 @@ export type Student = Meta & {
   phone?: string;
   parentName?: string;
   parentPhone?: string;
+  /** Gmail addresses (student and/or parent) that may log in with "Continue with Google". */
+  googleEmails?: string[];
   active: boolean;
 };
 
@@ -95,6 +97,11 @@ export const studentSchema = z.object({
   phone: optionalText(20),
   parentName: optionalText(80),
   parentPhone: optionalText(20),
+  googleEmails: z
+    .union([z.string(), z.array(z.string())])
+    .optional()
+    .transform((v) => (Array.isArray(v) ? v : (v ?? "").split(/[\s,;]+/)).map((e) => e.trim().toLowerCase()).filter(Boolean))
+    .pipe(z.array(z.string().email("Enter valid Google email addresses")).max(4, "At most 4 Google emails")),
   active: z.boolean().default(true),
   pin: z
     .string()

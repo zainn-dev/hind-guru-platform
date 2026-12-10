@@ -1,12 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, Eye, EyeOff, Hash, Lock } from "lucide-react";
 import { AuthShowcasePanel } from "../../components/AuthShowcasePanel";
 import { useContact } from "../../components/SiteContentProvider";
+import { GoogleSignInButton } from "../../components/GoogleSignInButton";
+
+const GOOGLE_ERRORS: Record<string, string> = {
+  google_cancelled: "Google sign-in was cancelled.",
+  google_expired: "The Google sign-in took too long. Please try again.",
+  google_failed: "Could not sign in with Google. Please try again.",
+  google_unavailable: "Login is not available right now. Please try again in a few minutes.",
+  google_off: "Google sign-in is not available yet. Use your roll number and PIN.",
+};
 
 /** Student & parent portal login: roll number + PIN given by the academy at admission. */
 export default function LoginPage() {
@@ -17,6 +26,12 @@ export default function LoginPage() {
   const [showPin, setShowPin] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // errors sent back by /api/auth/google/callback as ?error=…
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (code && GOOGLE_ERRORS[code]) setError(GOOGLE_ERRORS[code]);
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -66,6 +81,8 @@ export default function LoginPage() {
                 See attendance, test marks and batch rank. Parents use their child&apos;s roll number and PIN.
               </p>
             </div>
+
+            <GoogleSignInButton />
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">

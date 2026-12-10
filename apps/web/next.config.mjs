@@ -22,7 +22,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/(admin|dashboard|faculty-portal|api)/:path*",
+        source: "/(admin|dashboard|account|faculty-portal|api)/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

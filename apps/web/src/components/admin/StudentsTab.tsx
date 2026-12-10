@@ -7,8 +7,8 @@ import { useCollection } from "./api";
 import { Btn, Empty, Field, Loading, Notice, Panel, Table, inputCls, useBusy } from "./ui";
 
 type Row = Student & { pinSet?: boolean };
-type Form = { rollNo: string; name: string; batch: string; phone: string; parentName: string; parentPhone: string; pin: string; active: boolean };
-const EMPTY: Form = { rollNo: "", name: "", batch: "", phone: "", parentName: "", parentPhone: "", pin: "", active: true };
+type Form = { rollNo: string; name: string; batch: string; phone: string; parentName: string; parentPhone: string; googleEmails: string; pin: string; active: boolean };
+const EMPTY: Form = { rollNo: "", name: "", batch: "", phone: "", parentName: "", parentPhone: "", googleEmails: "", pin: "", active: true };
 
 export function StudentsTab({ batches, onReport }: { batches: string[]; onReport?: (studentId: string) => void }) {
   const students = useCollection<Row>("students");
@@ -95,6 +95,9 @@ export function StudentsTab({ batches, onReport }: { batches: string[]; onReport
           <Field label="Student mobile"><input className={inputCls} value={form.phone} onChange={set("phone")} /></Field>
           <Field label="Parent name"><input className={inputCls} value={form.parentName} onChange={set("parentName")} /></Field>
           <Field label="Parent mobile"><input className={inputCls} value={form.parentPhone} onChange={set("parentPhone")} /></Field>
+          <Field label="Google emails (optional)" hint="Student / parent Gmail for “Continue with Google”. Separate with commas.">
+            <input type="text" inputMode="email" className={inputCls} placeholder="name@gmail.com" value={form.googleEmails} onChange={set("googleEmails")} />
+          </Field>
           <label className="flex items-center gap-2 self-end pb-2 text-[13px]">
             <input type="checkbox" checked={form.active} onChange={set("active")} className="h-4 w-4 accent-[#2E9E44]" /> Active (can log in)
           </label>
@@ -138,7 +141,7 @@ export function StudentsTab({ batches, onReport }: { batches: string[]; onReport
                   )}
                   <button type="button" aria-label={`Edit ${s.name}`} className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100" onClick={() => {
                     setEditing(s.id);
-                    setForm({ rollNo: s.rollNo, name: s.name, batch: s.batch, phone: s.phone ?? "", parentName: s.parentName ?? "", parentPhone: s.parentPhone ?? "", pin: "", active: s.active });
+                    setForm({ rollNo: s.rollNo, name: s.name, batch: s.batch, phone: s.phone ?? "", parentName: s.parentName ?? "", parentPhone: s.parentPhone ?? "", googleEmails: (s.googleEmails ?? []).join(", "), pin: "", active: s.active });
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}><Pencil className="h-4 w-4" /></button>
                   <button type="button" aria-label={`Delete ${s.name}`} className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600" onClick={() => confirm(`Delete ${s.name} (${s.rollNo})? Their marks stay in old tests.`) && students.remove(s.id)}>

@@ -26,7 +26,8 @@ export type Collection =
   | "faculty"
   | "gallery"
   | "faqs"
-  | "media";
+  | "media"
+  | "members";
 
 export interface Doc {
   id: string;
