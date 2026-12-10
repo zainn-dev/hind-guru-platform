@@ -565,7 +565,7 @@ export function Navbar() {
               onClick={(e) => e.stopPropagation()}
               className="flex max-h-[calc(100vh-5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)]"
             >
-              <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5">
+              <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 border-b border-slate-200 py-2.5 pl-4 pr-2.5 sm:gap-3 sm:py-3.5 sm:pr-3">
                 <Search className="h-5 w-5 shrink-0 text-slate-400" />
                 <input
                   ref={inputRef}
@@ -573,13 +573,13 @@ export function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search courses, faculty, tests…"
-                  className="flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="px-1 text-xs font-medium text-slate-400 hover:text-slate-700"
+                    className="shrink-0 px-1 text-xs font-medium text-slate-400 hover:text-slate-700"
                   >
                     Clear
                   </button>
@@ -588,9 +588,10 @@ export function Navbar() {
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Close search"
-                  className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  title="Close (Esc)"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200 hover:text-slate-900 active:scale-95 sm:h-9 sm:w-9"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-5 w-5" strokeWidth={2.4} />
                 </button>
               </form>
 
@@ -699,13 +700,23 @@ export function Navbar() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-xs text-slate-500">
+              <div className="hidden items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-xs text-slate-500 sm:flex">
                 <span>
                   <kbd className="rounded border border-slate-200 bg-white px-1">Enter</kbd> to search all courses
                 </span>
                 <span>
                   <kbd className="rounded border border-slate-200 bg-white px-1">Esc</kbd> to close
                 </span>
+              </div>
+              {/* phones have no Esc key: a big close button at the bottom */}
+              <div className="border-t border-slate-100 bg-slate-50 p-2.5 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(false)}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 active:bg-slate-100"
+                >
+                  <X className="h-4 w-4" /> Close
+                </button>
               </div>
             </motion.div>
           </motion.div>
