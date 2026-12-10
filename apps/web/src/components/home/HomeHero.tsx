@@ -93,9 +93,9 @@ export function HomeHero() {
           transition={{ duration: 0.5 }}
           className="lg:col-span-7"
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#ECF8EE] px-3.5 py-1.5 text-[13px] font-medium text-[#1E7330]">
-            <span className="h-2 w-2 rounded-full bg-[#FFD447]" />
-            Admissions open 2026–27 · Okhla, New Delhi
+          <span className="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ECF8EE] px-3 py-1 text-[11.5px] font-medium text-[#1E7330] sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[13px]">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFD447]" />
+            <span className="truncate">Admissions open 2026–27 · Okhla, New Delhi</span>
           </span>
 
           <h1 className="mt-5 text-[40px] font-semibold leading-[1.12] text-[#01202B] sm:text-[52px] lg:text-[58px]">
