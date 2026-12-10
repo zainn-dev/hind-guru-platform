@@ -189,23 +189,35 @@
 /* Phones/tablets: no hover fan. A neat stack (cards peeking out below, each a bit smaller);
    the top card follows the finger (--dx/--rot set from JS) and the next one grows into place. */
 @media (hover: none), (pointer: coarse) {
-  .fd__hand {
-    height: calc(var(--h) + 40px);
+  .fd {
+    --w: min(258px, 64vw);
+    --peek: min(19px, 4.6vw); /* sideways step per pair of cards */
+    --tilt: 4.5deg; /* rotation step per pair */
   }
+  .fd__hand {
+    height: calc(var(--h) + 30px);
+  }
+  /* a fanned pile: card 1 peeks out right, 2 left, 3 further right, 4 further left */
   .fd__card,
   .fd[data-open] .fd__card,
   .fd[data-open] .fd__card[data-over] {
-    top: 4px;
-    transform-origin: 50% 100%;
-    transform: translateY(calc(min(var(--i), 2) * 14px)) scale(calc(1 - min(var(--i), 2) * 0.06));
+    top: 10px;
+    transform-origin: 50% 62%;
+    transform: translateX(calc(var(--side) * var(--k) * var(--peek))) translateY(calc(var(--k) * 5px))
+      rotate(calc(var(--side) * var(--k) * var(--tilt))) scale(calc(1 - var(--k) * 0.035));
     transition: transform 0.45s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease;
   }
-  .fd__card[data-deep] {
+  .fd__card:not([data-top]) {
+    box-shadow: 0 1px 2px rgba(1, 32, 43, 0.06), 0 12px 26px -14px rgba(20, 83, 45, 0.5);
+  }
+  .fd__card[data-far] {
     opacity: 0;
   }
+  /* while the top card is dragged away, the next one swings in to the middle */
   .fd__card[data-next],
   .fd[data-open] .fd__card[data-next] {
-    transform: translateY(calc(14px * (1 - var(--p, 0)))) scale(calc(0.94 + 0.06 * var(--p, 0)));
+    transform: translateX(calc(var(--side) * var(--peek) * (1 - var(--p, 0)))) translateY(calc(5px * (1 - var(--p, 0))))
+      rotate(calc(var(--side) * var(--tilt) * (1 - var(--p, 0)))) scale(calc(0.965 + 0.035 * var(--p, 0)));
   }
   .fd__card[data-top],
   .fd[data-open] .fd__card[data-top],

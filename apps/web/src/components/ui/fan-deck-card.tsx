@@ -221,6 +221,9 @@ export function FanDeckCard({
             ["--i" as string]: i,
             ["--f" as string]: f,
             ["--r" as string]: `${(i % 2 ? -1 : 1) * i * 1.5}deg`,
+            // touch stack: cards behind peek out alternately right / left, further each pair
+            ["--side" as string]: i === 0 ? 0 : i % 2 ? 1 : -1,
+            ["--k" as string]: Math.ceil(i / 2),
             zIndex: lift ? 100 : n - i,
           } as CSSProperties;
           const top = i === 0;
@@ -233,6 +236,7 @@ export function FanDeckCard({
               data-top={top || undefined}
               data-next={next || undefined}
               data-deep={i >= 3 || undefined}
+              data-far={i >= 5 || undefined}
               data-over={over === c.id || undefined}
               data-lift={lift || undefined}
               style={{ ...style, ["--tint" as string]: c.tint }}
