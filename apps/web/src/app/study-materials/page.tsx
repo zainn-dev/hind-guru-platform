@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BookOpen, CalendarDays, ChevronDown, ClipboardCheck, Download, FileText, Layers } from "lucide-react";
 import { PageHero } from "../../components/PageHero";
 import { NOTES, PAPER_BATCHES, TOTAL_TESTS, type DocFile, type Note, type PaperBatch } from "../../lib/studyLibrary";
@@ -116,13 +116,27 @@ export default function StudyMaterialsPage() {
   const [exam, setExam] = useState<"ALL" | "NEET" | "JEE">("ALL");
   const [subject, setSubject] = useState<"ALL" | Note["subject"]>("ALL");
   const [openBatch, setOpenBatch] = useState<string | null>(PAPER_BATCHES[0].id);
+  /** Hash we last acted on; tab buttons update it so switching tabs does not scroll. */
+  const lastHash = useRef("");
 
   useEffect(() => {
+    // "#papers" / "#notes" only pick the tab; there is no element with that id, so the
+    // router would keep the previous page's scroll position (often the footer).
+    // Always open the page at the top instead.
+    const toTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior }));
+    };
+    lastHash.current = window.location.hash;
     const sync = () => {
-      if (window.location.hash === "#notes") setTab("notes");
-      else if (window.location.hash === "#papers") setTab("papers");
+      const hash = window.location.hash;
+      if (hash === "#notes") setTab("notes");
+      else if (hash === "#papers") setTab("papers");
+      if (hash !== lastHash.current && (hash === "#notes" || hash === "#papers")) toTop();
+      lastHash.current = hash;
     };
     sync();
+    toTop();
     // Next <Link> hash navigation uses pushState, which fires no hashchange.
     const onClick = () => setTimeout(sync, 0);
     window.addEventListener("hashchange", sync);
@@ -137,6 +151,7 @@ export default function StudyMaterialsPage() {
 
   function switchTab(next: Tab) {
     setTab(next);
+    lastHash.current = `#${next}`;
     history.replaceState(null, "", `#${next}`);
   }
 
