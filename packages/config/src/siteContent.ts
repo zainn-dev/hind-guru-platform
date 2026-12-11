@@ -464,6 +464,48 @@ export const HIND_GURU_SITE_DATA = {
   },
   testimonials: [
     {
+      id: "t-haseen",
+      studentName: "Haseen (620/720 • NEET 2026)",
+      quote:
+        "The Hind Guru Academy gave me the right guidance at every step. The teachers always cleared my doubts and kept me motivated, especially when I felt discouraged. The regular tests and personal attention helped me improve consistently. I am really grateful to the entire team for helping me achieve this score.",
+    },
+    {
+      id: "t-samiya",
+      studentName: "Samiya (614/720 • NEET 2026)",
+      quote:
+        "The Hind Guru Academy provided a very supportive environment. The teachers always explained the concepts in a simple way and were patient with my doubts. Regular practice tests and personal feedback helped me stay consistent. I feel more confident today because of the constant support and guidance from the entire team. I am truly grateful for helping me achieve this score.",
+    },
+    {
+      id: "t-simrah",
+      studentName: "Simra (613/720 • NEET 2026)",
+      quote:
+        "The Hind Guru Academy always gave me personal attention. The teachers explained every topic till I understood, no matter how many times I asked. Their test series and doubt sessions really helped me find my weak areas and improve. I am thankful to the entire team for always motivating me and standing by me throughout my preparation journey.",
+    },
+    {
+      id: "t-harsh",
+      studentName: "Harsh (580/720 • NEET 2026)",
+      quote:
+        "The Hind Guru Academy helped me build a strong concept base. The teachers were always approachable and solved my doubts patiently, even the smallest ones. The regular tests kept me disciplined and helped me improve step by step. I am really grateful for the constant support and mentorship that helped me achieve this score.",
+    },
+    {
+      id: "t-abubakar",
+      studentName: "Abu Bakar (573/720 • NEET 2026)",
+      quote:
+        "The Hind Guru Academy made my preparation journey much more focused and organized. The teachers explain difficult topics in an easy and logical way and always motivate us to keep going. The regular tests helped me check my progress and improve my weak areas. I really appreciate the constant support from the entire team. This score is a result of their guidance and belief in me.",
+    },
+    {
+      id: "t-sajid",
+      studentName: "Sajid (570/720 • NEET 2026)",
+      quote:
+        "The Hind Guru Academy taught me how to study smartly, not just for long hours. The teachers always focused on concept clarity and regular practice, which made a big difference in my preparation. Doubt sessions were very helpful and I never felt hesitant to ask questions. I am truly grateful to the entire team for always supporting and guiding me throughout this journey.",
+    },
+    {
+      id: "t-nisha",
+      studentName: "Nisha (567/720 • NEET 2026)",
+      quote:
+        "The Hind Guru Academy gave me the right guidance when I needed it the most. The teachers were always supportive and patient, no matter how many times I asked the same question. Regular tests and detailed discussion helped me improve a lot and build confidence in my preparation. I am really grateful to the entire team for always believing in me.",
+    },
+    {
       id: "t-fahad",
       studentName: "Fahad (706/720 • VMMC New Delhi)",
       quote:
@@ -480,12 +522,6 @@ export const HIND_GURU_SITE_DATA = {
       studentName: "Iffat (676 • NEET)",
       quote:
         "The learning environment at the academy is supportive and motivating. It really helps you bring out your best potential.",
-    },
-    {
-      id: "t-simrah",
-      studentName: "Simra (613 • NEET 2026)",
-      quote:
-        "I love the sense of community here. Everyone supports each other, making the learning process enjoyable and fulfilling.",
     },
     {
       id: "t-tahir",

@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { DEMO_TESTIMONIALS } from "../../content/testimonials";
+import { topperPhoto } from "../../lib/topperPhotos";
 import type { Review } from "../../lib/schemas";
 import type { GoogleReviews } from "../../lib/server/data";
 import TestimonialMarquee, { type MarqueeReview } from "../ui/marquee-01";
@@ -24,7 +25,8 @@ type Card = { key: string; author: string; tag: string; rating?: number; text: s
  */
 const STUDENT_CARDS: Card[] = HIND_GURU_SITE_DATA.testimonials.map((t) => {
   const [name, ...rest] = t.studentName.split(" (");
-  return { key: t.id, author: name ?? t.studentName, tag: rest.join(" (").replace(/\)$/, "") || "Student", text: t.quote };
+  const author = name ?? t.studentName;
+  return { key: t.id, author, tag: rest.join(" (").replace(/\)$/, "") || "Student", text: t.quote, photo: topperPhoto(author) };
 });
 
 const DEMO_CARDS: Card[] = DEMO_TESTIMONIALS.map((t) => ({ key: t.id, author: t.name, tag: t.role, rating: t.rating, text: t.text }));

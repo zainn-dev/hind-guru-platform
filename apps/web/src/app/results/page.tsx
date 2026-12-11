@@ -4,6 +4,7 @@ import { Award } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { PageHero } from "../../components/PageHero";
 import { ResultsWall } from "../../components/results/ResultsWall";
+import { topperPhoto } from "../../lib/topperPhotos";
 import { listResultEntries } from "../../lib/server/data";
 
 export const revalidate = 300;
@@ -50,7 +51,18 @@ export default async function ResultsPage() {
             {HIND_GURU_SITE_DATA.testimonials.map((t) => (
               <div key={t.id} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <p className="text-sm leading-relaxed text-slate-700">“{t.quote}”</p>
-                <div className="text-xs font-extrabold text-[#1E7330]">— {t.studentName}</div>
+                <div className="flex items-center gap-3">
+                  {topperPhoto(t.studentName.split(" (")[0] ?? "") && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={topperPhoto(t.studentName.split(" (")[0] ?? "")}
+                      alt=""
+                      loading="lazy"
+                      className="h-10 w-10 shrink-0 rounded-full bg-[#ECF8EE] object-cover object-top"
+                    />
+                  )}
+                  <div className="text-xs font-extrabold text-[#1E7330]">— {t.studentName}</div>
+                </div>
               </div>
             ))}
           </div>

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { EXAM_TONES, wallEntries, type ClientResultEntry, type WallEntry } from "../../lib/results";
+import { topperPhoto } from "../../lib/topperPhotos";
 
 const ALL = "All";
 const PAGE = 24;
@@ -91,11 +92,17 @@ export function ResultsWall({ extra }: { extra: ClientResultEntry[] }) {
 
 function ResultCard({ e }: { e: WallEntry }) {
   const tone = EXAM_TONES[e.exam];
+  const photo = topperPhoto(e.name);
   return (
     <li className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
       <div className="flex items-center gap-3 px-3.5 pt-3.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold" style={{ backgroundColor: tone.bg, color: tone.fg }}>
-          {e.name.replace(/^(Mohd\.?|Md\.)\s*/, "")[0]}
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-semibold" style={{ backgroundColor: tone.bg, color: tone.fg }}>
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt={e.name} loading="lazy" className="h-full w-full object-cover object-top" />
+          ) : (
+            e.name.replace(/^(Mohd\.?|Md\.)\s*/, "")[0]
+          )}
         </span>
         <div className="min-w-0">
           <div className="truncate text-[14px] font-semibold text-[#01202B]">{e.name}</div>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { fromDb, splitScore, wallEntries, type ClientResultEntry } from "../../lib/results";
+import { topperPhoto } from "../../lib/topperPhotos";
 
 type Topper = { name: string; score: string; exam: string; tab: "NEET" | "IIT-JEE" | "Class 10" };
 
@@ -74,6 +75,8 @@ export function ResultsShowcase({ initialTab = "All", extra = [], compact = fals
           {list.map((t, i) => {
             const { big, small } = splitScore(t.score);
             const tone = TONES[t.tab];
+            const photo = topperPhoto(t.name);
+            const initial = t.name.replace(/^(Mohd\.|Md\.)\s*/, "")[0];
             return (
               <motion.div
                 key={`${t.tab}-${t.name}-${t.exam}`}
@@ -88,10 +91,15 @@ export function ResultsShowcase({ initialTab = "All", extra = [], compact = fals
                 {compact && (
                   <div className="hidden items-center gap-3 px-3.5 py-2.5 md:flex">
                     <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-[15px] font-semibold"
                       style={{ backgroundColor: tone.bg, color: tone.fg }}
                     >
-                      {t.name.replace(/^(Mohd\.|Md\.)\s*/, "")[0]}
+                      {photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={photo} alt={t.name} loading="lazy" className="h-full w-full object-cover object-top" />
+                      ) : (
+                        initial
+                      )}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[14px] font-semibold text-[#01202B]">{t.name}</div>
@@ -108,10 +116,15 @@ export function ResultsShowcase({ initialTab = "All", extra = [], compact = fals
                 <div className={compact ? "md:hidden" : undefined}>
                   <div className="flex items-center gap-3 px-4 pt-4">
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-semibold"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full text-base font-semibold"
                     style={{ backgroundColor: tone.bg, color: tone.fg }}
                   >
-                    {t.name.replace(/^(Mohd\.|Md\.)\s*/, "")[0]}
+                    {photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={photo} alt={t.name} loading="lazy" className="h-full w-full object-cover object-top" />
+                      ) : (
+                        initial
+                      )}
                   </span>
                   <div className="min-w-0">
                     <div className="truncate text-[15px] font-semibold text-[#01202B]">{t.name}</div>

@@ -7,6 +7,7 @@ import { ArrowRight, Award, Medal, Trophy } from "lucide-react";
 import { HIND_GURU_SITE_DATA } from "@hind-guru/config";
 import { splitScore, type ClientResultEntry } from "../../lib/results";
 import { ResultsShowcase } from "./ResultsShowcase";
+import { topperPhoto } from "../../lib/topperPhotos";
 
 const R = HIND_GURU_SITE_DATA.prospectus2026.results2026;
 
@@ -169,11 +170,22 @@ export function ResultsSpotlight({ extra = [] }: { extra?: ClientResultEntry[] }
                 >
                   <CountUp to={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} suffixClass={s.featured ? "text-[#14532D]/60" : "text-white/60"} />
                 </div>
-                <div className={`mt-3 min-w-0 border-t pt-3 sm:mt-4 sm:pt-3 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 ${s.featured ? "border-[#14532D]/20" : "border-white/10"}`}>
+                <div className={`mt-3 flex min-w-0 items-center gap-3 border-t pt-3 sm:mt-4 sm:pt-3 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 ${s.featured ? "border-[#14532D]/20" : "border-white/10"}`}>
+                  {topperPhoto(s.name) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={topperPhoto(s.name)}
+                      alt={s.name}
+                      loading="lazy"
+                      className={`h-11 w-11 shrink-0 rounded-full object-cover object-top ring-2 sm:h-12 sm:w-12 ${s.featured ? "bg-[#14532D]/10 ring-[#14532D]/30" : "bg-white/10 ring-white/20"}`}
+                    />
+                  )}
+                  <div className="min-w-0">
                   <div className={`truncate text-[14px] font-semibold sm:text-[16px] lg:text-[15px] ${s.featured ? "text-[#14532D]" : "text-white"}`}>{s.name}</div>
                   <div className={`mt-0.5 text-[11.5px] leading-snug sm:text-[13px] lg:text-[12px] ${s.featured ? "text-[#14532D]/75" : "text-white/60"}`}>
                     {s.exam}
                     {s.detail ? ` · ${s.detail}` : ""}
+                  </div>
                   </div>
                 </div>
                 </div>

@@ -1,20 +1,24 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CheckCircle2, Clock, Flag, XCircle } from "lucide-react";
 import type { TestAttempt, TestQuestion, TestSeries } from "@hind-guru/types";
 import { FALLBACK_TEST_QUESTIONS, FALLBACK_TESTS, getSavedSession, webApi } from "../../../lib/webClient";
+import { newSeed, shuffleTest } from "../../../lib/shuffle";
 
 export default function ExamEnginePage() {
   const params = useParams<{ slug: string }>();
   const [test, setTest] = useState<TestSeries>(
     FALLBACK_TESTS.find((t) => t.slug === params.slug || t.id === params.slug) || FALLBACK_TESTS[0]!
   );
-  const [questions, setQuestions] = useState<TestQuestion[]>(
+  const [rawQuestions, setQuestions] = useState<TestQuestion[]>(
     FALLBACK_TEST_QUESTIONS[params.slug] || FALLBACK_TEST_QUESTIONS["neet-grand-mock-demo-01"] || []
   );
+  /** Each attempt gets its own random order, so two students never see the same paper order. */
+  const [seed, setSeed] = useState<number | null>(null);
+  const questions = useMemo(() => (seed === null ? rawQuestions : shuffleTest(rawQuestions, seed)), [rawQuestions, seed]);
   const [started, setStarted] = useState(false);
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -57,6 +61,8 @@ export default function ExamEnginePage() {
   }, [started, result]);
 
   async function handleStart() {
+    setSeed(newSeed());
+    setCurrentIdx(0);
     setStarted(true);
     setSecondsLeft(test.durationMinutes * 60);
     if (getSavedSession()) {
@@ -226,7 +232,7 @@ export default function ExamEnginePage() {
 
             {currentQ.type === "MCQ" && currentQ.options ? (
               <div className="space-y-2.5">
-                {currentQ.options.map((opt) => {
+                {currentQ.options.map((opt, optIdx) => {
                   const selected = answers[currentQ.id] === opt.id;
                   return (
                     <button
@@ -244,7 +250,7 @@ export default function ExamEnginePage() {
                           selected ? "bg-[#FFD447] text-[#1E7330]" : "bg-[#2E9E44]/10 text-[#1E7330]"
                         }`}
                       >
-                        {opt.label}
+                        {String.fromCharCode(65 + optIdx)}
                       </span>
                       <span>{opt.text}</span>
                     </button>

@@ -36,11 +36,17 @@ function TopperArt({ t, light }: { t: TopperCardData; light: boolean }) {
         className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full"
         style={{ background: light ? "rgba(255,255,255,0.35)" : "rgba(255,212,71,0.18)" }}
       />
+      {t.photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={t.photo}
+          alt=""
+          loading="lazy"
+          className="pointer-events-none absolute bottom-0 right-0 h-[90%] w-auto max-w-[54%] object-contain object-bottom drop-shadow-[0_8px_18px_rgba(0,0,0,0.25)]"
+        />
+      )}
       <span className="relative flex items-center gap-3">
-        {t.photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={t.photo} alt="" className="h-14 w-14 rounded-full object-cover ring-2 ring-white/80" />
-        ) : (
+        {t.photo ? null : (
           <span
             className="grid h-14 w-14 place-items-center rounded-full text-lg font-extrabold ring-2"
             style={{
