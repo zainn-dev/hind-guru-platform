@@ -92,7 +92,7 @@ const EXPLORE: Array<{
     chips: [
       ["Test Series", "/test-series"],
       ["Daily Practice Quiz", "/#daily-quiz"],
-      ["PYQs & Notes", "/study-materials"],
+      ["Old Papers & Notes", "/study-materials"],
       ["HGST Scholarship", "/scholarship"],
     ],
     href: "/test-series",
@@ -102,8 +102,8 @@ const EXPLORE: Array<{
 ];
 
 const MATERIALS: Array<{ top: string; rest: string; href: string; icon: LucideIcon; bg: string; ring: string; fg: string }> = [
-  { top: "NCERT", rest: "notes & solutions", href: "/study-materials", icon: BookOpenCheck, bg: "#FFF1CC", ring: "#F6C744", fg: "#8A6200" },
-  { top: "Previous year", rest: "question papers", href: "/study-materials", icon: FileQuestion, bg: "#EDE4FF", ring: "#9C7BEF", fg: "#5B3FD6" },
+  { top: "Class 11", rest: "chapter notes", href: "/study-materials#notes", icon: BookOpenCheck, bg: "#FFF1CC", ring: "#F6C744", fg: "#8A6200" },
+  { top: "Old test", rest: "papers & keys", href: "/study-materials#papers", icon: FileQuestion, bg: "#EDE4FF", ring: "#9C7BEF", fg: "#5B3FD6" },
   { top: "Test", rest: "series & mocks", href: "/test-series", icon: ClipboardCheck, bg: "#DCE9FF", ring: "#7AA6F5", fg: "#2F6FE4" },
   { top: "Daily", rest: "practice quiz", href: "/#daily-quiz", icon: Sparkles, bg: "#CFF8E8", ring: "#4CCB97", fg: "#08805A" },
   { top: "Prospectus", rest: "2026 (PDF)", href: PROSPECTUS_HREF, icon: FileDown, bg: "#FCE3EE", ring: "#EE84B2", fg: "#C02E6E" },
@@ -351,7 +351,7 @@ export function HomeContent({ hgst, reviews, blog, resultsExtra }: HomeSlots) {
                 Full test series
               </Link>
               <Link href="/study-materials" className="btn-secondary">
-                PYQs &amp; notes
+                Old papers &amp; notes
               </Link>
             </div>
           </div>

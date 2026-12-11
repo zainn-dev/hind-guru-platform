@@ -90,7 +90,8 @@ const NAV: NavEntry[] = [
       { label: "All Test Series", href: "/test-series", sub: "NTA-pattern online mocks", icon: FileText },
       { label: "IIT-JEE Test Series", href: "/test-series/iit-jee-mains-sprint-demo-01", sub: "Mains & Advanced mocks", icon: FileText },
       { label: "NEET Test Series", href: "/test-series/neet-grand-mock-demo-01", sub: "Full-length NEET mocks", icon: FileText },
-      { label: "Old Papers & Study Material", href: "/study-materials", sub: "PYQs & NCERT notes", icon: BookOpen },
+      { label: "Old Papers & Answer Keys", href: "/study-materials#papers", sub: "Batch-wise NEET & JEE tests", icon: ClipboardList },
+      { label: "Class 11 Notes", href: "/study-materials#notes", sub: "Physics, Chemistry & Biology PDFs", icon: BookOpen },
       { label: "Daily Practice Quiz", href: "/#daily-quiz", sub: "5 questions every day", icon: Sparkles },
     ],
   },
@@ -123,7 +124,7 @@ const QUICK_PAGES = [
   { title: "Photo Gallery", sub: "Okhla & Shamli campuses", href: "/gallery", icon: ImageIcon },
   { title: "IIT & NEET Test Series", sub: "Timed NTA-pattern mocks", href: "/test-series", icon: FileText },
   { title: "Live Classes", sub: "Live & recorded lectures", href: "/live-classes", icon: Video },
-  { title: "Study Materials & Old Papers", sub: "PYQs & NCERT notes", href: "/study-materials", icon: BookOpen },
+  { title: "Study Materials & Old Papers", sub: "Test papers, answer keys & notes", href: "/study-materials", icon: BookOpen },
   { title: "Guru Quick Meet", sub: "Book a 1-on-1 mentor slot", href: "/guru-quick-meet", icon: Calendar },
 ];
 
@@ -289,7 +290,7 @@ export function Navbar() {
 
   const isActive = (entry: NavEntry) => {
     if (entry.href === "/") return pathname === "/";
-    const prefixes = [entry.href, ...(entry.items ?? []).map((i) => i.href.split("?")[0])].filter(
+    const prefixes = [entry.href, ...(entry.items ?? []).map((i) => i.href.split(/[?#]/)[0])].filter(
       (h) => h !== "/" && !isExternal(h)
     );
     return prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));

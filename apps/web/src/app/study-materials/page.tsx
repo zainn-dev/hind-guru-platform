@@ -1,151 +1,260 @@
 "use client";
 
-import React, { useState } from "react";
-import { CheckCircle2, Download, FileText } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { BookOpen, CalendarDays, ChevronDown, ClipboardCheck, Download, FileText, Layers } from "lucide-react";
 import { PageHero } from "../../components/PageHero";
+import { NOTES, PAPER_BATCHES, TOTAL_TESTS, type DocFile, type Note, type PaperBatch } from "../../lib/studyLibrary";
 
-const MATERIALS = [
-  {
-    id: "mat-1",
-    filename: "hind-guru-iit-jee-formula-archive.txt",
-    title: "IIT-JEE Old Papers & High-Yield Formula Archive",
-    category: "IIT_JEE",
-    pages: "Physics • Chemistry • Maths",
-    content:
-      "THE HIND GURU ACADEMY — IIT-JEE HIGH-YIELD FORMULA SHEET\n" +
-      "Head Office: D-6, Kalindi Kunj Road, Abul Fazal Enclave, Jamia Nagar, Okhla, New Delhi\n\n" +
-      "1. Kinematics: v = u + at, s = ut + 1/2 at^2, Range R = u^2 sin(2θ) / g\n" +
-      "2. Rotational Motion: τ = Iα, L = Iω, Parallel Axis I = I_cm + Md^2\n" +
-      "3. Calculus: King's Property ∫[a->b] f(x)dx = ∫[a->b] f(a+b-x)dx\n" +
-      "4. Chemistry: pH = -log10[H+], ΔG = ΔH - TΔS\n",
-  },
-  {
-    id: "mat-2",
-    filename: "hind-guru-neet-ncert-notes.txt",
-    title: "NEET-UG Old Papers & NCERT Line Notes",
-    category: "NEET",
-    pages: "Botany • Zoology • Physics • Chemistry",
-    content:
-      "THE HIND GURU ACADEMY — NEET-UG NCERT QUICK REVISION NOTES\n" +
-      "1. Cell Biology: Golgi apparatus packages & modifies ER proteins into vesicles.\n" +
-      "2. Human Physiology: Cardiac cycle duration = 0.8s (Atrial systole 0.1s, Ventricular 0.3s, Joint diastole 0.4s).\n" +
-      "3. Breathing: Inspiration occurs when diaphragm & external intercostal muscles contract.\n" +
-      "4. Organic Chemistry: Carbocation stability 3° > 2° > 1° > CH3+.\n",
-  },
-  {
-    id: "mat-3",
-    filename: "hind-guru-organic-chemistry-mindmap.txt",
-    title: "Organic Chemistry Named Reactions Mindmap",
-    category: "NEET",
-    pages: "GOC • Hydrocarbons • Carbonyls",
-    content:
-      "THE HIND GURU ACADEMY — NAMED REACTIONS REVISION\n" +
-      "• Aldol Condensation: α-H aldehydes/ketones in dil. NaOH -> β-hydroxy carbonyl -> α,β-unsaturated carbonyl.\n" +
-      "• Cannizzaro Reaction: Non-α-H aldehydes (HCHO, PhCHO) + conc. NaOH -> alcohol + carboxylate salt.\n" +
-      "• SN1 vs SN2: SN1 prefers 3° carbocation & polar protic solvent; SN2 prefers 1° substrate with inversion.\n",
-  },
-  {
-    id: "mat-4",
-    filename: "hind-guru-cuet-section3-formulas.txt",
-    title: "CUET Section III Quantitative & Reasoning Guide",
-    category: "CUET_CLAT",
-    pages: "Quantitative • Logical Reasoning • GK",
-    content:
-      "THE HIND GURU ACADEMY — CUET-UG SECTION III QUICK GUIDE\n" +
-      "• Exam Body: NTA (CBT Mode, +1 correct, -0.25 wrong).\n" +
-      "• Section IA/IB: Reading Comprehension & Vocabulary (40 of 50 Qs in 45 mins).\n" +
-      "• Section II: NCERT Class 12 Domain MCQs (40 of 50 Qs in 45 mins).\n" +
-      "• Section III: General Test (60 of 75 Qs in 60 mins).\n",
-  },
-  {
-    id: "mat-5",
-    filename: "hind-guru-foundation-9-10-bank.txt",
-    title: "Class 9 & 10 Foundation Science & Maths Bank",
-    category: "FOUNDATION",
-    pages: "Boards • NTSE • AMU/JMI Entrance",
-    content:
-      "THE HIND GURU ACADEMY — FOUNDATION CLASS 8–10 REVISION\n" +
-      "• Newton's Second Law: F = m × a.\n" +
-      "• Quadratic Formula: x = (-b ± √(b^2 - 4ac)) / 2a.\n" +
-      "• AMU & Jamia Class 11 Entrance Focus: NCERT Science & Maths speed drills.\n",
-  },
-];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`;
+}
+const meta = (file: DocFile) => `${file.pages} ${file.pages === 1 ? "page" : "pages"} · ${file.mb < 0.2 ? "< 0.2" : file.mb.toFixed(1)} MB`;
+
+const SUBJECT_TONE: Record<Note["subject"], string> = {
+  Physics: "bg-sky-50 text-sky-800 border-sky-200",
+  Chemistry: "bg-amber-50 text-amber-800 border-amber-200",
+  Botany: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  Zoology: "bg-rose-50 text-rose-800 border-rose-200",
+};
+
+type Tab = "papers" | "notes";
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition ${
+        active ? "bg-[#2E9E44] border-[#2E9E44] text-white shadow-sm" : "bg-white border-slate-200 text-slate-700 hover:border-[#2E9E44] hover:text-[#1E7330]"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function PdfButton({ file, label, primary }: { file: DocFile; label: string; primary?: boolean }) {
+  return (
+    <a
+      href={file.href}
+      target="_blank"
+      rel="noopener"
+      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition whitespace-nowrap ${
+        primary
+          ? "bg-[#2E9E44] text-white hover:bg-[#1E7330]"
+          : "border border-[#2E9E44] text-[#1E7330] hover:bg-[#2E9E44] hover:text-white"
+      }`}
+    >
+      {primary ? <FileText className="h-3.5 w-3.5 shrink-0" /> : <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />}
+      {label}
+    </a>
+  );
+}
+
+function BatchCard({ batch, open, onToggle }: { batch: PaperBatch; open: boolean; onToggle: () => void }) {
+  const tests = [...batch.tests].sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    <section className="glass-card rounded-3xl overflow-hidden">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="w-full flex items-center gap-4 p-5 sm:p-6 text-left hover:bg-[#2E9E44]/5 transition"
+      >
+        <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0 font-extrabold text-sm">
+          {batch.exam}
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-extrabold text-base sm:text-lg text-[#01202B]">{batch.name}</h3>
+          <div className="text-xs text-[#667085] mt-0.5">
+            {batch.classLabel} · {batch.marks}
+          </div>
+        </div>
+        <span className="hidden sm:inline-flex rounded-full bg-[#ECF8EE] px-3 py-1 text-[11px] font-bold text-[#1E7330]">
+          {batch.tests.length} {batch.tests.length === 1 ? "test" : "tests"}
+        </span>
+        <ChevronDown className={`h-5 w-5 text-[#1E7330] shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      {open && (
+        <div className="border-t border-slate-100 divide-y divide-slate-100">
+          <p className="px-5 sm:px-6 py-3 text-xs text-[#667085] bg-slate-50/60">{batch.blurb}</p>
+          {tests.map((t) => (
+            <article key={t.id} className="px-5 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="font-extrabold text-sm text-[#01202B]">{t.label}</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#667085]">
+                    <CalendarDays className="h-3.5 w-3.5" /> {fmtDate(t.date)}
+                  </span>
+                </div>
+                <ul className="text-xs text-slate-600 space-y-0.5">
+                  {t.topics.map(([sub, topic]) => (
+                    <li key={sub}>
+                      <span className="font-bold text-[#1E7330]">{sub}:</span> {topic}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="grid grid-cols-2 gap-2 lg:flex lg:shrink-0">
+                <PdfButton file={t.paper} label="Question Paper" primary />
+                {t.key ? <PdfButton file={t.key} label={t.keyLabel ?? "Answer Key"} /> : <span />}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 export default function StudyMaterialsPage() {
-  const [filter, setFilter] = useState("ALL");
-  const [downloaded, setDownloaded] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>("papers");
+  const [exam, setExam] = useState<"ALL" | "NEET" | "JEE">("ALL");
+  const [subject, setSubject] = useState<"ALL" | Note["subject"]>("ALL");
+  const [openBatch, setOpenBatch] = useState<string | null>(PAPER_BATCHES[0].id);
 
-  const list = filter === "ALL" ? MATERIALS : MATERIALS.filter((m) => m.category === filter);
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash === "#notes") setTab("notes");
+      else if (window.location.hash === "#papers") setTab("papers");
+    };
+    sync();
+    // Next <Link> hash navigation uses pushState, which fires no hashchange.
+    const onClick = () => setTimeout(sync, 0);
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+      document.removeEventListener("click", onClick);
+    };
+  }, []);
 
-  function triggerDownload(item: (typeof MATERIALS)[number]) {
-    const blob = new Blob([item.content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = item.filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    setDownloaded(item.title);
+  function switchTab(next: Tab) {
+    setTab(next);
+    history.replaceState(null, "", `#${next}`);
   }
+
+  const batches = exam === "ALL" ? PAPER_BATCHES : PAPER_BATCHES.filter((b) => b.exam === exam);
+  const notes = subject === "ALL" ? NOTES : NOTES.filter((n) => n.subject === subject);
 
   return (
     <>
-    <PageHero
-      crumb="Study Materials"
-      eyebrow="Library • Old Papers • Notes"
-      title="Study Materials & Past Papers"
-      description="Previous year questions, formula archives and NCERT revision notes for NEET, IIT-JEE, Foundation and CUET."
-    />
-    <div className="container-page py-10 sm:py-14 space-y-6">
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        {["ALL", "NEET", "IIT_JEE", "FOUNDATION", "CUET_CLAT"].map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setFilter(cat)}
-            aria-pressed={filter === cat}
-            className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition ${
-                filter === cat ? "bg-[#2E9E44] border-[#2E9E44] text-white shadow-sm" : "bg-white border-slate-200 text-slate-700 hover:border-[#2E9E44] hover:text-[#1E7330]"
-              }`}
-          >
-            {cat === "ALL" ? "All" : cat.replace("_", " ")}
-          </button>
-        ))}
-      </div>
-
-      {downloaded && (
-        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs font-bold text-emerald-800 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          Downloaded study notes: {downloaded}
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {list.map((m) => (
-          <div key={m.id} className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="h-11 w-11 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center shrink-0">
-                <FileText className="h-5 w-5" />
+      <PageHero
+        crumb="Study Materials"
+        eyebrow="Old Papers • Answer Keys • Notes"
+        title="Study Materials & Past Papers"
+        description="Original Hind Guru test papers with answer keys for every NEET and JEE batch, plus chapter-wise Class 11 notes. Free to read and download."
+      />
+      <div className="container-page py-10 sm:py-14 space-y-6">
+        <div className="grid grid-cols-3 gap-3">
+          {[
+            { icon: Layers, n: TOTAL_TESTS, l: "Test papers" },
+            { icon: ClipboardCheck, n: TOTAL_TESTS, l: "Answer keys" },
+            { icon: BookOpen, n: NOTES.length, l: "Chapter notes" },
+          ].map(({ icon: Icon, n, l }) => (
+            <div key={l} className="glass-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-center sm:text-left">
+              <div className="h-9 w-9 rounded-xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center shrink-0">
+                <Icon className="h-4.5 w-4.5" />
               </div>
               <div>
-                <div className="text-[11px] font-bold text-[#1E7330]">{m.category.replace("_", " ")}</div>
-                <h2 className="font-extrabold text-base text-[#01202B]">{m.title}</h2>
-                <div className="text-xs text-[#667085] mt-1">{m.pages}</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#01202B] leading-none">{n}</div>
+                <div className="text-[11px] sm:text-xs text-[#667085] mt-0.5">{l}</div>
               </div>
             </div>
+          ))}
+        </div>
+
+        <div role="tablist" className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1 max-w-md">
+          {(
+            [
+              ["papers", "Test Papers & Keys"],
+              ["notes", "Class 11 Notes"],
+            ] as const
+          ).map(([id, label]) => (
             <button
+              key={id}
               type="button"
-              onClick={() => triggerDownload(m)}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#2E9E44] py-2.5 text-xs font-bold text-[#1E7330] hover:bg-[#2E9E44] hover:text-white transition"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => switchTab(id)}
+              className={`rounded-full py-2.5 text-xs sm:text-sm font-extrabold transition ${
+                tab === id ? "bg-white text-[#1E7330] shadow-sm" : "text-slate-600 hover:text-[#1E7330]"
+              }`}
             >
-              <Download className="h-4 w-4" /> Download Study Notes
+              {label}
             </button>
+          ))}
+        </div>
+
+        {tab === "papers" ? (
+          <div className="space-y-5">
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+              {(["ALL", "NEET", "JEE"] as const).map((e) => (
+                <Chip key={e} active={exam === e} onClick={() => setExam(e)}>
+                  {e === "ALL" ? "All batches" : e === "JEE" ? "IIT-JEE" : "NEET"}
+                </Chip>
+              ))}
+            </div>
+            <div className="space-y-4">
+              {batches.map((b) => (
+                <BatchCard key={b.id} batch={b} open={openBatch === b.id} onToggle={() => setOpenBatch(openBatch === b.id ? null : b.id)} />
+              ))}
+            </div>
           </div>
-        ))}
+        ) : (
+          <div className="space-y-5">
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+              {(["ALL", "Physics", "Chemistry", "Botany", "Zoology"] as const).map((s) => (
+                <Chip key={s} active={subject === s} onClick={() => setSubject(s)}>
+                  {s === "ALL" ? "All subjects" : s}
+                </Chip>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {notes.map((n) => (
+                <div key={n.id} className="glass-card glass-card-hover rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <div className="h-11 w-11 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center shrink-0">
+                      <BookOpen className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${SUBJECT_TONE[n.subject]}`}>
+                        Class 11 · {n.subject}
+                      </span>
+                      <h3 className="font-extrabold text-base text-[#01202B] mt-1.5">{n.title}</h3>
+                      <p className="text-xs text-[#667085] mt-1">{n.detail}</p>
+                      <p className="text-[11px] font-semibold text-slate-500 mt-2">{meta(n.file)}</p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={n.file.href}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#2E9E44] py-2.5 text-xs font-bold text-white hover:bg-[#1E7330] transition"
+                    >
+                      <FileText className="h-4 w-4 shrink-0" /> Read
+                    </a>
+                    <a
+                      href={n.file.href}
+                      download
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#2E9E44] py-2.5 text-xs font-bold text-[#1E7330] hover:bg-[#2E9E44] hover:text-white transition"
+                    >
+                      <Download className="h-4 w-4 shrink-0" /> Download
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
-    </div>
     </>
   );
 }

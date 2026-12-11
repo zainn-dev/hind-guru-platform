@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clock, FileCheck2 } from "lucide-react";
+import { ArrowRight, Clock, FileCheck2, FileText } from "lucide-react";
 import { FALLBACK_TESTS } from "../../lib/webClient";
 import { PageHero } from "../../components/PageHero";
 
@@ -60,6 +60,22 @@ export default function TestSeriesPage() {
           </div>
         ))}
       </div>
+
+      <Link
+        href="/study-materials#papers"
+        className="glass-card glass-card-hover rounded-3xl p-5 sm:p-6 flex items-center gap-4 group"
+      >
+        <div className="h-12 w-12 rounded-2xl bg-[#2E9E44] text-[#FFD447] flex items-center justify-center shrink-0">
+          <FileText className="h-5 w-5" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h2 className="font-extrabold text-base sm:text-lg text-[#01202B]">Old test papers &amp; answer keys</h2>
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Download past Hind Guru NEET &amp; JEE batch tests (R-27, S-10, A-10, A-8, Scorer) with their answer keys.
+          </p>
+        </div>
+        <ArrowRight className="h-5 w-5 text-[#1E7330] shrink-0 transition-transform group-hover:translate-x-1" />
+      </Link>
 
       <div className="glass-card rounded-3xl p-6 flex items-center gap-3 text-xs text-slate-600">
         <Clock className="h-5 w-5 text-[#1E7330] shrink-0" />

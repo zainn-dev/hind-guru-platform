@@ -43,7 +43,7 @@ const PROGRAM_LINKS: Array<[string, string]> = [
   ["CUET & CLAT", "/courses?category=CUET_CLAT"],
   ["UPSC Civil Services", "/courses?category=UPSC"],
   ["Test Series", "/test-series"],
-  ["Study Materials & PYQs", "/study-materials"],
+  ["Old Papers & Notes", "/study-materials"],
   ["Live Classes", "/live-classes"],
 ];
 

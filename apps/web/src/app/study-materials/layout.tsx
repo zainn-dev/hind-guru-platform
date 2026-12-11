@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Study Materials — Notes, PYQs & Practice",
-  description: "Free study materials from The Hind Guru Academy: chapter notes, previous year questions and practice sheets for NEET, JEE and Foundation.",
+  title: "Study Materials — Old Test Papers, Answer Keys & Class 11 Notes",
+  description: "Free PDFs from The Hind Guru Academy: batch-wise NEET and JEE test papers with answer keys, and chapter-wise Class 11 Physics, Chemistry and Biology notes.",
   alternates: { canonical: "/study-materials" },
 };
 
