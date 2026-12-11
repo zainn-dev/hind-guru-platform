@@ -8,12 +8,16 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Bot,
   Calendar,
   ChevronDown,
+  ClipboardList,
   FileDown,
   FileText,
   GraduationCap,
+  HelpCircle,
   Image as ImageIcon,
+  LogIn,
   Mail,
   MessageSquare,
   Phone,
@@ -21,6 +25,7 @@ import {
   Sparkles,
   Trophy,
   UserCircle2,
+  Users,
   Newspaper,
   Video,
   X,
@@ -50,9 +55,9 @@ const NAV: NavEntry[] = [
     items: [
       { label: "About the Academy", href: "/about", sub: "Vision, campuses & hostel", icon: GraduationCap },
       { label: "Our Philosophy", href: "/philosophy", sub: "How we teach", icon: BookOpen },
+      { label: "Our Faculty", href: "/faculty", sub: "Meet your teachers", icon: Users },
       { label: "Results & Achievers", href: "/results", sub: "NEET, JEE & board toppers", icon: Trophy },
-      { label: "Blog", href: "/blog", sub: "Study plans & exam guidance", icon: Newspaper },
-      { label: "Prospectus 2026", href: PROSPECTUS_PDF, sub: "Download PDF", icon: FileDown },
+      { label: "Photo Gallery", href: "/gallery", sub: "Campus life & events", icon: ImageIcon },
     ],
   },
   {
@@ -68,20 +73,37 @@ const NAV: NavEntry[] = [
       { label: "All Courses", href: "/courses", sub: "Complete catalogue", icon: ArrowRight },
     ],
   },
-  { label: "Faculty", href: "/faculty" },
-  { label: "Gallery", href: "/gallery" },
   {
-    label: "Old Paper & Tests",
+    label: "Admissions",
+    href: "/scholarship",
+    items: [
+      { label: "HGST Scholarship Test", href: "/scholarship", sub: "Up to 100% tuition scholarship", icon: Trophy },
+      { label: "Apply Now", href: "/scholarship#register", sub: "Register for admission", icon: ClipboardList },
+      { label: "Prospectus 2026", href: PROSPECTUS_PDF, sub: "Download PDF", icon: FileDown },
+      { label: "FAQs", href: "/faq", sub: "Fees, hostel, batches", icon: HelpCircle },
+    ],
+  },
+  {
+    label: "Tests & Papers",
     href: "/test-series",
     items: [
-      { label: "IIT Test Series", href: "/test-series/iit-jee-mains-sprint-demo-01", icon: FileText },
-      { label: "NEET Test Series", href: "/test-series/neet-grand-mock-demo-01", icon: FileText },
-      { label: "Daily Practice Quiz", href: "/#daily-quiz", icon: Sparkles },
-      { label: "HGST Scholarship Test", href: "/scholarship", icon: Trophy },
-      { label: "Study Materials & PYQs", href: "/study-materials", icon: BookOpen },
-      { label: "Live Classes", href: "/live-classes", icon: Video },
-      { label: "Guru Connect", href: "/guru-connect", icon: MessageSquare },
-      { label: "Quick Meet", href: "/guru-quick-meet", icon: Calendar },
+      { label: "All Test Series", href: "/test-series", sub: "NTA-pattern online mocks", icon: FileText },
+      { label: "IIT-JEE Test Series", href: "/test-series/iit-jee-mains-sprint-demo-01", sub: "Mains & Advanced mocks", icon: FileText },
+      { label: "NEET Test Series", href: "/test-series/neet-grand-mock-demo-01", sub: "Full-length NEET mocks", icon: FileText },
+      { label: "Old Papers & Study Material", href: "/study-materials", sub: "PYQs & NCERT notes", icon: BookOpen },
+      { label: "Daily Practice Quiz", href: "/#daily-quiz", sub: "5 questions every day", icon: Sparkles },
+    ],
+  },
+  {
+    label: "Student Corner",
+    href: "/live-classes",
+    items: [
+      { label: "Live Classes", href: "/live-classes", sub: "Live & recorded lectures", icon: Video },
+      { label: "Guru AI Tutor", href: "/guru-ai", sub: "Ask doubts 24/7", icon: Bot },
+      { label: "Guru Connect", href: "/guru-connect", sub: "Talk to mentors", icon: MessageSquare },
+      { label: "Guru Quick Meet", href: "/guru-quick-meet", sub: "Book a 1-on-1 slot", icon: Calendar },
+      { label: "Blog", href: "/blog", sub: "Study plans & exam guidance", icon: Newspaper },
+      { label: "Student & Parent Login", href: "/login", sub: "Attendance, marks & rank", icon: LogIn },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -314,22 +336,22 @@ export function Navbar() {
           }`}
         >
           <nav aria-label="Main" className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-            <div className="flex h-16 items-center gap-6">
+            <div className="flex h-16 items-center gap-4 2xl:gap-6">
               <Link href="/" className="shrink-0" aria-label="The Hind Guru Academy — Home">
                 <BrandLogo />
               </Link>
 
               {/* Desktop menu */}
-              <ul className="hidden xl:flex flex-1 items-center justify-center gap-1">
+              <ul className="hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1">
                 {nav.map((entry) => {
                   const active = isActive(entry);
-                  const linkCls = `relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[14px] font-medium transition ${
+                  const linkCls = `relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 2xl:px-3 py-2 text-[14px] font-medium transition ${
                     active ? "text-[#1E7330]" : "text-slate-600 hover:text-slate-900"
                   }`;
                   const indicator = (
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 -bottom-[13px] h-[2px] rounded-full bg-[#2E9E44] transition-opacity ${
+                      className={`absolute inset-x-2.5 2xl:inset-x-3 -bottom-[13px] h-[2px] rounded-full bg-[#2E9E44] transition-opacity ${
                         active ? "opacity-100" : "opacity-0"
                       }`}
                     />
