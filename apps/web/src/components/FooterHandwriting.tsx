@@ -230,7 +230,7 @@ export function FooterHandwriting({ text = "Hind Guru", color = "#FFD447" }: { t
     <svg
       ref={svgRef}
       viewBox={layout?.vb ?? "0 0 1000 300"}
-      className="hg-hand mx-auto block h-auto w-full max-w-[980px] overflow-visible"
+      className="hg-hand mx-auto block h-auto w-[82%] max-w-[540px] overflow-visible sm:w-full"
       role="img"
       aria-label={text}
     >
