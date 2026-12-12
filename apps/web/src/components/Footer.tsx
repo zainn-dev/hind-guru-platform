@@ -256,7 +256,7 @@ export function Footer() {
         </div>
 
         {/* Big wordmark, written by a pencil in a loop (FooterHandwriting) */}
-        <div className="mx-auto w-full max-w-[1400px] px-4 pb-3 pt-4 sm:px-8 sm:pb-4 sm:pt-6">
+        <div className="mx-auto w-full max-w-[1400px] px-4 pb-2 pt-1 sm:px-8 sm:pb-3 sm:pt-2">
           <FooterHandwriting />
         </div>
 

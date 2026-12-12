@@ -98,8 +98,10 @@ export function FooterHandwriting({ text = "Hind Guru", color = "#FFD447" }: { t
       const period = lineEnd + HOLD + FADE + BLANK;
 
       const pad = 30;
-      const vbTop = box.y - 20;
-      const vbBottom = y0 + 34;
+      // crop tight to the ink (Caveat's em box has a lot of empty room above the letters),
+      // so the section is shorter while the letters stay the same size; the pencil overflows.
+      const vbTop = BASE - FS * 0.78;
+      const vbBottom = y0 + 18;
       setLayout({
         vb: `${box.x - pad} ${vbTop} ${box.width + pad * 2} ${vbBottom - vbTop}`,
         segs,
@@ -230,7 +232,7 @@ export function FooterHandwriting({ text = "Hind Guru", color = "#FFD447" }: { t
     <svg
       ref={svgRef}
       viewBox={layout?.vb ?? "0 0 1000 300"}
-      className="hg-hand mx-auto block h-auto w-[82%] max-w-[540px] overflow-visible sm:w-full"
+      className="hg-hand mx-auto block h-auto w-full max-w-[980px] overflow-visible"
       role="img"
       aria-label={text}
     >
