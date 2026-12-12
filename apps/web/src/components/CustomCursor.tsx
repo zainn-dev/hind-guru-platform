@@ -4,126 +4,148 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * Site-wide custom mouse cursor: a small brand-green dot that sits exactly on the pointer and a
- * ring that trails it smoothly.
+ * Site-wide cursor effect. The normal system cursor stays (crisp, no lag, never grows); behind it
+ * a thin comet trail follows the mouse, and each click sends out a small spark burst.
  *
- * - Over links/buttons the ring grows and fills softly, and the dot hides.
- * - Pressing the mouse squeezes the ring.
- * - On dark areas (the footer, or anything with data-cursor="light") it turns brand yellow.
- * - Text fields keep the normal I-beam cursor so typing feels natural.
- * - Only for a real mouse/trackpad: touch screens and /admin keep the normal cursor.
+ * - Brand green on the page, turning brand yellow over links/buttons.
+ * - On dark areas (the footer, or anything with data-cursor="light") it is yellow / white.
+ * - Only for a real mouse/trackpad; off on touch screens, /admin, /teacher and with reduced motion.
  *
- * Tweak: `RING_EASE` (lower = lazier ring), the sizes/colours in `.hg-cursor*` in globals.css.
+ * Tweak: TRAIL_MS (trail length in time), the colours in COLORS, BURST_* for the click sparks.
  */
-const RING_EASE = 0.18;
-const OFF_ROUTES = ["/admin"];
+const TRAIL_MS = 240;
+const BURST_MS = 520;
+const BURST_SPARKS = 8;
+const OFF_ROUTES = ["/admin", "/teacher"];
 const INTERACTIVE = 'a[href], button, [role="button"], summary, label[for], select, input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], [data-cursor="hover"]';
-const TEXT = 'input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
 const DARK = 'footer, [data-cursor="light"]';
+const COLORS = {
+  base: [46, 158, 68], // #2E9E44
+  hover: [245, 190, 30], // brand yellow, a touch deeper so it reads on white
+  dark: [255, 212, 71], // #FFD447
+};
+
+type Pt = { x: number; y: number; t: number };
+type Burst = { x: number; y: number; t: number; rgb: number[] };
 
 export function CustomCursor() {
   const pathname = usePathname();
   const off = OFF_ROUTES.some((p) => pathname?.startsWith(p));
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (off) return;
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    const root = document.documentElement;
-    root.classList.add("hg-cursor-on");
+    let dpr = 1;
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
 
-    let mx = -100;
-    let my = -100;
-    let rx = -100;
-    let ry = -100;
+    const trail: Pt[] = [];
+    const bursts: Burst[] = [];
+    let rgb = COLORS.base;
     let raf = 0;
-    let seen = false;
 
-    const place = () => {
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    };
-    const tick = () => {
-      const k = reduced.matches ? 1 : RING_EASE;
-      rx += (mx - rx) * k;
-      ry += (my - ry) * k;
-      place();
-      raf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.1 ? requestAnimationFrame(tick) : 0;
-    };
-
-    const setState = (target: Element | null) => {
+    const pick = (target: EventTarget | null) => {
       const el = target instanceof Element ? target : null;
-      const text = !!el?.closest(TEXT);
-      const hover = !text && !!el?.closest(INTERACTIVE);
-      const dark = !!el?.closest(DARK);
-      for (const n of [dot, ring]) {
-        n.classList.toggle("is-hover", hover);
-        n.classList.toggle("is-text", text);
-        n.classList.toggle("is-dark", dark);
+      if (el?.closest(DARK)) rgb = COLORS.dark;
+      else if (el?.closest(INTERACTIVE)) rgb = COLORS.hover;
+      else rgb = COLORS.base;
+    };
+
+    const draw = (now: number) => {
+      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+      while (trail.length && now - trail[0]!.t > TRAIL_MS) trail.shift();
+      while (bursts.length && now - bursts[0]!.t > BURST_MS) bursts.shift();
+
+      // comet trail: thin and faint at the tail, thicker and brighter near the pointer
+      ctx.lineCap = "round";
+      for (let i = 1; i < trail.length; i++) {
+        const a = trail[i - 1]!;
+        const b = trail[i]!;
+        const life = 1 - (now - b.t) / TRAIL_MS;
+        const pos = i / trail.length;
+        const k = Math.max(0, life * pos);
+        if (k <= 0) continue;
+        ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${0.55 * k})`;
+        ctx.lineWidth = 0.6 + 3.4 * k;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
       }
+
+      // click bursts: a quick ring plus sparks flying out
+      for (const bu of bursts) {
+        const p = (now - bu.t) / BURST_MS;
+        const ease = 1 - Math.pow(1 - p, 3);
+        const alpha = 1 - p;
+        const [r, g, b] = bu.rgb;
+        ctx.strokeStyle = `rgba(${r},${g},${b},${0.5 * alpha})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(bu.x, bu.y, 3 + 15 * ease, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = `rgba(${r},${g},${b},${0.85 * alpha})`;
+        for (let s = 0; s < BURST_SPARKS; s++) {
+          const ang = (s / BURST_SPARKS) * Math.PI * 2 + Math.PI / BURST_SPARKS;
+          const r1 = 8 + 14 * ease;
+          const r2 = r1 + 5 * (1 - p);
+          ctx.beginPath();
+          ctx.moveTo(bu.x + Math.cos(ang) * r1, bu.y + Math.sin(ang) * r1);
+          ctx.lineTo(bu.x + Math.cos(ang) * r2, bu.y + Math.sin(ang) * r2);
+          ctx.stroke();
+        }
+      }
+
+      raf = trail.length > 1 || bursts.length ? requestAnimationFrame(draw) : 0;
+      if (!raf) ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
     };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      mx = e.clientX;
-      my = e.clientY;
-      if (!seen) {
-        // first move: start the ring on the pointer instead of flying in from the corner
-        seen = true;
-        rx = mx;
-        ry = my;
-        dot.classList.add("is-visible");
-        ring.classList.add("is-visible");
-      }
-      setState(e.target as Element);
-      place();
-      if (!raf) raf = requestAnimationFrame(tick);
+      pick(e.target);
+      trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (trail.length > 40) trail.shift();
+      wake();
     };
-    const onDown = () => ring.classList.add("is-down");
-    const onUp = () => ring.classList.remove("is-down");
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      pick(e.target);
+      bursts.push({ x: e.clientX, y: e.clientY, t: performance.now(), rgb });
+      wake();
+    };
     const onLeave = () => {
-      seen = false;
-      dot.classList.remove("is-visible");
-      ring.classList.remove("is-visible");
-    };
-    // after scrolling (wheel / smooth scroll) a different element sits under the pointer
-    let scrollRaf = 0;
-    const onScroll = () => {
-      if (!seen || scrollRaf) return;
-      scrollRaf = requestAnimationFrame(() => {
-        scrollRaf = 0;
-        setState(document.elementFromPoint(mx, my));
-      });
+      trail.length = 0;
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
-    window.addEventListener("pointerup", onUp, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", resize);
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(scrollRaf);
-      root.classList.remove("hg-cursor-on");
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", resize);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, [off]);
 
   if (off) return null;
-  return (
-    <>
-      <div ref={ringRef} className="hg-cursor-ring" aria-hidden="true" />
-      <div ref={dotRef} className="hg-cursor-dot" aria-hidden="true" />
-    </>
-  );
+  return <canvas ref={canvasRef} className="hg-cursor-fx" aria-hidden="true" />;
 }

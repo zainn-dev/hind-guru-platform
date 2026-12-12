@@ -11,14 +11,11 @@ import "./fan-deck-card.css";
 
 /**
  * Fan Deck
- * A stack of cards that behaves like a hand of them. Rest, and it's a tidy
- * pile with the top card showing. Reach for it and the cards fan out in an
- * arc so you can see them all; the one you're over lifts. Pick one and it
- * comes up out of the hand and tucks in on top, while the old top card
- * slides to the back. Swipe or use the arrow keys to deal through them.
- *
- * On phones/tablets (no hover) the fan is replaced by a plain swipeable stack: the top card
- * follows your finger and is thrown off to the back; the card underneath grows into place.
+ * A neat pile of cards (the ones behind peek out left / right). The top card stays in place
+ * and is swiped sideways: drag it with the finger or the mouse, click / tap it, or use the
+ * arrows / arrow keys. It is thrown off to the side and slides to the back, while the card
+ * underneath grows into place. "Previous" slides the bottom card in from the left.
+ * Nothing ever lifts upward, so the deck never covers the header.
  *
  * Styles live in fan-deck-card.css (`.fd*`), themed in the Hind Guru greens.
  */
@@ -50,12 +47,9 @@ export function FanDeckCard({
   className = "",
 }: Props) {
   const [order, setOrder] = useState(cards.map((c) => c.id)); // order[0] is on top
-  const [open, setOpen] = useState(false);
-  const [over, setOver] = useState<string | null>(null);
   const [lifting, setLifting] = useState<string | null>(null);
-  const swipe = useRef<{ x: number; t: number } | null>(null);
   const handRef = useRef<HTMLDivElement>(null);
-  // touch drag of the top card (phones/tablets)
+  // drag of the top card (finger or mouse)
   const drag = useRef<{ x: number; y: number; t: number; on: boolean } | null>(null);
   const flinging = useRef(false);
   const justDragged = useRef(false);
@@ -66,9 +60,9 @@ export function FanDeckCard({
     motion === "reduced" ||
     matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /** Bring a card to the top: it lifts clear of the hand first, then tucks in. */
+  /** Bring a card to the top: it slides in from the left, then tucks in on top. */
   const toTop = (id: string | undefined) => {
-    if (!id || order[0] === id || lifting) return;
+    if (!id || order[0] === id || lifting || flinging.current) return;
     if (reduced()) {
       setOrder((o) => [id, ...o.filter((x) => x !== id)]);
       return;
@@ -82,10 +76,8 @@ export function FanDeckCard({
     );
     timers.current.push(window.setTimeout(() => setLifting(null), 560));
   };
-  /** Phones/tablets get a simple swipeable stack instead of the hover fan. */
-  const touchUi = () => matchMedia("(hover: none), (pointer: coarse)").matches;
 
-  /** Move the top card with the finger (dx in px); `live` turns transitions off while dragging. */
+  /** Move the top card sideways (dx in px); `live` turns transitions off while dragging. */
   const setDrag = (dx: number, live: boolean) => {
     const h = handRef.current;
     if (!h) return;
@@ -107,7 +99,7 @@ export function FanDeckCard({
     }
     flinging.current = true;
     const w = handRef.current?.querySelector<HTMLElement>(".fd__card")?.offsetWidth ?? 280;
-    setDrag(dir * w * 1.25, false);
+    setDrag(dir * w * 0.95, false);
     timers.current.push(
       window.setTimeout(() => {
         toBack();
@@ -118,8 +110,8 @@ export function FanDeckCard({
   };
 
   const deal = (dir: 1 | -1) => {
-    if (dir === 1 && touchUi()) return fling(-1);
-    toTop(dir === 1 ? order[1] : order[n - 1]);
+    if (dir === 1) fling(-1);
+    else toTop(order[n - 1]);
   };
 
   const onKey = (e: KeyboardEvent) => {
@@ -139,37 +131,20 @@ export function FanDeckCard({
     <section
       className={`fd fd--${theme} ${className}`}
       data-motion={motion}
-      data-open={open || undefined}
       aria-label={label}
-      onPointerEnter={(e) => {
-        if (e.pointerType !== "touch") setOpen(true);
-      }}
-      onPointerLeave={() => {
-        setOpen(false);
-        setOver(null);
-      }}
-      onFocus={() => {
-        if (!touchUi()) setOpen(true);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
-      }}
       onKeyDown={onKey}
     >
       <div
         ref={handRef}
         className="fd__hand"
         onPointerDown={(e) => {
-          if (e.pointerType === "mouse") {
-            swipe.current = { x: e.clientX, t: e.timeStamp };
-            return;
-          }
           if (!e.isPrimary || flinging.current) return;
+          if (e.pointerType === "mouse" && e.button !== 0) return;
           drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, on: false };
         }}
         onPointerMove={(e) => {
           const d = drag.current;
-          if (!d || e.pointerType === "mouse") return;
+          if (!d) return;
           const dx = e.clientX - d.x;
           const dy = e.clientY - d.y;
           if (!d.on) {
@@ -192,36 +167,22 @@ export function FanDeckCard({
         onPointerUp={(e) => {
           const d = drag.current;
           drag.current = null;
-          if (d) {
-            if (!d.on) return;
-            justDragged.current = true;
-            window.setTimeout(() => (justDragged.current = false), 80);
-            const dx = e.clientX - d.x;
-            const v = Math.abs(dx) / Math.max(1, e.timeStamp - d.t);
-            if (Math.abs(dx) > 80 || (Math.abs(dx) > 30 && v > 0.5)) fling(dx < 0 ? -1 : 1);
-            else setDrag(0, false);
-            return;
-          }
-          if (e.pointerType !== "mouse") return;
-          const s = swipe.current;
-          swipe.current = null;
-          if (!s) return;
-          const dx = e.clientX - s.x;
-          if (Math.abs(dx) > 40 && e.timeStamp - s.t < 600)
-            deal(dx < 0 ? 1 : -1);
+          if (!d || !d.on) return;
+          justDragged.current = true;
+          window.setTimeout(() => (justDragged.current = false), 80);
+          const dx = e.clientX - d.x;
+          const v = Math.abs(dx) / Math.max(1, e.timeStamp - d.t);
+          if (Math.abs(dx) > 80 || (Math.abs(dx) > 30 && v > 0.5)) fling(dx < 0 ? -1 : 1);
+          else setDrag(0, false);
         }}
+        onDragStart={(e) => e.preventDefault()}
       >
         {cards.map((c) => {
           const i = order.indexOf(c.id);
-          // In the fan, cards spread on an arc by their place in the pile; at rest they sit in a loose stack.
-          // Top card on the right, deeper cards fanning to the left, so each one's left corner and title show.
-          const f = n > 1 ? 0.5 - i / (n - 1) : 0;
           const lift = lifting === c.id;
           const style = {
             ["--i" as string]: i,
-            ["--f" as string]: f,
-            ["--r" as string]: `${(i % 2 ? -1 : 1) * i * 1.5}deg`,
-            // touch stack: cards behind peek out alternately right / left, further each pair
+            // cards behind peek out alternately right / left, further each pair
             ["--side" as string]: i === 0 ? 0 : i % 2 ? 1 : -1,
             ["--k" as string]: Math.ceil(i / 2),
             zIndex: lift ? 100 : n - i,
@@ -235,17 +196,13 @@ export function FanDeckCard({
               className="fd__card"
               data-top={top || undefined}
               data-next={next || undefined}
-              data-deep={i >= 3 || undefined}
               data-far={i >= 5 || undefined}
-              data-over={over === c.id || undefined}
               data-lift={lift || undefined}
               style={{ ...style, ["--tint" as string]: c.tint }}
-              onPointerEnter={() => setOver(c.id)}
-              onPointerLeave={() => setOver((o) => (o === c.id ? null : o))}
               onClick={() => {
                 if (justDragged.current) return;
-                // on touch a tap on the top card deals the next one
-                if (top && touchUi()) fling(-1);
+                // a click / tap on the top card deals the next one
+                if (top) fling(-1);
                 else toTop(c.id);
               }}
               aria-current={top || undefined}

@@ -233,48 +233,17 @@ select:focus-visible,
    2.3 highlighter swoosh • 2.35 ACADEMY • 2.6–3.0 tagline words
    ============================================================ */
 /* ============================================================
-   Custom mouse cursor (components/CustomCursor.tsx). Only active
-   with a real mouse: JS adds html.hg-cursor-on.
+   Cursor effect (components/CustomCursor.tsx): a canvas over the
+   page for the comet trail and click sparks; the system cursor stays.
    ============================================================ */
-html.hg-cursor-on, html.hg-cursor-on * { cursor: none !important; }
-html.hg-cursor-on input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]),
-html.hg-cursor-on textarea,
-html.hg-cursor-on [contenteditable=true] { cursor: text !important; }
-.hg-cursor-dot,
-.hg-cursor-ring {
+.hg-cursor-fx {
   position: fixed;
-  left: 0;
-  top: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 2147483000;
   pointer-events: none;
-  border-radius: 9999px;
-  opacity: 0;
-  will-change: transform;
 }
-.hg-cursor-dot::before,
-.hg-cursor-ring::before {
-  content: "";
-  position: absolute;
-  border-radius: inherit;
-  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.2s ease, transform 0.15s ease;
-}
-.hg-cursor-dot.is-visible,
-.hg-cursor-ring.is-visible { opacity: 1; transition: opacity 0.2s ease; }
-/* dot: 8px, exactly on the pointer */
-.hg-cursor-dot::before { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #2E9E44; }
-/* ring: 36px, trails the pointer */
-.hg-cursor-ring::before { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(46, 158, 68, 0.7); background: transparent; }
-.hg-cursor-ring.is-hover::before { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgba(46, 158, 68, 0.12); border-color: #2E9E44; }
-.hg-cursor-dot.is-hover::before { opacity: 0; }
-.hg-cursor-ring.is-down::before { transform: scale(0.8); }
-/* dark areas (footer): white + difference blend, so it shows on dark green and on the yellow spotlight text */
-.hg-cursor-dot.is-dark, .hg-cursor-ring.is-dark { mix-blend-mode: difference; }
-.hg-cursor-dot.is-dark::before { background: #FFFFFF; }
-.hg-cursor-ring.is-dark::before { border-color: rgba(255, 255, 255, 0.85); }
-.hg-cursor-ring.is-dark.is-hover::before { background: rgba(255, 255, 255, 0.18); border-color: #FFFFFF; }
-/* typing: get out of the way of the I-beam */
-.hg-cursor-dot.is-text::before,
-.hg-cursor-ring.is-text::before { opacity: 0; }
 
 
 .hg-pre-svg {

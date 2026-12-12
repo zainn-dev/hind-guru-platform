@@ -1,11 +1,11 @@
-/* Fan Deck: a pile at rest, an arc when you reach for it. Hind Guru greens + brand yellow. */
+/* Fan Deck: a swipeable pile of cards. Hind Guru greens + brand yellow. */
 .fd {
   /* keep the cards' own z-index stacking inside the deck, so they never cover the fixed header menus */
   isolation: isolate;
   --w: min(268px, 68vw);
   --h: calc(var(--w) * 1.3);
-  --spread: min(150px, 22vw); /* total sideways spread of the fan */
-  --ang: 24deg; /* total rotation across the fan */
+  --peek: min(19px, 4.6vw); /* sideways step per pair of cards */
+  --tilt: 4.5deg; /* rotation step per pair */
   --ease: cubic-bezier(0.22, 0.9, 0.24, 1);
   --card-bg: #ffffff;
   --card-line: #d6ecda;
@@ -34,14 +34,19 @@
 .fd__hand {
   position: relative;
   width: 100%;
-  height: calc(var(--h) + 56px);
+  height: calc(var(--h) + 30px);
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
+/* A neat pile: card 1 peeks out right, 2 left, 3 further right, 4 further left, each a bit
+   smaller. The top card follows the finger / mouse (--dx/--rot from JS) and is thrown off
+   sideways; the next one grows into place. Nothing moves upward. */
 .fd__card {
   position: absolute;
   left: 50%;
-  top: 28px;
+  top: 10px;
   width: var(--w);
   height: var(--h);
   margin-left: calc(var(--w) / -2);
@@ -55,41 +60,50 @@
   border: 1px solid var(--card-line);
   border-radius: 22px;
   cursor: pointer;
-  transform-origin: 50% 135%;
-  /* rest: a loose pile, deeper cards nudged down-right and tilted a little */
-  transform: translate(calc(min(var(--i), 4) * 3px), calc(min(var(--i), 4) * 4px))
-    rotate(clamp(-5deg, var(--r), 5deg));
-  box-shadow: 0 1px 2px rgba(1, 32, 43, 0.06), 0 10px 24px -14px rgba(20, 83, 45, 0.45);
-  transition: transform 0.55s var(--ease), box-shadow 0.3s ease, opacity 0.3s ease;
+  transform-origin: 50% 62%;
+  transform: translateX(calc(var(--side) * var(--k) * var(--peek))) translateY(calc(var(--k) * 5px))
+    rotate(calc(var(--side) * var(--k) * var(--tilt))) scale(calc(1 - var(--k) * 0.035));
+  box-shadow: 0 1px 2px rgba(1, 32, 43, 0.06), 0 12px 26px -14px rgba(20, 83, 45, 0.5);
+  transition: transform 0.45s var(--ease), box-shadow 0.3s ease, opacity 0.3s ease;
   -webkit-tap-highlight-color: transparent;
 }
-/* only the first few cards of the pile peek out at rest */
-.fd:not([data-open]) .fd__card:not([data-top]) .fd__body,
-.fd:not([data-open]) .fd__card:not([data-top]) .fd__art > * {
-  opacity: 0.85;
+.fd__card img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.fd__card[data-far] {
+  opacity: 0;
+}
+/* while the top card is dragged away, the next one swings in to the middle */
+.fd__card[data-next] {
+  transform: translateX(calc(var(--side) * var(--peek) * (1 - var(--p, 0)))) translateY(calc(5px * (1 - var(--p, 0))))
+    rotate(calc(var(--side) * var(--tilt) * (1 - var(--p, 0)))) scale(calc(0.965 + 0.035 * var(--p, 0)));
 }
 .fd__card[data-top] {
+  cursor: grab;
+  transform: translateX(var(--dx, 0px)) rotate(var(--rot, 0deg));
   box-shadow: 0 2px 4px rgba(1, 32, 43, 0.08), 0 22px 40px -18px rgba(20, 83, 45, 0.55);
+  transition: transform 0.32s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .fd__card[data-top]:hover {
+    box-shadow: 0 2px 4px rgba(1, 32, 43, 0.08), 0 28px 48px -18px rgba(20, 83, 45, 0.65);
+  }
+}
+.fd__hand[data-drag] .fd__card {
+  transition: none;
+}
+.fd__hand[data-drag] .fd__card[data-top] {
+  cursor: grabbing;
+}
+/* "previous": the bottom card slides in from the left (same height) and lands on top */
+.fd .fd__card[data-lift] {
+  opacity: 1;
+  transform: translateX(-112%) rotate(-10deg);
 }
 .fd__card:focus-visible {
   outline: 3px solid #ffd447;
   outline-offset: 3px;
-}
-
-/* open: spread along an arc, top card on the right */
-.fd[data-open] .fd__card {
-  transform: translateX(calc(var(--f) * var(--spread))) rotate(calc(var(--f) * var(--ang)));
-}
-.fd[data-open] .fd__card[data-over] {
-  transform: translateX(calc(var(--f) * var(--spread))) translateY(-22px)
-    rotate(calc(var(--f) * var(--ang)));
-  box-shadow: 0 2px 4px rgba(1, 32, 43, 0.08), 0 28px 44px -18px rgba(20, 83, 45, 0.6);
-}
-/* picked: rise clear of the hand, then tuck in on top */
-.fd .fd__card[data-lift],
-.fd[data-open] .fd__card[data-lift] {
-  transform: translateY(-34%) rotate(0deg) scale(1.03);
-  box-shadow: 0 30px 50px -20px rgba(20, 83, 45, 0.65);
 }
 
 .fd__art {
@@ -181,63 +195,9 @@
   gap: 10px;
 }
 
-@media (max-width: 640px) {
-  .fd {
-    --spread: 18vw;
-    --ang: 18deg;
-  }
-}
-
-/* Phones/tablets: no hover fan. A neat stack (cards peeking out below, each a bit smaller);
-   the top card follows the finger (--dx/--rot set from JS) and the next one grows into place. */
 @media (hover: none), (pointer: coarse) {
   .fd {
     --w: min(258px, 64vw);
-    --peek: min(19px, 4.6vw); /* sideways step per pair of cards */
-    --tilt: 4.5deg; /* rotation step per pair */
-  }
-  .fd__hand {
-    height: calc(var(--h) + 30px);
-  }
-  /* a fanned pile: card 1 peeks out right, 2 left, 3 further right, 4 further left */
-  .fd__card,
-  .fd[data-open] .fd__card,
-  .fd[data-open] .fd__card[data-over] {
-    top: 10px;
-    transform-origin: 50% 62%;
-    transform: translateX(calc(var(--side) * var(--k) * var(--peek))) translateY(calc(var(--k) * 5px))
-      rotate(calc(var(--side) * var(--k) * var(--tilt))) scale(calc(1 - var(--k) * 0.035));
-    transition: transform 0.45s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease;
-  }
-  .fd__card:not([data-top]) {
-    box-shadow: 0 1px 2px rgba(1, 32, 43, 0.06), 0 12px 26px -14px rgba(20, 83, 45, 0.5);
-  }
-  .fd__card[data-far] {
-    opacity: 0;
-  }
-  /* while the top card is dragged away, the next one swings in to the middle */
-  .fd__card[data-next],
-  .fd[data-open] .fd__card[data-next] {
-    transform: translateX(calc(var(--side) * var(--peek) * (1 - var(--p, 0)))) translateY(calc(5px * (1 - var(--p, 0))))
-      rotate(calc(var(--side) * var(--tilt) * (1 - var(--p, 0)))) scale(calc(0.965 + 0.035 * var(--p, 0)));
-  }
-  .fd__card[data-top],
-  .fd[data-open] .fd__card[data-top],
-  .fd[data-open] .fd__card[data-top][data-over] {
-    transform: translateX(var(--dx, 0px)) rotate(var(--rot, 0deg));
-    transition: transform 0.32s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease;
-  }
-  .fd__hand[data-drag] .fd__card {
-    transition: none;
-  }
-  /* "previous": the bottom card slides in from the left and lands on top */
-  .fd .fd__card[data-lift],
-  .fd[data-open] .fd__card[data-lift] {
-    transform: translateX(-118%) rotate(-10deg);
-  }
-  .fd:not([data-open]) .fd__card:not([data-top]) .fd__body,
-  .fd:not([data-open]) .fd__card:not([data-top]) .fd__art > * {
-    opacity: 1;
   }
 }
 
