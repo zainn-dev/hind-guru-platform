@@ -51,6 +51,35 @@ export default function GuruConnectPage() {
   const [student, setStudent] = useState<Student | null>(null);
   const [askDetails, setAskDetails] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  /** Mobile teacher strip: page dots show there is more to swipe. */
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [stripPages, setStripPages] = useState(1);
+  const [stripPage, setStripPage] = useState(0);
+
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const measure = () => {
+      const pages = el.clientWidth ? Math.max(1, Math.ceil(el.scrollWidth / el.clientWidth - 0.05)) : 1;
+      setStripPages(pages);
+      const max = el.scrollWidth - el.clientWidth;
+      setStripPage(max > 0 ? Math.round((el.scrollLeft / max) * (pages - 1)) : 0);
+    };
+    measure();
+    el.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      el.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, [FACULTY.length]);
+
+  function goToStripPage(i: number) {
+    const el = stripRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    el.scrollTo({ left: stripPages > 1 ? (max * i) / (stripPages - 1) : 0, behavior: "smooth" });
+  }
 
   const activeFaculty = FACULTY.find((f) => f.id === selectedFacultyId) || FACULTY[0]!;
 
@@ -143,7 +172,7 @@ export default function GuruConnectPage() {
             <ShieldCheck className="h-3.5 w-3.5" /> Phone Private
           </span>
         </div>
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3 snap-x">
+        <div ref={stripRef} className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3 snap-x">
           {FACULTY.map((f) => {
             const active = selectedFacultyId === f.id;
             return (
@@ -173,6 +202,20 @@ export default function GuruConnectPage() {
             );
           })}
         </div>
+        {stripPages > 1 && (
+          <div className="mt-1.5 flex items-center justify-center gap-1.5" aria-label="Swipe for more teachers">
+            {Array.from({ length: stripPages }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => goToStripPage(i)}
+                aria-label={`Teachers page ${i + 1} of ${stripPages}`}
+                aria-current={i === stripPage ? "true" : undefined}
+                className={`h-1.5 rounded-full transition-all duration-300 ${i === stripPage ? "w-5 bg-[#2E9E44]" : "w-1.5 bg-slate-300"}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="hidden lg:block lg:col-span-4 glass-card rounded-3xl p-5 space-y-3">
@@ -202,7 +245,7 @@ export default function GuruConnectPage() {
         </div>
       </div>
 
-      <div className="lg:col-span-8 glass-card rounded-3xl p-4 sm:p-6 flex flex-col h-[calc(100dvh-235px)] min-h-[380px] lg:h-[560px]">
+      <div className="lg:col-span-8 glass-card rounded-3xl p-4 sm:p-6 flex flex-col h-[calc(100dvh-250px)] min-h-[380px] lg:h-[560px]">
         <div className="pb-3 border-b border-slate-200 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="font-extrabold text-[#01202B] truncate">{activeFaculty.name}</div>

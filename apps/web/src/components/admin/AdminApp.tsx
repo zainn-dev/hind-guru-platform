@@ -17,12 +17,15 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  ExternalLink,
   MessageSquare,
   Settings as SettingsIcon,
   Star,
   Trophy,
   Users,
 } from "lucide-react";
+import Link from "next/link";
+import { BrandLogo } from "../BrandLogo";
 import { LEAD_STATUSES, LEAD_STATUS_LABEL, type HgstRegistration, type Lead, type Settings, type Student } from "../../lib/schemas";
 import { fmtDateTime, useCollection } from "./api";
 import { Empty, Loading, Panel } from "./ui";
@@ -76,23 +79,41 @@ export function AdminApp({ initialSettings, setup }: { initialSettings: Settings
   };
 
   return (
-    <div className="bg-[#F8F8F8]">
-      <div className="container-page py-6 sm:py-8">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold text-[#1E7330]">Admin dashboard</p>
-            <h1 className="text-2xl font-semibold text-[#01202B]">The Hind Guru Academy</h1>
+    <div className="min-h-[100dvh] bg-[#F4F7F5]">
+      {/* Admin's own top bar (the public site header is hidden in /admin). */}
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="container-page flex h-16 items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <BrandLogo size="sm" />
+            <span className="hidden rounded-full bg-[#01202B] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#FFD447] sm:inline">
+              Admin
+            </span>
           </div>
-          <button
-            type="button"
-            onClick={async () => {
-              await fetch("/api/admin/logout", { method: "POST" });
-              window.location.reload();
-            }}
-            className="btn-secondary"
-          >
-            <LogOut className="h-4 w-4" /> Log out
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              target="_blank"
+              className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-semibold text-slate-600 hover:bg-slate-100 sm:inline-flex"
+            >
+              <ExternalLink className="h-4 w-4" /> View website
+            </Link>
+            <button
+              type="button"
+              onClick={async () => {
+                await fetch("/api/admin/logout", { method: "POST" });
+                window.location.reload();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-[13px] font-semibold text-[#01202B] hover:bg-slate-50"
+            >
+              <LogOut className="h-4 w-4" /> Log out
+            </button>
+          </div>
+        </div>
+      </header>
+      <div className="container-page py-6 sm:py-8">
+        <div className="mb-5">
+          <p className="text-sm font-semibold text-[#1E7330]">Admin dashboard</p>
+          <h1 className="text-2xl font-semibold text-[#01202B]">The Hind Guru Academy</h1>
         </div>
 
         {!setup.database && (

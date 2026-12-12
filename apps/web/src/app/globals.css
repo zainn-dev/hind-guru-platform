@@ -531,3 +531,23 @@ html[data-menu-open] .hg-float {
   visibility: hidden !important;
   opacity: 0 !important;
 }
+
+/* Admin area (app/admin/layout.tsx): no public-site chrome, full-height app. */
+body:has(.hg-admin-shell) > header,
+body:has(.hg-admin-shell) > footer,
+body:has(.hg-admin-shell) footer.hg-footer,
+body:has(.hg-admin-shell) .hg-float,
+body:has(.hg-admin-shell) .hg-tabbar,
+body:has(.hg-admin-shell) #hg-preloader { display: none !important; }
+body:has(.hg-admin-shell) > main { padding-top: 0 !important; }
+html:has(.hg-admin-shell) { --hg-bottom-bar: 0px; }
+html:has(.hg-admin-shell) body { padding-bottom: 0 !important; }
+
+/* Admin login illustration: gentle floating cards (off when reduced motion is requested). */
+@keyframes hg-admin-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hg-admin-bob { animation: hg-admin-bob 5s ease-in-out infinite; }
+.hg-admin-bob-2 { animation: hg-admin-bob 6s ease-in-out -2s infinite; }
+.hg-admin-bob-3 { animation: hg-admin-bob 7s ease-in-out -4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hg-admin-bob, .hg-admin-bob-2, .hg-admin-bob-3 { animation: none; }
+}
