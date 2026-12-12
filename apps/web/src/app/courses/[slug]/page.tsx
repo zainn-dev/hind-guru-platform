@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { StudentDetailsForm, sendQuickLead, type Student } from "../../../components/StudentDetails";
 import { useParams, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -176,10 +177,18 @@ export default function CourseDetailPage() {
     },
   ];
 
-  /** Enrolment starts with a counselling call: take the student to this course's enquiry form. */
-  function handleEnroll() {
-    document.getElementById("counselling")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setCheckoutStatus("Fill the short form below — our admissions desk will call you to complete enrolment.");
+  const [enrolBusy, setEnrolBusy] = useState(false);
+  const [enrolDone, setEnrolDone] = useState(false);
+
+  /** Short enrolment form: name + mobile go to Admin → Leads (source "Enrolment"); the desk calls back. */
+  async function handleEnroll(s: Student) {
+    if (!course) return;
+    setEnrolBusy(true);
+    setCheckoutStatus(null);
+    const ok = await sendQuickLead({ ...s, source: "enrollment", course: course.title, detail: `Enrol now · ${course.title}` });
+    setEnrolBusy(false);
+    if (ok) setEnrolDone(true);
+    else setCheckoutStatus("Could not send right now. Please try again, or call us on the number in the footer.");
   }
 
 
@@ -690,7 +699,7 @@ export default function CourseDetailPage() {
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4" onClick={() => setCheckoutOpen(false)}>
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-[#01202B]">Confirm enrolment</h3>
+              <h3 className="text-lg font-semibold text-[#01202B]">{enrolDone ? "Request received" : "Enrol in this course"}</h3>
               <button type="button" aria-label="Close" onClick={() => setCheckoutOpen(false)} className="rounded-full p-1.5 hover:bg-slate-100">
                 <X className="h-5 w-5" />
               </button>
@@ -702,12 +711,18 @@ export default function CourseDetailPage() {
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2E9E44]" /> Enrolment unlocks your student dashboard and live class schedule.
               </div>
             </div>
-            {checkoutStatus && (
-              <div className="mt-4 rounded-lg border border-[#BFE5C8] bg-[#ECF8EE] p-3 text-[13px] font-medium text-[#1E7330]">{checkoutStatus}</div>
+            {enrolDone ? (
+              <div className="mt-4 rounded-lg border border-[#BFE5C8] bg-[#ECF8EE] p-4 text-[13px] font-medium text-[#1E7330]">
+                Thank you! Our admissions desk will call you shortly to complete your enrolment.
+              </div>
+            ) : (
+              <div className="mt-4">
+                {checkoutStatus && (
+                  <div className="mb-3 rounded-lg border border-red-200 bg-red-50 p-3 text-[13px] font-medium text-red-700">{checkoutStatus}</div>
+                )}
+                <StudentDetailsForm submitLabel="Enrol now" busy={enrolBusy} onSubmit={(st) => void handleEnroll(st)} />
+              </div>
             )}
-            <button type="button" onClick={handleEnroll} className="btn-primary mt-5 w-full">
-              Confirm &amp; continue
-            </button>
             <a href="#counselling" onClick={() => setCheckoutOpen(false)} className="mt-3 block text-center text-[13px] font-medium text-[#1E7330] hover:underline">
               Not ready yet? Talk to a counsellor first
             </a>

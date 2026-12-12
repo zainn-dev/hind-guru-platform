@@ -172,12 +172,24 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  /** Desktop dropdowns open on hover/focus; scrolling closes them until the pointer moves to a menu item again. */
+  const [menusClosed, setMenusClosed] = useState(false);
+  const menuRef = useRef<HTMLUListElement | null>(null);
   const [session, setSession] = useState<StoredSession | null>(null);
 
   useEffect(() => {
     setSession(getSavedSession());
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (Math.abs(window.scrollY - lastY) > 4) {
+        const el = document.activeElement;
+        if (el instanceof HTMLElement && menuRef.current?.contains(el)) el.blur();
+        setMenusClosed(true);
+      }
+      lastY = window.scrollY;
+    };
+    setScrolled(window.scrollY > 8);
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -343,7 +355,12 @@ export function Navbar() {
               </Link>
 
               {/* Desktop menu */}
-              <ul className="hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1">
+              <ul
+                ref={menuRef}
+                data-menus-closed={menusClosed ? "" : undefined}
+                onPointerLeave={() => setMenusClosed(false)}
+                className="nav-menus hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1"
+              >
                 {nav.map((entry) => {
                   const active = isActive(entry);
                   const linkCls = `relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 2xl:px-3 py-2 text-[14px] font-medium transition ${
@@ -370,14 +387,14 @@ export function Navbar() {
                   }
 
                   return (
-                    <li key={entry.label} className="group relative">
+                    <li key={entry.label} className="group relative" onPointerEnter={() => setMenusClosed(false)}>
                       <Link href={entry.href} className={linkCls} aria-haspopup="true">
                         {entry.label}
                         <ChevronDown className="h-3.5 w-3.5 text-slate-400 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
                         {indicator}
                       </Link>
                       <div
-                        className={`invisible absolute top-full z-10 pt-3 opacity-0 translate-y-1 transition duration-150 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 ${
+                        className={`nav-dropdown invisible absolute top-full z-10 pt-3 opacity-0 translate-y-1 transition duration-150 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 ${
                           entry.wide ? "left-1/2 -translate-x-1/2 w-[520px]" : "left-0 w-64"
                         }`}
                       >

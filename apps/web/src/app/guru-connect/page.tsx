@@ -1,50 +1,136 @@
 "use client";
 
-import React, { useState } from "react";
-import { Paperclip, Send, ShieldCheck } from "lucide-react";
-import { getSavedSession, webApi } from "../../lib/webClient";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Loader2, MessageCircle, Send, ShieldCheck } from "lucide-react";
 import { useSiteContent } from "../../components/SiteContentProvider";
+import { StudentDetailsForm, getSavedStudent, type Student } from "../../components/StudentDetails";
+
+/**
+ * Guru Connect: students message a faculty member; the academy replies from Admin → Messages.
+ * Each browser keeps one private conversation token per faculty (localStorage), and polls for replies.
+ */
+
+type Msg = { id: string; from: "student" | "faculty"; text: string; createdAt: string; pending?: boolean };
+
+const THREADS_KEY = "hg-chat-threads";
+const POLL_MS = 5000;
+
+function readThreads(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(THREADS_KEY) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function threadFor(facultyId: string, create: boolean): string | null {
+  const all = readThreads();
+  if (all[facultyId]) return all[facultyId];
+  if (!create) return null;
+  const token = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, "").slice(0, 40);
+  all[facultyId] = token;
+  try {
+    localStorage.setItem(THREADS_KEY, JSON.stringify(all));
+  } catch {
+    /* private mode: the conversation lasts for this visit only */
+  }
+  return token;
+}
+
+const fmtTime = (iso: string) =>
+  new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export default function GuruConnectPage() {
   const { faculty: FACULTY } = useSiteContent();
-  const [selectedFacultyId, setSelectedFacultyId] = useState((FACULTY[2] ?? FACULTY[0])?.id ?? "");
-  const [messages, setMessages] = useState([
-    {
-      id: "m1",
-      sender: "Student",
-      text: "Sir, in SN1 reactions when does 1,2-hydride shift occur?",
-      mine: true,
-    },
-    {
-      id: "m2",
-      sender: "Mr. Razi Akhtar",
-      text: "Whenever shifting converts a less stable 2° carbocation into a more stable 3° or resonance-stabilized carbocation.",
-      mine: false,
-    },
-  ]);
+  const [selectedFacultyId, setSelectedFacultyId] = useState(FACULTY[0]?.id ?? "");
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [loading, setLoading] = useState(false);
   const [input, setInput] = useState("");
-  const [attachment, setAttachment] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [student, setStudent] = useState<Student | null>(null);
+  const [askDetails, setAskDetails] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const activeFaculty = FACULTY.find((f) => f.id === selectedFacultyId) || FACULTY[0]!;
 
-  async function handleSend(e: React.FormEvent) {
-    e.preventDefault();
-    if (!input.trim()) return;
-    const text = input.trim();
-    setInput("");
-    setMessages((prev) => [
-      ...prev,
-      { id: `m-${Date.now()}`, sender: "You", text: attachment ? `${text} [Attachment: ${attachment}]` : text, mine: true },
-    ]);
-    setAttachment("");
+  useEffect(() => setStudent(getSavedStudent()), []);
 
-    if (getSavedSession()) {
-      try {
-        await webApi.connect.send({ facultyId: selectedFacultyId, content: text, attachmentName: attachment || undefined });
-      } catch {
-        // Optimistic demo fallback
-      }
+  const load = useCallback(async (facultyId: string, quiet = false) => {
+    const thread = threadFor(facultyId, false);
+    if (!thread) {
+      setMessages([]);
+      return;
     }
+    if (!quiet) setLoading(true);
+    try {
+      const res = await fetch(`/api/connect?thread=${thread}`, { cache: "no-store" });
+      const json = (await res.json().catch(() => null)) as { success?: boolean; data?: Msg[]; message?: string } | null;
+      if (res.ok && json?.success && json.data) {
+        setMessages(json.data);
+        setError(null);
+      } else if (!quiet) setError(json?.message ?? "Could not load the conversation.");
+    } catch {
+      if (!quiet) setError("Could not load the conversation.");
+    } finally {
+      if (!quiet) setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    setError(null);
+    setAskDetails(false);
+    void load(selectedFacultyId);
+    const t = setInterval(() => document.visibilityState === "visible" && void load(selectedFacultyId, true), POLL_MS);
+    return () => clearInterval(t);
+  }, [selectedFacultyId, load]);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages.length, askDetails]);
+
+  async function deliver(text: string, who: Student) {
+    const thread = threadFor(selectedFacultyId, true)!;
+    const temp: Msg = { id: `tmp-${Date.now()}`, from: "student", text, createdAt: new Date().toISOString(), pending: true };
+    setMessages((prev) => [...prev, temp]);
+    setInput("");
+    setSending(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/connect", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          thread,
+          facultyId: activeFaculty.id,
+          facultyName: activeFaculty.name,
+          name: who.name,
+          mobile: who.mobile,
+          text,
+        }),
+      });
+      const json = (await res.json().catch(() => null)) as { success?: boolean; data?: Msg; message?: string } | null;
+      if (!res.ok || !json?.success || !json.data) throw new Error(json?.message ?? "Message not sent. Please try again.");
+      setMessages((prev) => prev.map((m) => (m.id === temp.id ? json.data! : m)));
+    } catch (e) {
+      setMessages((prev) => prev.filter((m) => m.id !== temp.id));
+      setInput(text);
+      setError((e as Error).message);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  function handleSend(e: React.FormEvent) {
+    e.preventDefault();
+    const text = input.trim();
+    if (!text || sending) return;
+    if (!student) {
+      setAskDetails(true);
+      return;
+    }
+    void deliver(text, student);
   }
 
   return (
@@ -76,55 +162,87 @@ export default function GuruConnectPage() {
         </div>
       </div>
 
-      <div className="lg:col-span-8 glass-card rounded-3xl p-6 flex flex-col h-[540px]">
-        <div className="pb-3 border-b border-slate-200 flex items-center justify-between">
-          <div>
-            <div className="font-extrabold text-[#01202B]">{activeFaculty.name}</div>
+      <div className="lg:col-span-8 glass-card rounded-3xl p-6 flex flex-col h-[560px]">
+        <div className="pb-3 border-b border-slate-200 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="font-extrabold text-[#01202B] truncate">{activeFaculty.name}</div>
             <div className="text-xs text-[#1E7330] font-semibold">
               {activeFaculty.subject} • {activeFaculty.availability}
             </div>
           </div>
-          <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[11px] font-bold">
-            Secure Messaging
-          </span>
+          <span className="shrink-0 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[11px] font-bold">Secure Messaging</span>
         </div>
 
-        <div className="flex-1 overflow-y-auto py-4 space-y-3">
-          {messages.map((m) => (
-            <div key={m.id} className={`flex ${m.mine ? "justify-end" : "justify-start"}`}>
-              <div
-                className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${
-                  m.mine ? "bg-[#2E9E44] text-white" : "bg-white border border-[#2E9E44]/15"
-                }`}
-              >
-                <div className="text-[10px] font-bold opacity-75 mb-1">{m.sender}</div>
-                {m.text}
-              </div>
+        <div ref={listRef} className="flex-1 overflow-y-auto py-4 space-y-3">
+          {loading ? (
+            <div className="h-full flex items-center justify-center text-slate-400">
+              <Loader2 className="h-5 w-5 animate-spin" />
             </div>
-          ))}
+          ) : !messages.length && !askDetails ? (
+            <div className="h-full flex flex-col items-center justify-center text-center px-6">
+              <div className="h-12 w-12 rounded-2xl bg-[#ECF8EE] text-[#1E7330] flex items-center justify-center mb-3">
+                <MessageCircle className="h-6 w-6" />
+              </div>
+              <div className="font-extrabold text-[#01202B]">Ask {activeFaculty.name} your doubt</div>
+              <p className="text-xs text-[#667085] mt-1 max-w-sm">
+                Type your question below. You will get the reply right here — keep this page open or come back later on this device.
+              </p>
+            </div>
+          ) : (
+            messages.map((m) => {
+              const mine = m.from === "student";
+              return (
+                <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+                  <div
+                    className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${
+                      mine ? "bg-[#2E9E44] text-white" : "bg-white border border-[#2E9E44]/15 text-[#01202B]"
+                    } ${m.pending ? "opacity-70" : ""}`}
+                  >
+                    <div className="text-[10px] font-bold opacity-75 mb-1">{mine ? "You" : activeFaculty.name}</div>
+                    <div className="whitespace-pre-wrap break-words">{m.text}</div>
+                    <div className="text-[10px] opacity-60 mt-1 text-right">{m.pending ? "Sending…" : fmtTime(m.createdAt)}</div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+
+          {askDetails && (
+            <div className="mx-auto w-full max-w-sm rounded-2xl border border-[#2E9E44]/20 bg-white p-4">
+              <div className="font-extrabold text-sm text-[#01202B]">Before you send</div>
+              <p className="text-xs text-[#667085] mt-1 mb-3">Share your name and mobile number so our faculty can reply to you.</p>
+              <StudentDetailsForm
+                submitLabel="Send message"
+                onSubmit={(s) => {
+                  setStudent(s);
+                  setAskDetails(false);
+                  const text = input.trim();
+                  if (text) void deliver(text, s);
+                }}
+              />
+            </div>
+          )}
         </div>
 
         <form onSubmit={handleSend} className="pt-3 border-t border-slate-200 space-y-2">
+          {error && <div className="text-xs font-semibold text-red-600">{error}</div>}
           <div className="flex gap-2">
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              maxLength={1500}
               placeholder={`Message ${activeFaculty.name} about your doubt...`}
               className="min-w-0 flex-1 rounded-xl border border-[#2E9E44]/25 bg-white px-3 sm:px-4 py-2.5 text-sm"
             />
             <button
-              type="button"
-              onClick={() => setAttachment("doubt-screenshot.png")}
-              title="Attach sample file"
-              className="shrink-0 rounded-xl border border-[#2E9E44]/25 bg-white px-3 text-[#1E7330]"
+              type="submit"
+              aria-label="Send"
+              disabled={sending || !input.trim()}
+              className="shrink-0 rounded-xl bg-[#2E9E44] px-4 sm:px-5 text-white font-bold disabled:opacity-60"
             >
-              <Paperclip className="h-4 w-4" />
-            </button>
-            <button type="submit" aria-label="Send" className="shrink-0 rounded-xl bg-[#2E9E44] px-4 sm:px-5 text-white font-bold">
-              <Send className="h-4 w-4" />
+              {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </button>
           </div>
-          {attachment && <div className="text-[11px] text-[#1E7330] font-semibold">Attached: {attachment}</div>}
         </form>
       </div>
     </div>

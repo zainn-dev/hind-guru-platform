@@ -525,3 +525,9 @@ html[data-menu-open] .hg-float {
   opacity: 0;
   pointer-events: none;
 }
+
+/* Navbar: scrolling closes the open desktop dropdown (see Navbar menusClosed). */
+.nav-menus[data-menus-closed] .nav-dropdown {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

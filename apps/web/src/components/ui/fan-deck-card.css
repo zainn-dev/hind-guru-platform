@@ -1,5 +1,7 @@
 /* Fan Deck: a pile at rest, an arc when you reach for it. Hind Guru greens + brand yellow. */
 .fd {
+  /* keep the cards' own z-index stacking inside the deck, so they never cover the fixed header menus */
+  isolation: isolate;
   --w: min(268px, 68vw);
   --h: calc(var(--w) * 1.3);
   --spread: min(150px, 22vw); /* total sideways spread of the fan */

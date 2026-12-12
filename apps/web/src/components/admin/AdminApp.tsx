@@ -17,6 +17,7 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  MessageSquare,
   Settings as SettingsIcon,
   Star,
   Trophy,
@@ -26,6 +27,7 @@ import { LEAD_STATUSES, LEAD_STATUS_LABEL, type HgstRegistration, type Lead, typ
 import { fmtDateTime, useCollection } from "./api";
 import { Empty, Loading, Panel } from "./ui";
 import { LeadsTab, STATUS_TONE } from "./LeadsTab";
+import { MessagesTab } from "./MessagesTab";
 import { HgstTab } from "./HgstTab";
 import { StudentsTab } from "./StudentsTab";
 import { TestsTab } from "./TestsTab";
@@ -40,6 +42,7 @@ export type SetupStatus = { database: boolean; google: boolean; analytics: boole
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "leads", label: "Leads", icon: Inbox },
+  { id: "messages", label: "Messages", icon: MessageSquare },
   { id: "hgst", label: "HGST", icon: Trophy },
   { id: "students", label: "Students", icon: Users },
   { id: "tests", label: "Tests & marks", icon: ClipboardList },
@@ -122,6 +125,7 @@ export function AdminApp({ initialSettings, setup }: { initialSettings: Settings
           <div className="min-w-0">
             {tab === "overview" && <Overview settings={settings} setup={setup} go={setTab} />}
             {tab === "leads" && <LeadsTab />}
+            {tab === "messages" && <MessagesTab />}
             {tab === "hgst" && <HgstTab />}
             {tab === "students" && <StudentsTab batches={settings.batches} onReport={openReport} />}
             {tab === "tests" && <TestsTab batches={settings.batches} />}

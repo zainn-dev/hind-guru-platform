@@ -280,6 +280,17 @@ export const HIND_GURU_SITE_DATA = {
       imageUrl: "/images/faculty/adnan-farooqui.png",
       availability: "Mon–Sat • 11:00 AM – 6:30 PM",
     },
+    {
+      id: "fac-kadir-shah",
+      name: "Mr. Kadir Shah",
+      subject: "SST & English",
+      department: "Academic",
+      qualification: "SST Faculty",
+      experienceYears: 7,
+      bio: "SST Faculty with 7 years of experience teaching Social Studies and English.",
+      imageUrl: "/images/faculty/kadir-shah.png",
+      availability: "Mon–Sat • 10:00 AM – 5:00 PM",
+    },
   ],
   prospectus2026: {
     founder: {

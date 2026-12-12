@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { z } from "zod";
 import {
   attendanceSchema,
+  chatReplySchema,
   hgstUpdateSchema,
   leadUpdateSchema,
   postSchema,
@@ -35,6 +36,25 @@ export class AdminInputError extends Error {}
 
 export const ADMIN_RULES: Partial<Record<Collection, Rule>> = {
   leads: { prefix: "lead", patch: leadUpdateSchema },
+  /** Guru Connect chat: admin can read every thread and reply in it. */
+  messages: {
+    prefix: "msg",
+    create: chatReplySchema,
+    async prepare(data) {
+      const all = await store.list("messages");
+      const first = all.find((m) => m.threadId === data.threadId);
+      if (!first) throw new AdminInputError("This conversation no longer exists.");
+      return {
+        threadId: data.threadId,
+        facultyId: first.facultyId,
+        facultyName: first.facultyName,
+        studentName: first.studentName,
+        mobile: first.mobile,
+        from: "faculty",
+        text: data.text,
+      };
+    },
+  },
   hgst: { prefix: "hgst", patch: hgstUpdateSchema },
   students: {
     prefix: "stu",

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BookOpen, CalendarDays, ChevronDown, ClipboardCheck, Download, FileText, Layers } from "lucide-react";
 import { PageHero } from "../../components/PageHero";
+import { StudentDetailsForm, StudentDialog, getSavedStudent, sendQuickLead } from "../../components/StudentDetails";
 import { NOTES, PAPER_BATCHES, TOTAL_TESTS, type DocFile, type Note, type PaperBatch } from "../../lib/studyLibrary";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -36,10 +37,14 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-function PdfButton({ file, label, primary }: { file: DocFile; label: string; primary?: boolean }) {
+/** A PDF waiting for the student's name + mobile before it opens. */
+type PendingPdf = { href: string; detail: string; download: boolean };
+
+function PdfButton({ file, label, primary, detail }: { file: DocFile; label: string; primary?: boolean; detail: string }) {
   return (
     <a
       href={file.href}
+      data-pdf={`${detail} · ${label}`}
       target="_blank"
       rel="noopener"
       className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition whitespace-nowrap ${
@@ -100,8 +105,8 @@ function BatchCard({ batch, open, onToggle }: { batch: PaperBatch; open: boolean
                 </ul>
               </div>
               <div className="grid grid-cols-2 gap-2 lg:flex lg:shrink-0">
-                <PdfButton file={t.paper} label="Question Paper" primary />
-                {t.key ? <PdfButton file={t.key} label={t.keyLabel ?? "Answer Key"} /> : <span />}
+                <PdfButton file={t.paper} label="Question Paper" primary detail={`${batch.name} · ${t.label}`} />
+                {t.key ? <PdfButton file={t.key} label={t.keyLabel ?? "Answer Key"} detail={`${batch.name} · ${t.label}`} /> : <span />}
               </div>
             </article>
           ))}
@@ -118,6 +123,41 @@ export default function StudyMaterialsPage() {
   const [openBatch, setOpenBatch] = useState<string | null>(PAPER_BATCHES[0].id);
   /** Hash we last acted on; tab buttons update it so switching tabs does not scroll. */
   const lastHash = useRef("");
+  const [pending, setPending] = useState<PendingPdf | null>(null);
+  const [blocked, setBlocked] = useState<PendingPdf | null>(null);
+
+  /**
+   * Every PDF link carries data-pdf. The first time, ask for name + mobile (saved as a lead in
+   * Admin → Leads); after that the PDF opens straight away and the open is added to that lead.
+   */
+  function onPdfClick(e: React.MouseEvent) {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-pdf]");
+    if (!a) return;
+    const item = { href: a.getAttribute("href") ?? "", detail: a.dataset.pdf ?? "", download: a.hasAttribute("download") };
+    const saved = getSavedStudent();
+    if (saved) {
+      void sendQuickLead({ ...saved, source: "study-material", detail: item.detail });
+      return; // let the link open normally
+    }
+    e.preventDefault();
+    setPending(item);
+  }
+
+  function openPdf(item: PendingPdf) {
+    if (item.download) {
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return;
+    }
+    // Opened inside the submit click, so popup blockers allow it; if one still blocks it, offer a link.
+    const w = window.open(item.href, "_blank");
+    if (w) w.opener = null;
+    else setBlocked(item);
+  }
 
   useEffect(() => {
     // "#papers" / "#notes" only pick the tab; there is no element with that id, so the
@@ -166,7 +206,39 @@ export default function StudyMaterialsPage() {
         title="Study Materials & Past Papers"
         description="Original Hind Guru test papers with answer keys for every NEET and JEE batch, plus chapter-wise Class 11 notes. Free to read and download."
       />
-      <div className="container-page py-10 sm:py-14 space-y-6">
+      <div className="container-page py-10 sm:py-14 space-y-6" onClickCapture={onPdfClick}>
+        {pending && (
+          <StudentDialog
+            title="Open study material"
+            subtitle="Enter your name and mobile number once to read and download all papers and notes for free."
+            onClose={() => setPending(null)}
+          >
+            <p className="mb-3 rounded-xl bg-[#ECF8EE] px-3 py-2 text-[11px] font-semibold text-[#1E7330]">{pending.detail}</p>
+            <StudentDetailsForm
+              submitLabel={pending.download ? "Download PDF" : "Open PDF"}
+              onSubmit={(s) => {
+                const item = pending;
+                setPending(null);
+                openPdf(item);
+                void sendQuickLead({ ...s, source: "study-material", detail: item.detail });
+              }}
+            />
+          </StudentDialog>
+        )}
+        {blocked && (
+          <StudentDialog title="Your PDF is ready" onClose={() => setBlocked(null)}>
+            <a
+              href={blocked.href}
+              target="_blank"
+              rel="noopener"
+              onClick={() => setBlocked(null)}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2E9E44] py-3 text-sm font-extrabold text-white hover:bg-[#1E7330]"
+            >
+              <FileText className="h-4 w-4" /> Open PDF
+            </a>
+          </StudentDialog>
+        )}
+
         <div className="grid grid-cols-3 gap-3">
           {[
             { icon: Layers, n: TOTAL_TESTS, l: "Test papers" },
@@ -250,6 +322,7 @@ export default function StudyMaterialsPage() {
                   <div className="grid grid-cols-2 gap-2">
                     <a
                       href={n.file.href}
+                      data-pdf={`Class 11 notes · ${n.subject} · ${n.title} · Read`}
                       target="_blank"
                       rel="noopener"
                       className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#2E9E44] py-2.5 text-xs font-bold text-white hover:bg-[#1E7330] transition"
@@ -258,6 +331,7 @@ export default function StudyMaterialsPage() {
                     </a>
                     <a
                       href={n.file.href}
+                      data-pdf={`Class 11 notes · ${n.subject} · ${n.title} · Download`}
                       download
                       className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#2E9E44] py-2.5 text-xs font-bold text-[#1E7330] hover:bg-[#2E9E44] hover:text-white transition"
                     >

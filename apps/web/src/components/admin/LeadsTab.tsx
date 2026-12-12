@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Download, MessageCircle, Phone, Trash2 } from "lucide-react";
-import { LEAD_STATUSES, LEAD_STATUS_LABEL, type Lead, type LeadStatus } from "../../lib/schemas";
+import { LEAD_SOURCES, LEAD_SOURCE_LABEL, LEAD_STATUSES, LEAD_STATUS_LABEL, type Lead, type LeadSource, type LeadStatus } from "../../lib/schemas";
 import { downloadCsv, fmtDateTime, useCollection } from "./api";
 import { Btn, Empty, Loading, Notice, Panel, Table, inputCls } from "./ui";
 
@@ -14,12 +14,20 @@ export const STATUS_TONE: Record<LeadStatus, string> = {
   not_interested: "bg-slate-100 text-slate-600 border-slate-200",
 };
 
+const SOURCE_TONE: Record<LeadSource, string> = {
+  contact: "bg-slate-100 text-slate-700",
+  "study-material": "bg-sky-50 text-sky-800",
+  enrollment: "bg-[#ECF8EE] text-[#1E7330]",
+};
+const sourceOf = (l: Lead): LeadSource => l.source ?? "contact";
+
 const digits = (m: string) => m.replace(/\D/g, "").replace(/^(91)(?=\d{10}$)/, "");
 
 export function LeadsTab() {
   const leads = useCollection<Lead>("leads");
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<"all" | LeadStatus>("all");
+  const [source, setSource] = useState<"all" | LeadSource>("all");
   const [err, setErr] = useState<string | null>(null);
 
   const list = useMemo(() => {
@@ -27,9 +35,10 @@ export function LeadsTab() {
     return leads.items.filter(
       (l) =>
         (status === "all" || l.status === status) &&
+        (source === "all" || sourceOf(l) === source) &&
         (!s || `${l.firstName} ${l.lastName} ${l.mobile} ${l.email} ${l.courseInterest ?? ""} ${l.message}`.toLowerCase().includes(s)),
     );
-  }, [leads.items, q, status]);
+  }, [leads.items, q, status, source]);
 
   async function patch(id: string, body: Partial<Pick<Lead, "status" | "notes">>) {
     setErr(null);
@@ -50,9 +59,10 @@ export function LeadsTab() {
           onClick={() =>
             downloadCsv(
               `hind-guru-leads-${new Date().toISOString().slice(0, 10)}.csv`,
-              ["Date", "Name", "Mobile", "Email", "Course", "Message", "Status", "Notes", "Page"],
+              ["Date", "Source", "Name", "Mobile", "Email", "Course", "Message", "Status", "Notes", "Page"],
               list.map((l) => [
                 fmtDateTime(l.createdAt),
+                LEAD_SOURCE_LABEL[sourceOf(l)],
                 `${l.firstName} ${l.lastName}`,
                 l.mobile,
                 l.email,
@@ -71,6 +81,14 @@ export function LeadsTab() {
     >
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <input className={inputCls} placeholder="Search name, mobile, course…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select className={`${inputCls} sm:w-52`} value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
+          <option value="all">All sources</option>
+          {LEAD_SOURCES.map((s) => (
+            <option key={s} value={s}>
+              {LEAD_SOURCE_LABEL[s]} ({leads.items.filter((l) => sourceOf(l) === s).length})
+            </option>
+          ))}
+        </select>
         <select className={`${inputCls} sm:w-52`} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
           <option value="all">All statuses</option>
           {LEAD_STATUSES.map((s) => (
@@ -95,6 +113,9 @@ export function LeadsTab() {
                 <div className="font-medium text-[#01202B]">
                   {l.firstName} {l.lastName}
                 </div>
+                <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold ${SOURCE_TONE[sourceOf(l)]}`}>
+                  {LEAD_SOURCE_LABEL[sourceOf(l)]}
+                </span>
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   <a href={`tel:${digits(l.mobile)}`} className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-0.5 text-[12px] text-[#1E7330] hover:bg-slate-50">
                     <Phone className="h-3 w-3" /> {l.mobile}
@@ -108,11 +129,11 @@ export function LeadsTab() {
                     <MessageCircle className="h-3 w-3" /> WhatsApp
                   </a>
                 </div>
-                <div className="mt-1 truncate text-[12px] text-slate-500">{l.email}</div>
+                {l.email && <div className="mt-1 truncate text-[12px] text-slate-500">{l.email}</div>}
               </td>
               <td className="max-w-[280px] py-3 pr-3">
                 {l.courseInterest && <div className="font-medium text-[#01202B]">{l.courseInterest}</div>}
-                <div className="whitespace-pre-wrap text-slate-600">{l.message}</div>
+                <div className="max-h-40 overflow-y-auto whitespace-pre-wrap text-slate-600">{l.message}</div>
               </td>
               <td className="py-3 pr-3">
                 <select

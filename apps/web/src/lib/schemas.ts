@@ -23,7 +23,17 @@ export const LEAD_STATUS_LABEL: Record<LeadStatus, string> = {
   not_interested: "Not interested",
 };
 
+/** Where a lead came from: the full contact form, a study-material PDF, or a course "Enrol now". */
+export const LEAD_SOURCES = ["contact", "study-material", "enrollment"] as const;
+export type LeadSource = (typeof LEAD_SOURCES)[number];
+export const LEAD_SOURCE_LABEL: Record<LeadSource, string> = {
+  contact: "Enquiry form",
+  "study-material": "Study material",
+  enrollment: "Enrolment",
+};
+
 export type Lead = Meta & {
+  source?: LeadSource;
   firstName: string;
   lastName: string;
   email: string;
@@ -34,6 +44,45 @@ export type Lead = Meta & {
   status: LeadStatus;
   notes?: string;
 };
+
+/** Short "name + mobile" form before a PDF opens and on course enrolment. */
+export const quickLeadSchema = z.object({
+  name: z.string().trim().min(2, "Enter your full name").max(80),
+  mobile,
+  source: z.enum(["study-material", "enrollment"]),
+  /** What they opened / enrolled for, e.g. "R-27 NEET · Test 03 · Question paper". */
+  detail: z.string().trim().max(200).optional(),
+  course: z.string().trim().max(120).optional(),
+});
+export type QuickLeadInput = z.input<typeof quickLeadSchema>;
+
+/* ---------- Guru Connect chat ---------- */
+
+/** One chat message between a student and the academy (faculty replies are sent from Admin → Messages). */
+export type ChatMessage = Meta & {
+  threadId: string;
+  facultyId: string;
+  facultyName?: string;
+  studentName: string;
+  mobile: string;
+  from: "student" | "faculty";
+  text: string;
+};
+
+/** Random per-device thread token; it is the only key to read a conversation, so keep it long. */
+const threadId = z.string().regex(/^[A-Za-z0-9_-]{20,64}$/, "Invalid conversation");
+const chatText = z.string().trim().min(1, "Type a message").max(1500, "Message is too long");
+
+export const chatSendSchema = z.object({
+  thread: threadId,
+  facultyId: z.string().trim().min(1).max(80),
+  facultyName: z.string().trim().max(120).optional(),
+  name: z.string().trim().min(2, "Enter your full name").max(80),
+  mobile,
+  text: chatText,
+});
+
+export const chatReplySchema = z.object({ threadId, text: chatText });
 
 export const leadUpdateSchema = z.object({
   status: z.enum(LEAD_STATUSES).optional(),
