@@ -84,6 +84,35 @@ export const chatSendSchema = z.object({
 
 export const chatReplySchema = z.object({ threadId, text: chatText });
 
+/* ---------- Teacher logins (Guru Connect inbox per faculty) ---------- */
+
+/** A faculty member who can log in at /teacher and answer their own Guru Connect chats. */
+export type Teacher = Meta & {
+  facultyId: string;
+  name: string;
+  email: string;
+  active: boolean;
+  /** Email the teacher when a student writes. */
+  notify: boolean;
+  /** Returned to the admin instead of the password hash. */
+  pinSet?: boolean;
+};
+
+export const teacherSchema = z.object({
+  facultyId: z.string().trim().min(1, "Choose the faculty member").max(80),
+  name: z.string().trim().min(2, "Enter the teacher's name").max(80),
+  email: z.string().trim().toLowerCase().email("Enter a valid email").max(120),
+  password: z.string().min(6, "Password must be at least 6 characters").max(100).optional().or(z.literal("").transform(() => undefined)),
+  active: z.boolean().default(true),
+  notify: z.boolean().default(true),
+});
+export type TeacherInput = z.input<typeof teacherSchema>;
+
+export const teacherLoginSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email").max(120),
+  password: z.string().min(1, "Enter your password").max(100),
+});
+
 export const leadUpdateSchema = z.object({
   status: z.enum(LEAD_STATUSES).optional(),
   notes: z.string().max(2000).optional(),

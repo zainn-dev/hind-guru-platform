@@ -20,6 +20,7 @@ import {
   ClipboardList,
   GraduationCap,
   Inbox,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   ExternalLink,
@@ -49,6 +50,7 @@ import { fmtDateTime, useCollection } from "./api";
 import { Empty, Loading } from "./ui";
 import { LeadsTab, STATUS_TONE } from "./LeadsTab";
 import { MessagesTab } from "./MessagesTab";
+import { TeachersTab } from "./TeachersTab";
 import { HgstTab } from "./HgstTab";
 import { StudentsTab } from "./StudentsTab";
 import { TestsTab } from "./TestsTab";
@@ -58,7 +60,7 @@ import { SettingsTab } from "./SettingsTab";
 import { ReportsTab } from "./ReportsTab";
 import { CoursesTab, FacultyTab, FaqTab, GalleryTab, SiteInfoTab } from "./SiteTabs";
 
-export type SetupStatus = { database: boolean; google: boolean; analytics: boolean; pixel: boolean; webhook: boolean };
+export type SetupStatus = { database: boolean; google: boolean; analytics: boolean; pixel: boolean; webhook: boolean; email: boolean };
 
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard, group: "Dashboard" },
@@ -77,6 +79,7 @@ const TABS = [
   { id: "results", label: "Results wall", icon: GraduationCap, group: "Website" },
   { id: "reviews", label: "Reviews", icon: Star, group: "Website" },
   { id: "blog", label: "Blog", icon: BookOpen, group: "Website" },
+  { id: "teachers", label: "Teacher logins", icon: KeyRound, group: "System" },
   { id: "settings", label: "Settings", icon: SettingsIcon, group: "System" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -358,6 +361,7 @@ export function AdminApp({ initialSettings, setup }: { initialSettings: Settings
           {tab === "results" && <ResultsTab />}
           {tab === "reviews" && <ReviewsTab googleConnected={setup.google} />}
           {tab === "blog" && <BlogTab />}
+          {tab === "teachers" && <TeachersTab emailOn={setup.email} />}
           {tab === "settings" && <SettingsTab settings={settings} onSaved={setSettings} />}
         </div>
       </div>
@@ -459,6 +463,7 @@ function Overview({
     [setup.analytics, "Google Analytics", "NEXT_PUBLIC_GA_ID"],
     [setup.pixel, "Meta Pixel", "NEXT_PUBLIC_META_PIXEL_ID"],
     [setup.google, "Google reviews", "GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID"],
+    [setup.email, "Email alerts for Guru Connect", "SMTP_USER + SMTP_PASS (Gmail App Password)"],
     [setup.webhook, "Copy leads to Google Sheet (optional)", "LEAD_WEBHOOK_URL"],
   ];
   const done = checklist.filter(([d]) => d).length;

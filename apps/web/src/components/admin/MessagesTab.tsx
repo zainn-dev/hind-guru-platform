@@ -6,12 +6,32 @@ import type { ChatMessage } from "../../lib/schemas";
 import { adminFetch, fmtDateTime } from "./api";
 import { Btn, Empty, Loading, Notice, Panel, inputCls } from "./ui";
 
-/** Guru Connect conversations: students write from /guru-connect, the academy replies here. */
+/**
+ * Guru Connect conversations: students write from /guru-connect.
+ *  - mode "admin": every chat, with the student's phone; replies and deletes via the admin API.
+ *  - mode "teacher": only this teacher's chats (no phone numbers) via /api/teacher/messages.
+ */
+
+async function teacherFetch<T>(init?: { method?: string; body?: unknown }): Promise<T> {
+  const res = await fetch("/api/teacher/messages", {
+    method: init?.method ?? "GET",
+    headers: init?.body !== undefined ? { "content-type": "application/json" } : undefined,
+    body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
+    cache: "no-store",
+  });
+  const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string; data?: T } | null;
+  if (res.status === 401) {
+    window.location.reload();
+    throw new Error("Please log in again.");
+  }
+  if (!res.ok || !json?.success) throw new Error(json?.message ?? "Something went wrong.");
+  return json.data as T;
+}
 
 type Thread = {
   id: string;
   studentName: string;
-  mobile: string;
+  mobile?: string;
   facultyName?: string;
   messages: ChatMessage[];
   last: ChatMessage;
@@ -21,7 +41,8 @@ type Thread = {
 const POLL_MS = 10_000;
 const digits = (m: string) => m.replace(/\D/g, "").replace(/^(91)(?=\d{10}$)/, "");
 
-export function MessagesTab() {
+export function MessagesTab({ mode = "admin" }: { mode?: "admin" | "teacher" }) {
+  const teacher = mode === "teacher";
   const [items, setItems] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
@@ -32,14 +53,14 @@ export function MessagesTab() {
 
   const load = useCallback(async () => {
     try {
-      setItems(await adminFetch<ChatMessage[]>("messages"));
+      setItems(teacher ? await teacherFetch<ChatMessage[]>() : await adminFetch<ChatMessage[]>("messages"));
       setErr(null);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [teacher]);
 
   useEffect(() => {
     void load();
@@ -81,7 +102,10 @@ export function MessagesTab() {
     setSending(true);
     setErr(null);
     try {
-      const doc = await adminFetch<ChatMessage>("messages", { method: "POST", body: { threadId: current.id, text: reply.trim() } });
+      const body = { threadId: current.id, text: reply.trim() };
+      const doc = teacher
+        ? await teacherFetch<ChatMessage>({ method: "POST", body })
+        : await adminFetch<ChatMessage>("messages", { method: "POST", body });
       setItems((xs) => [...xs, doc]);
       setReply("");
     } catch (e2) {
@@ -119,7 +143,7 @@ export function MessagesTab() {
       {loading ? (
         <Loading />
       ) : !threads.length ? (
-        <Empty>Questions students send from Guru Connect will appear here. Reply to them from this tab.</Empty>
+        <Empty>Questions students send from Guru Connect will appear here. Reply to them from {teacher ? "this inbox" : "this tab"}.</Empty>
       ) : (
         <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
           <ul className="max-h-[560px] space-y-1.5 overflow-y-auto pr-1">
@@ -136,7 +160,7 @@ export function MessagesTab() {
                     <span className="truncate font-semibold text-[#01202B]">{t.studentName}</span>
                     {t.waiting && <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-bold text-amber-800">Reply</span>}
                   </div>
-                  <div className="truncate text-[12px] text-slate-500">To {t.facultyName ?? "Faculty"}</div>
+                  {!teacher && <div className="truncate text-[12px] text-slate-500">To {t.facultyName ?? "Faculty"}</div>}
                   <div className="mt-0.5 truncate text-[12.5px] text-slate-600">
                     {t.last.from === "faculty" ? "You: " : ""}
                     {t.last.text}
@@ -152,8 +176,10 @@ export function MessagesTab() {
               <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 px-4 py-3">
                 <div className="mr-auto min-w-0">
                   <div className="font-semibold text-[#01202B]">{current.studentName}</div>
-                  <div className="text-[12px] text-slate-500">Asked {current.facultyName ?? "Faculty"}</div>
+                  <div className="text-[12px] text-slate-500">{teacher ? "Student on Guru Connect" : `Asked ${current.facultyName ?? "Faculty"}`}</div>
                 </div>
+                {!teacher && current.mobile && (
+                <>
                 <a href={`tel:${digits(current.mobile)}`} className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 text-[12px] text-[#1E7330] hover:bg-slate-50">
                   <Phone className="h-3 w-3" /> {current.mobile}
                 </a>
@@ -168,6 +194,8 @@ export function MessagesTab() {
                 <button type="button" aria-label="Delete conversation" onClick={() => void removeThread(current)} className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600">
                   <Trash2 className="h-4 w-4" />
                 </button>
+                </>
+                )}
               </div>
               <div className="max-h-[420px] flex-1 space-y-2 overflow-y-auto bg-slate-50/60 p-4">
                 {current.messages.map((m) => (

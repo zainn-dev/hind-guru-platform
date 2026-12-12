@@ -1,19 +1,45 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { chatSendSchema, type ChatMessage } from "../../../lib/schemas";
 import { newId, stamp, store, StoreNotConfigured } from "../../../lib/server/store";
+import { mailConfigured, newQuestionEmail, sendMail } from "../../../lib/server/mail";
+import { teacherForFaculty } from "../../../lib/server/teachers";
 
 /**
  * Guru Connect public chat API.
  *  GET  ?thread=<token>  → that conversation's messages (oldest first)
  *  POST {thread, facultyId, name, mobile, text} → student message
  * Each browser keeps a long random thread token per faculty; it is the only way to read a thread.
- * The academy replies from Admin → Messages.
+ * The teacher replies from /teacher (or the academy from Admin → Messages). A new question emails
+ * the teacher (and ADMIN_NOTIFY_EMAIL, if set) when SMTP is configured.
  */
 export const dynamic = "force-dynamic";
 
 const THREAD_RE = /^[A-Za-z0-9_-]{20,64}$/;
 const MAX_PER_THREAD = 300;
 const MAX_PER_MINUTE = 6;
+/** Another email for the same chat only after this much quiet time (or once the teacher has replied). */
+const NOTIFY_GAP_MS = 15 * 60_000;
+
+/** Emails the teacher (and the admin copy) about a student message. Best effort: never fails the request. */
+async function notifyNewQuestion(msg: ChatMessage, origin: string) {
+  if (!mailConfigured()) return;
+  try {
+    const teacher = await teacherForFaculty(msg.facultyId);
+    const jobs: Promise<unknown>[] = [];
+    if (teacher?.notify && teacher.email) {
+      jobs.push(sendMail({ to: teacher.email, ...newQuestionEmail({ teacherName: teacher.name, studentName: msg.studentName, text: msg.text, inboxUrl: `${origin}/teacher` }) }));
+    }
+    const admins = (process.env.ADMIN_NOTIFY_EMAIL ?? "").split(",").map((e) => e.trim()).filter(Boolean);
+    if (admins.length) {
+      const mail = newQuestionEmail({ teacherName: "Admin", studentName: msg.studentName, text: msg.text, inboxUrl: `${origin}/admin` });
+      jobs.push(sendMail({ to: admins, ...mail, subject: `${mail.subject} (for ${msg.facultyName ?? "faculty"})` }));
+    }
+    const results = await Promise.allSettled(jobs);
+    for (const r of results) if (r.status === "rejected") console.error("[connect] email failed:", (r.reason as Error)?.message ?? r.reason);
+  } catch (e) {
+    console.error("[connect] email failed:", (e as Error).message);
+  }
+}
 
 const toPublic = (m: ChatMessage) => ({ id: m.id, from: m.from, text: m.text, createdAt: m.createdAt, facultyName: m.facultyName });
 
@@ -68,6 +94,13 @@ export async function POST(req: Request) {
       text,
     }) as ChatMessage;
     await store.put("messages", msg as never);
+    const prev = msgs[msgs.length - 1];
+    const lastStudent = [...msgs].reverse().find((m) => m.from === "student");
+    const shouldNotify = !prev || prev.from === "faculty" || !lastStudent || Date.parse(msg.createdAt) - Date.parse(lastStudent.createdAt) > NOTIFY_GAP_MS;
+    if (shouldNotify) {
+      const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || new URL(req.url).origin;
+      after(() => notifyNewQuestion(msg, origin));
+    }
     return NextResponse.json({ success: true, data: toPublic(msg) }, { status: 201 });
   } catch (e) {
     return fail(e);

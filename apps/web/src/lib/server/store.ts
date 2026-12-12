@@ -28,7 +28,8 @@ export type Collection =
   | "faqs"
   | "media"
   | "members"
-  | "messages";
+  | "messages"
+  | "teachers";
 
 export interface Doc {
   id: string;

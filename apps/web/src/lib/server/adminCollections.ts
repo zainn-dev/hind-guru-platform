@@ -9,6 +9,7 @@ import {
   resultSchema,
   reviewSchema,
   studentSchema,
+  teacherSchema,
   testSchema,
 } from "../schemas";
 import { hashPin } from "./auth";
@@ -52,6 +53,24 @@ export const ADMIN_RULES: Partial<Record<Collection, Rule>> = {
         mobile: first.mobile,
         from: "faculty",
         text: data.text,
+      };
+    },
+  },
+  /** Teacher logins for /teacher: one per faculty member, email unique, password stored hashed. */
+  teachers: {
+    prefix: "tch",
+    create: teacherSchema,
+    async prepare(data, existing) {
+      const all = await store.list("teachers");
+      const others = all.filter((t) => t.id !== existing?.id);
+      if (others.some((t) => t.email === data.email)) throw new AdminInputError("Another teacher already uses this email.");
+      if (others.some((t) => t.facultyId === data.facultyId)) throw new AdminInputError("This faculty member already has a login. Edit that one instead.");
+      const { password, ...rest } = data as { password?: string };
+      if (!existing && !password) throw new AdminInputError("Set a password for the new teacher login.");
+      return {
+        ...rest,
+        pinHash: password ? hashPin(password) : existing?.pinHash,
+        failedLogins: password ? 0 : existing?.failedLogins,
       };
     },
   },

@@ -6,7 +6,7 @@ import { useSiteContent } from "../../components/SiteContentProvider";
 import { StudentDetailsForm, getSavedStudent, type Student } from "../../components/StudentDetails";
 
 /**
- * Guru Connect: students message a faculty member; the academy replies from Admin → Messages.
+ * Guru Connect: students message a faculty member; the teacher replies from /teacher (or the academy from Admin → Messages).
  * Each browser keeps one private conversation token per faculty (localStorage), and polls for replies.
  */
 

@@ -6,7 +6,7 @@ import { ArrowLeft, CalendarCheck, Eye, EyeOff, Inbox, Loader2, Lock, MessageSqu
 import { BrandLogo } from "../BrandLogo";
 
 /** Flat 2D "admin" character holding a tablet with a dashboard on it (pure SVG, no image file). */
-function AdminCharacter({ className = "" }: { className?: string }) {
+export function AdminCharacter({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 420" className={className} role="img" aria-label="Illustration of the academy admin with a dashboard tablet">
       <defs>
@@ -103,7 +103,7 @@ function AdminCharacter({ className = "" }: { className?: string }) {
   );
 }
 
-function FloatCard({ icon: Icon, label, className }: { icon: React.ElementType; label: string; className: string }) {
+export function FloatCard({ icon: Icon, label, className }: { icon: React.ElementType; label: string; className: string }) {
   return (
     <div
       className={`absolute hidden sm:flex items-center gap-2 rounded-2xl bg-white/95 px-3 py-2 text-[12.5px] font-bold text-[#01202B] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.45)] ${className}`}

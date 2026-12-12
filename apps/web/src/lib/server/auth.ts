@@ -96,6 +96,40 @@ export async function endStudentSession() {
   (await cookies()).delete(STUDENT_COOKIE);
 }
 
+/* ---------------- Teacher (Guru Connect inbox) ---------------- */
+
+const TEACHER_COOKIE = "hg_teacher";
+
+/** Fingerprint of the stored password hash: changing the password signs the teacher out everywhere. */
+function teacherKey(pinHash: string) {
+  return createHmac("sha256", secret()).update(`teacher:${pinHash}`).digest("base64url").slice(0, 22);
+}
+
+export function teacherLoginAvailable() {
+  return Boolean(secret());
+}
+
+export async function startTeacherSession(teacherId: string, pinHash: string) {
+  const days = 30;
+  await setCookie(TEACHER_COOKIE, sign({ tid: teacherId, k: teacherKey(pinHash), exp: Date.now() + days * 864e5 }), days * 86400);
+}
+
+/** The signed-in teacher's id and key, still to be checked against the stored record. */
+export async function teacherSessionClaim() {
+  return verify<{ tid: string; k: string; exp: number }>((await cookies()).get(TEACHER_COOKIE)?.value);
+}
+
+export function teacherKeyMatches(claimKey: string, pinHash: string | undefined) {
+  if (!pinHash) return false;
+  const a = Buffer.from(claimKey);
+  const b = Buffer.from(teacherKey(pinHash));
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+export async function endTeacherSession() {
+  (await cookies()).delete(TEACHER_COOKIE);
+}
+
 /* ---------------- PINs ---------------- */
 
 export function hashPin(pin: string) {
