@@ -168,8 +168,11 @@ export function FloatingGuruAiWidget() {
   // Keep the admin dashboard clear of the floating tutor button.
   if (pathname.startsWith("/admin")) return null;
 
+  // Guru Connect on phones: the chat box fills the screen, so keep its message box uncovered.
+  const hideOnPhone = pathname.startsWith("/guru-connect") ? "max-lg:hidden " : "";
+
   return (
-    <div className="hg-float fixed bottom-[calc(1rem+var(--hg-bottom-bar,0px))] right-4 sm:bottom-[calc(1.5rem+var(--hg-bottom-bar,0px))] sm:right-6 z-50 flex flex-col items-end gap-3">
+    <div className={`${hideOnPhone}hg-float fixed bottom-[calc(1rem+var(--hg-bottom-bar,0px))] right-4 sm:bottom-[calc(1.5rem+var(--hg-bottom-bar,0px))] sm:right-6 z-50 flex flex-col items-end gap-3`}>
       <AnimatePresence>
         {!open && (
           <motion.button

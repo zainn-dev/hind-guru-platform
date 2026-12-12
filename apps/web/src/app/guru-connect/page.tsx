@@ -134,8 +134,48 @@ export default function GuruConnectPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div className="lg:col-span-4 glass-card rounded-3xl p-5 space-y-3">
+    <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-3 sm:py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start">
+      {/* Mobile: one compact, side-scrolling row of teachers so the chat fits on the same screen. */}
+      <div className="lg:hidden">
+        <div className="flex items-center justify-between px-1 mb-2">
+          <h1 className="text-base font-extrabold text-[#01202B]">Guru Connect</h1>
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2E9E44]">
+            <ShieldCheck className="h-3.5 w-3.5" /> Phone Private
+          </span>
+        </div>
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3 snap-x">
+          {FACULTY.map((f) => {
+            const active = selectedFacultyId === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                data-fac={f.id}
+                onClick={(e) => {
+                  setSelectedFacultyId(f.id);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                }}
+                aria-pressed={active}
+                className={`snap-start shrink-0 w-[68px] flex flex-col items-center gap-1 rounded-2xl px-1 py-2 transition ${
+                  active ? "bg-[#2E9E44] text-white" : "bg-white/80 text-[#01202B]"
+                }`}
+              >
+                <img
+                  src={f.imageUrl}
+                  alt=""
+                  loading="lazy"
+                  className={`h-11 w-11 rounded-full object-cover bg-white ${active ? "ring-2 ring-[#FFD447]" : "ring-1 ring-slate-200"}`}
+                />
+                <span className="w-full truncate text-center text-[10.5px] font-bold leading-tight">
+                  {f.name.replace(/^(Mr|Ms|Mrs|Dr)\.?\s+/i, "").replace(/^(Md|Mohd|Mohammad|Muhammad)\.?\s+/i, "").split(" ")[0]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="hidden lg:block lg:col-span-4 glass-card rounded-3xl p-5 space-y-3">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-extrabold text-[#01202B]">Guru Connect Inbox</h1>
           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2E9E44]">
@@ -162,15 +202,15 @@ export default function GuruConnectPage() {
         </div>
       </div>
 
-      <div className="lg:col-span-8 glass-card rounded-3xl p-6 flex flex-col h-[560px]">
+      <div className="lg:col-span-8 glass-card rounded-3xl p-4 sm:p-6 flex flex-col h-[calc(100dvh-235px)] min-h-[380px] lg:h-[560px]">
         <div className="pb-3 border-b border-slate-200 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="font-extrabold text-[#01202B] truncate">{activeFaculty.name}</div>
-            <div className="text-xs text-[#1E7330] font-semibold">
+            <div className="text-[11px] sm:text-xs text-[#1E7330] font-semibold truncate">
               {activeFaculty.subject} • {activeFaculty.availability}
             </div>
           </div>
-          <span className="shrink-0 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[11px] font-bold">Secure Messaging</span>
+          <span className="hidden sm:inline shrink-0 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[11px] font-bold">Secure Messaging</span>
         </div>
 
         <div ref={listRef} className="flex-1 overflow-y-auto py-4 space-y-3">
